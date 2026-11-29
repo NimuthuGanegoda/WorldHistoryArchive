@@ -37,6 +37,10 @@ Every record in the archive is cross-indexed across a strict four-tier ontologic
     *   Covers all **16 indigenous kingdoms** (*Tambapanni* to *Kandy*) plus the **4 foreign/colonial epochs**: *Chola Occupation of Rajarata (993–1070 CE)*, *Portuguese Ceilão (1505–1658 CE)*, *Dutch VOC Governorate (1640–1796 CE)*, and *British Ceylon (1796–1948 CE)*.
     *   Documents coastal star-bastion forts (*Galle, Jaffna, Fort Fredrick, Matara Star Fort, Batticaloa, Mannar, Kalpitiya, Colombo*) as well as **10 major demolished monuments & fortresses** (*Ancient Koneswaram Temple of a Thousand Pillars, Tenavaram Kovil at Dondra, Munneswaram, Nallur Palace, Sitawaka Palace & Berendi Kovil, Kotte Ramparts, Colombo VOC Kasteel Walls, Negombo Fort, Kalutara Gangatilaka/Fort, and Hanwella Star Fort*).
 *   **🔍 Instant Command Palette (`⌘K` / `Ctrl+K`)**: Client-side in-memory Spotlight search indexing all 19 civilizations, 82 eras, 286 rulers, and 102 sites with category pills.
+*   **🛡️ Autonomous 3-Layer Auto-Healer (`./wha heal` + Client Runtime + CI/CD)**:
+    *   **Layer 1 (Backend Dataset & SSG Auto-Healer)**: `./wha heal` automatically diagnoses and repairs missing/broken `countrySlug` and `kingdomSlug` foreign keys, synthesizes missing slugs/IDs/descriptions, heals `(0,0)` spatial coordinates, removes duplicate entries, and synchronizes `data/` with `cmd/wha/data/`.
+    *   **Layer 2 (Browser Client Self-Healing Guardian)**: Embedded runtime supervisor in `layout.html`, `home.html`, and `map.html` that auto-heals legacy URL aliases, rewrites GitHub Pages subpath links, fails over from static `.json` endpoints to live `/api/*` or `sessionStorage` cache (`window.WHA_HEAL_FETCH`), generates a procedural 3D Earth canvas texture if external satellite textures are unreachable, and switches 2D map tiles on tile error.
+    *   **Layer 3 (CI/CD Self-Healing Pipeline)**: `.github/workflows/deploy.yml` runs `./wha heal` prior to every static build and automatically commits any healed dataset repairs back to `main`.
 *   **📅 Deterministic SLST Daily Spotlight**: Daily rotating showcase of 6 featured monarchs seeded deterministically by Sri Lanka Standard Time (`Asia/Colombo`, UTC+5:30).
 
 ---
@@ -107,10 +111,11 @@ make build
 # Copies data/*.json to cmd/wha/data/ and compiles ./wha
 ```
 
-### 2. Run Unit Tests & Strict Referential Validation
+### 2. Run Auto-Healer, Unit Tests & Strict Referential Validation
 ```bash
-make test
-make validate
+make heal       # Auto-diagnose, repair, deduplicate & sync datasets + rebuild dist/
+make test       # Run Go unit test suite (including Auto-Healer corruption tests)
+make validate   # Verify 100% referential integrity across all 4 tiers
 ```
 Output:
 ```text

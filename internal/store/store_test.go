@@ -181,3 +181,36 @@ func TestCountryNameSlugResolutionAndValidation(t *testing.T) {
 	}
 }
 
+func TestAutoHealerRepairsCorruptedDatasets(t *testing.T) {
+	countries := []models.Country{
+		{Name: "Sri Lanka", Code: "LK", Slug: "sri-lanka", Center: []float64{7.8731, 80.7718}},
+		{Name: "Sri Lanka", Code: "LK", Slug: "sri-lanka"}, // duplicate
+	}
+	kingdoms := []models.Kingdom{
+		{Title: "Gampola Kingdom", Reign: "1341–1411 CE", Country: "Sri Lanka", CountrySlug: "broken-country"}, // missing slug, broken countrySlug
+	}
+	kings := []models.King{
+		{Title: "King Bhuvanekabahu IV", Reign: "1341–1351 CE", Kingdom: "Gampola Kingdom", KingdomSlug: "unknown-kd"}, // missing slug, broken kingdomSlug
+	}
+	sites := []models.Site{
+		{Name: "Gadaladeniya Vihara", KingdomSlug: "gampola-kingdom"}, // missing id, zero coords, alias kingdomSlug
+	}
+
+	report := &HealReport{}
+	hCountries, hKingdoms, hKings, hSites := HealDatasets(countries, kingdoms, kings, sites, report)
+
+	if report.TotalRepairs == 0 {
+		t.Fatal("expected Auto-Healer to record repairs, got 0")
+	}
+	if len(hCountries) != 1 {
+		t.Errorf("expected deduplicated 1 country, got %d", len(hCountries))
+	}
+
+	s := New()
+	s.populate(hKings, hKingdoms, hSites, hCountries)
+
+	if errs := s.Validate(); len(errs) > 0 {
+		t.Fatalf("expected 0 validation errors after HealDatasets, got: %v", errs)
+	}
+}
+

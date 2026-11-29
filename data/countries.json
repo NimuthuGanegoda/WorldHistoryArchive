@@ -9,12 +9,12 @@
     ],
     "bounds": [
       [
-        22.0,
-        25.0
+        22,
+        25
       ],
       [
         31.5,
-        37.0
+        37
       ]
     ],
     "zoom": 5,
@@ -24,27 +24,21 @@
     "slug": "ancient-greece",
     "name": "Ancient Greece",
     "code": "GRC",
-    "region": "Balkans & Aegean Sea",
-    "description": "The foundational civilization of Western philosophy, mathematics, democracy, dramatic arts, and the Olympic games.",
-    "period": "c. 800–146 BCE",
-    "capital": "Athens / Sparta / Pella",
     "center": [
       39.0742,
       21.8243
-    ]
+    ],
+    "description": "The foundational civilization of Western philosophy, mathematics, democracy, dramatic arts, and the Olympic games."
   },
   {
     "slug": "byzantine",
     "name": "Byzantine Empire",
     "code": "BYZ",
-    "region": "Eastern Mediterranean & Anatolia",
-    "description": "The direct Eastern continuation of the Roman Empire centered at Constantinople, preserving Greco-Roman law, Christian theology, and imperial statecraft for over a millennium.",
-    "period": "330–1453 CE",
-    "capital": "Constantinople (Byzantium)",
     "center": [
       41.0082,
       28.9784
-    ]
+    ],
+    "description": "The direct Eastern continuation of the Roman Empire centered at Constantinople, preserving Greco-Roman law, Christian theology, and imperial statecraft for over a millennium."
   },
   {
     "slug": "china",
@@ -69,7 +63,7 @@
   },
   {
     "slug": "france",
-    "name": "France & Gaul",
+    "name": "France \u0026 Gaul",
     "code": "FR",
     "center": [
       46.2276,
@@ -78,7 +72,7 @@
     "bounds": [
       [
         41.3,
-        -5.0
+        -5
       ],
       [
         51.1,
@@ -99,11 +93,11 @@
     "bounds": [
       [
         49.8,
-        -8.0
+        -8
       ],
       [
-        59.0,
-        2.0
+        59,
+        2
       ]
     ],
     "zoom": 5,
@@ -111,7 +105,7 @@
   },
   {
     "slug": "inca",
-    "name": "Inca & Andes",
+    "name": "Inca \u0026 Andes",
     "code": "PE",
     "center": [
       -12.0464,
@@ -119,12 +113,12 @@
     ],
     "bounds": [
       [
-        -18.0,
-        -81.0
+        -18,
+        -81
       ],
       [
-        0.0,
-        -68.0
+        0,
+        -68
       ]
     ],
     "zoom": 5,
@@ -140,7 +134,7 @@
     ],
     "bounds": [
       [
-        8.0,
+        8,
         68.2
       ],
       [
@@ -161,12 +155,12 @@
     ],
     "bounds": [
       [
-        24.0,
-        122.0
+        24,
+        122
       ],
       [
-        46.0,
-        153.0
+        46,
+        153
       ]
     ],
     "zoom": 5,
@@ -176,18 +170,15 @@
     "slug": "khmer",
     "name": "Khmer Empire (Angkor)",
     "code": "KHM",
-    "region": "Southeast Asia (Cambodia)",
-    "description": "A powerful Hindu-Buddhist maritime and agrarian empire in Southeast Asia, renowned for monumental hydraulic engineering and the colossal temple complex of Angkor Wat.",
-    "period": "802–1431 CE",
-    "capital": "Angkor (Yasodharapura)",
     "center": [
       13.4125,
       103.867
-    ]
+    ],
+    "description": "A powerful Hindu-Buddhist maritime and agrarian empire in Southeast Asia, renowned for monumental hydraulic engineering and the colossal temple complex of Angkor Wat."
   },
   {
     "slug": "ethiopia",
-    "name": "Kingdom of Aksum & Ethiopia",
+    "name": "Kingdom of Aksum \u0026 Ethiopia",
     "code": "ET",
     "center": [
       9.145,
@@ -195,12 +186,12 @@
     ],
     "bounds": [
       [
-        3.0,
-        33.0
+        3,
+        33
       ],
       [
-        15.0,
-        48.0
+        15,
+        48
       ]
     ],
     "zoom": 5,
@@ -208,7 +199,7 @@
   },
   {
     "slug": "mali",
-    "name": "Mali & West Africa",
+    "name": "Mali \u0026 West Africa",
     "code": "ML",
     "center": [
       17.5707,
@@ -216,12 +207,12 @@
     ],
     "bounds": [
       [
-        10.0,
-        -12.0
+        10,
+        -12
       ],
       [
-        25.0,
-        4.0
+        25,
+        4
       ]
     ],
     "zoom": 5,
@@ -229,7 +220,7 @@
   },
   {
     "slug": "mesoamerica",
-    "name": "Mesoamerica & Maya",
+    "name": "Mesoamerica \u0026 Maya",
     "code": "MX",
     "center": [
       19.4326,
@@ -237,12 +228,12 @@
     ],
     "bounds": [
       [
-        14.0,
-        -105.0
+        14,
+        -105
       ],
       [
-        22.0,
-        -86.0
+        22,
+        -86
       ]
     ],
     "zoom": 5,
@@ -250,7 +241,7 @@
   },
   {
     "slug": "mesopotamia",
-    "name": "Mesopotamia & Iraq",
+    "name": "Mesopotamia \u0026 Iraq",
     "code": "IQ",
     "center": [
       33.2232,
@@ -258,12 +249,12 @@
     ],
     "bounds": [
       [
-        29.0,
-        38.0
+        29,
+        38
       ],
       [
         37.5,
-        49.0
+        49
       ]
     ],
     "zoom": 5,
@@ -273,31 +264,25 @@
     "slug": "mongol",
     "name": "Mongol Empire",
     "code": "MNG",
-    "region": "Central Asia & Eurasia",
-    "description": "The largest contiguous land empire in world history, founded by Genghis Khan, bridging Eastern and Western civilizations through the Pax Mongolica.",
-    "period": "1206–1368 CE",
-    "capital": "Karakorum / Khanbaliq (Beijing)",
     "center": [
       47.1985,
       102.8427
-    ]
+    ],
+    "description": "The largest contiguous land empire in world history, founded by Genghis Khan, bridging Eastern and Western civilizations through the Pax Mongolica."
   },
   {
     "slug": "ottoman",
     "name": "Ottoman Empire",
     "code": "OTT",
-    "region": "Anatolia, Middle East & Southeastern Europe",
-    "description": "One of history's most powerful and enduring transcontinental Islamic caliphates and empires, bridging East and West at Constantinople.",
-    "period": "1299–1922 CE",
-    "capital": "Constantinople (Istanbul)",
     "center": [
       41.0136,
       28.955
-    ]
+    ],
+    "description": "One of history's most powerful and enduring transcontinental Islamic caliphates and empires, bridging East and West at Constantinople."
   },
   {
     "slug": "persia",
-    "name": "Persia & Iran",
+    "name": "Persia \u0026 Iran",
     "code": "IR",
     "center": [
       32.4279,
@@ -305,12 +290,12 @@
     ],
     "bounds": [
       [
-        25.0,
-        44.0
+        25,
+        44
       ],
       [
-        40.0,
-        64.0
+        40,
+        64
       ]
     ],
     "zoom": 5,
@@ -318,7 +303,7 @@
   },
   {
     "slug": "rome",
-    "name": "Rome & Italy",
+    "name": "Rome \u0026 Italy",
     "code": "IT",
     "center": [
       41.8719,
@@ -326,12 +311,12 @@
     ],
     "bounds": [
       [
-        35.0,
-        6.0
+        35,
+        6
       ],
       [
         47.5,
-        19.0
+        19
       ]
     ],
     "zoom": 5,

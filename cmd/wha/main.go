@@ -34,6 +34,8 @@ func main() {
 		buildCmd(os.Args[2:])
 	case "validate":
 		validateCmd(os.Args[2:])
+	case "heal":
+		healCmd(os.Args[2:])
 	case "search":
 		searchCmd(os.Args[2:])
 	case "spotlight":
@@ -168,6 +170,58 @@ func validateCmd(args []string) {
 		stats.TotalKings, stats.TotalKingdoms, stats.TotalSites)
 }
 
+func healCmd(args []string) {
+	fs := flag.NewFlagSet("heal", flag.ExitOnError)
+	dataDir := fs.String("data", "data", "Primary data directory to diagnose and heal")
+	syncDir := fs.String("sync", "cmd/wha/data", "Embedded data directory to synchronize")
+	distDir := fs.String("dist", "", "Optional static dist directory to verify/rebuild if broken")
+	_ = fs.Parse(args)
+
+	fmt.Printf("🛡️  Running World History Archive Auto-Healer on '%s'...\n", *dataDir)
+	report, err := store.HealDir(*dataDir, *syncDir)
+	if err != nil {
+		log.Fatalf("❌ Auto-Healer failed: %v", err)
+	}
+
+	if report.TotalRepairs > 0 {
+		fmt.Printf("🔧 Auto-Healer performed %d self-healing repairs:\n", report.TotalRepairs)
+		for _, act := range report.Actions {
+			fmt.Printf("  • %s\n", act)
+		}
+	} else {
+		fmt.Printf("✨ Datasets are 100%% healthy (0 schema or relational repairs needed) & synced to '%s'.\n", *syncDir)
+	}
+
+	st, err := initStore(*dataDir)
+	if err != nil {
+		log.Fatalf("❌ Error reloading healed dataset: %v", err)
+	}
+
+	if errs := st.Validate(); len(errs) > 0 {
+		fmt.Printf("❌ Post-Heal Validation Failed with %d errors:\n", len(errs))
+		for _, e := range errs {
+			fmt.Printf("  • %s\n", e)
+		}
+		os.Exit(1)
+	}
+
+	if *distDir != "" {
+		server, err := web.NewServer(st)
+		if err != nil {
+			log.Fatalf("❌ Error initializing server for dist heal: %v", err)
+		}
+		generator := ssg.New(st, server)
+		if err := generator.Build(*distDir); err != nil {
+			log.Fatalf("❌ Static dist rebuild failed: %v", err)
+		}
+		fmt.Printf("✅ Rebuilt & verified static distribution at '%s'.\n", *distDir)
+	}
+
+	stats := st.GetStats()
+	fmt.Printf("✅ Auto-Heal & Verification COMPLETE (%d Civilizations | %d Dynasties | %d Monarchs | %d Sites).\n",
+		stats.TotalCountries, stats.TotalKingdoms, stats.TotalKings, stats.TotalSites)
+}
+
 func searchCmd(args []string) {
 	if len(args) == 0 {
 		fmt.Println("Usage: wha search <query>")
@@ -252,6 +306,7 @@ COMMANDS:
   serve       Start the live Web & REST API server
   build       Generate a static website distribution (SSG) for GitHub Pages
   validate    Validate JSON datasets for referential integrity
+  heal        Auto-diagnose, repair, deduplicate, and sync JSON datasets & static pages
   search      Search monarchs, kingdoms, and sites from terminal
   spotlight   Display today's rotating featured monarchs
   export-md   Export datasets to structured Markdown documentation
