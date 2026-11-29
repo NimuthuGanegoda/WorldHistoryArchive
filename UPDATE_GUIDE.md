@@ -1,140 +1,50 @@
-# Quick Start: Making Updates
+# 🛠️ Quick Start: Updating the World History Archive
 
-## Three Simple Steps to Update Your Website
+## Three Simple Steps to Update the Archive
 
-### 1️⃣ Make Changes
-Edit any file in your project:
-- Update `src/data/kings.json` - Add/edit kings
-- Update `src/data/kingdoms.json` - Add/edit kingdoms  
-- Update `src/data/sites.json` - Add/edit archaeological sites
-- Edit components or pages in `src/`
+### 1️⃣ Edit Historical Datasets or Templates
+All canonical historical datasets reside in `data/` (which are automatically copied into `cmd/wha/data/` by `make build`):
+- `data/countries.json` — Add or edit primary Civilizations / Countries (19 total)
+- `data/kingdoms.json` — Add or edit Dynasties & Eras (82 total)
+- `data/kings.json` — Add or edit Monarchs & Rulers (286 total)
+- `data/sites.json` — Add or edit Archaeological Monuments, Forts & World Wonders (92 total)
+- `internal/web/templates/*.html` — Edit UI templates, 3D Globe, or 2D Leaflet Map
 
-### 2️⃣ Commit & Push
+### 2️⃣ Validate, Test & Build Locally
+```bash
+make test       # Run Go unit tests
+make validate   # Verify referential integrity across all 4 tiers
+make ssg        # Compile static distribution into dist/
+```
+
+### 3️⃣ Commit & Push
 ```bash
 git add .
-git commit -m "Your description of changes"
+git commit -m "Describe your historical or architectural update"
 git push origin main
 ```
 
-### 3️⃣ Done! ✨
-Your website automatically updates in 1-2 minutes at:
-**https://srilankanhistory.dev/**
+GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) will automatically run tests, validate the JSON schema, generate the static site, and publish to GitHub Pages.
 
 ---
 
-## Examples
+## 📋 Schema & Referential Integrity Rules
 
-### Add a New King
-```bash
-# Edit the kings.json file
-nano src/data/kings.json
-# Add your new king entry to the JSON array
-
-# Commit and push
-git add src/data/kings.json
-git commit -m "Add King Rajasinha details"
-git push origin main
-
-# Your new king appears on the website in ~2 minutes!
-```
-
-### Update Kingdom Information
-```bash
-nano src/data/kingdoms.json
-# Make your edits
-
-git add src/data/kingdoms.json
-git commit -m "Update Anuradhapura era information"
-git push origin main
-```
-
-### Add a New Archaeological Site
-```bash
-nano src/data/sites.json
-# Add new site entry
-
-git add src/data/sites.json
-git commit -m "Add new temple site"
-git push origin main
-```
+When adding new records, ensure `./wha validate` passes:
+1. **Countries (`data/countries.json`)**: Must have `slug`, `name`, `code`, and `center` (`[lat, lng]`).
+2. **Kingdoms (`data/kingdoms.json`)**: Must have `slug`, `title`, `reign`, `country`, and a valid `countrySlug` matching a country in `countries.json`.
+3. **Kings (`data/kings.json`)**: Must have `slug`, `title`, `reign`, `kingdom`, `kingdomSlug` (matching a kingdom in `kingdoms.json`), and `countrySlug`.
+4. **Sites (`data/sites.json`)**: Must have `id`, `name`, `type`, `kingdomSlug` (matching a kingdom in `kingdoms.json`), `countrySlug`, and non-zero `coordinates` (`lat`, `lng`).
 
 ---
 
-## Check Deployment Status
+## 💻 Helpful CLI Commands
 
-### Option 1: GitHub Actions (Recommended)
-https://github.com/NimuthuGanegoda/WorldHistoryArchive/actions
-
-See all workflow runs and their status.
-
-### Option 2: Just Visit Your Site
-https://srilankanhistory.dev/
-
-If your changes are there, deployment is complete!
-
----
-
-## Important: Always Test Locally First
-
-Before pushing, make sure the build works:
 ```bash
-npm run build
+./wha stats                   # View total counts across all 4 tiers
+./wha validate                # Validate schema & foreign keys
+./wha search "Sigiriya"       # Full-text search from terminal
+./wha spotlight               # View today's 6 featured monarchs (SLST)
+./wha serve --port 8080       # Start local live server on http://localhost:8080
+./wha export-md --out docs    # Export entire archive to Markdown
 ```
-
-If you get errors, fix them locally, then push.
-
-### ⚠️ Common Build Issues to Avoid
-
-**1. Never Use Google Fonts**
-```bash
-# ❌ DO NOT USE - This will cause build failures:
-import { Inter } from 'next/font/google'
-
-# ✅ USE INSTEAD - Tailwind system fonts:
-className="font-sans"
-```
-
-**Why?** The build environment has restricted network access and cannot fetch from `fonts.googleapis.com`. This causes all builds to fail.
-
-**2. Check Dependencies**
-Always ensure new packages are in `package.json`:
-```bash
-npm install package-name
-git add package.json package-lock.json
-```
-
-**3. Validate Data Files**
-Before pushing JSON changes:
-```bash
-npm run validate
-```
-
----
-
-## If Something Goes Wrong
-
-### Build failed?
-```bash
-npm install          # Install all dependencies
-npm run build        # Check for errors
-npm run lint         # Check for syntax issues
-```
-
-### Need to add a package?
-```bash
-npm install leaflet  # Example package name
-git add package.json package-lock.json
-git commit -m "Add leaflet package"
-git push origin main
-```
-
----
-
-## That's It! 🚀
-
-Your workflow:
-```
-Edit files → git push → Auto-deploy → Website updated
-```
-
-For detailed guide, see: [DEPLOYMENT.md](./DEPLOYMENT.md)

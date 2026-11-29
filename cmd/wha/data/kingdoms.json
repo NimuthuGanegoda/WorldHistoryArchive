@@ -120,8 +120,8 @@
     "slug": "byzantine-empire",
     "title": "Byzantine (Eastern Roman) Empire",
     "reign": "330–1453 CE",
-    "country": "Rome & Italy",
-    "countrySlug": "rome",
+    "country": "Byzantine Empire",
+    "countrySlug": "byzantine",
     "capital": "Constantinople",
     "startYear": 330,
     "description": "Greek-speaking continuation of the Roman Empire centered on Constantinople, famed for Justinian law, Hagia Sophia, and 1,100 years of survival.",
@@ -189,7 +189,7 @@
     "title": "Classical Greece & Athens",
     "reign": "508–322 BCE",
     "country": "Ancient Greece",
-    "countrySlug": "greece",
+    "countrySlug": "ancient-greece",
     "capital": "Athens / Sparta",
     "startYear": -508,
     "description": "Era of independent poleis (city-states), democratic governance in Athens, Socrates, Plato, Aristotle, and the Persian War victories.",
@@ -983,5 +983,93 @@
     "reign": "1137–1974 CE",
     "capital": "Lalibela / Gondar / Addis Ababa",
     "description": "Continuous imperial Christian civilization famous for carving the eleven monolithic rock-hewn churches of Lalibela and the royal castles of Gondar."
+  },
+  {
+    "slug": "chola-occupation-lanka",
+    "title": "Chola Occupation of Rajarata (Mummudi Chola Mandalam)",
+    "reign": "993–1070 CE",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "capital": "Polonnaruwa (Jananathamangalam)",
+    "startYear": 993,
+    "description": "Imperial South Indian Chola conquest of northern Sri Lanka (Rajarata), shifting the island's administrative capital from Anuradhapura to fortified Polonnaruwa before liberation by Vijayabahu I.",
+    "biography": "Initiated by Rajaraja Chola I in 993 CE with the sacking of Anuradhapura and completed by Rajendra Chola I in 1017 CE upon capturing King Mahinda V, the Chola Empire incorporated Rajarata as the province of 'Mummudi Chola Mandalam'. Recognizing Polonnaruwa's strategic bottleneck along the Mahaweli River against Ruhuna resistance, the Cholas renamed it Jananathamangalam, erected Hindu Shiva Devales in Dravidian stone masonry, and controlled Indian Ocean trade across Trincomalee and Mantota for nearly eight decades until Prince Kitti (King Vijayabahu I) expelled Chola forces in 1070 CE.",
+    "sections": [
+      {
+        "heading": "Strategic Shift & Resistance",
+        "content": [
+          "993 CE: Rajaraja Chola I invades Rajarata and sacks Anuradhapura, establishing Polonnaruwa (Jananathamangalam) as the fortified military capital.",
+          "1017 CE: Rajendra Chola I captures King Mahinda V and the royal regalia, annexing Rajarata into the Chola Empire.",
+          "Construction of pure stone Dravidian Hindu shrines including Shiva Devale No. 2 at Polonnaruwa and expansion of Koneswaram at Trincomalee.",
+          "1055–1070 CE: Prolonged liberation campaign launched from Ruhuna by King Vijayabahu I, culminating in the recapture of Polonnaruwa and restoration of Sinhalese sovereignty."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "portuguese-ceylon",
+    "title": "Portuguese Ceylon (Ceilão)",
+    "reign": "1505–1658 CE",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "capital": "Colombo Fort",
+    "startYear": 1505,
+    "description": "First European colonial regime in Sri Lanka, beginning with Dom Lourenço de Almeida's arrival in 1505, controlling maritime cinnamon ports and coastal fortresses while fighting relentless wars against Sitawaka and Kandy.",
+    "biography": "Beginning with the storm-driven arrival of Dom Lourenço de Almeida at Colombo in 1505, the Portuguese Empire sought a monopoly over Sri Lanka's prized cinnamon, areca nut, and elephant trade. Exploiting the 1521 'Vijayaba Kollaya' partition of Kotte, the Portuguese installed King Dharmapala as a client ruler and claimed the lowland kingdom via the 1597 Malvana Convention, annexing the Jaffna Kingdom in 1619 under Filipe de Oliveira. Despite building a chain of coastal stone fortresses at Colombo, Galle, Jaffna, Trincomalee, Batticaloa, and Mannar, Portuguese Captains-General suffered catastrophic defeats whenever they marched into the Kandyan highlands—most famously at Mulleriyawa (1562), Danture (1594), Randeniwela (1630), and Gannoruwa (1638)—before being expelled by the Kandyan–Dutch (VOC) alliance in 1658.",
+    "sections": [
+      {
+        "heading": "Fortresses, Cinnamon Wars & Kandyan Defeats",
+        "content": [
+          "1505–1518 CE: Arrival of Dom Lourenço de Almeida and construction of the first Portuguese military stockade and fortress at Colombo.",
+          "1594–1638 CE: Disastrous interior invasions into the Kandyan Kingdom annihilated at Danture (Pedro Lopes de Sousa), Randeniwela (Constantino de Sá), and Gannoruwa (Diogo de Melo).",
+          "1619 CE: Conquest of the Jaffna Kingdom by Filipe de Oliveira and construction of Our Lady of Miracles Fortress at Jaffna.",
+          "1638–1658 CE: King Rajasinghe II of Kandy forges a military treaty with the Dutch VOC, leading to the fall of Galle (1640), Colombo (1656), and Jaffna (1658)."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dutch-voc-ceylon",
+    "title": "Dutch Ceylon — VOC Governorate (Nederlands-Ceylon)",
+    "reign": "1640–1796 CE",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "capital": "Galle (1640–1656) / Colombo Fort (1656–1796)",
+    "startYear": 1640,
+    "description": "Corporate colonial rule by the Dutch East India Company (Vereenigde Oostindische Compagnie / VOC), renowned for star-bastion coral fortresses, canal networks, Roman-Dutch Law, and the global cinnamon monopoly.",
+    "biography": "Invited by King Rajasinghe II of Kandy under the 1638 Kandyan Treaty to expel the Portuguese, the Dutch East India Company (Vereenigde Oostindische Compagnie — VOC) betrayed the agreement by retaining the captured coastal fortresses for supposed war debts. For 156 years, the VOC governed maritime Sri Lanka as one of its most lucrative corporate governorates, enforcing a ruthless monopoly over wild and cultivated cinnamon (peeled by the Chaliya/Salagama Department, the Mahabadda). The Dutch engineered massive Vauban-style star-bastion fortresses out of granite and coral at Galle, Jaffna, Matara, Trincomalee, Batticaloa, Kalpitiya, and Mannar; excavated the 100 km Hamilton and Colombo–Negombo canal network; codified Roman-Dutch Law and the Jaffna Thesawalamai Code; and fought the 1761–1766 Kandyan-Dutch War before surrendering the island to the British in 1796 during the Napoleonic Wars.",
+    "sections": [
+      {
+        "heading": "VOC Star Forts, Canals & Roman-Dutch Jurisprudence",
+        "content": [
+          "Masterpiece Vauban-style bastion fortifications engineered at Galle Fort (UNESCO World Heritage), Jaffna Pentagon Fort, Matara Star Fort, Fort Fredrick, and Kalpitiya.",
+          "Establishment of Roman-Dutch Law—which remains the bedrock of Sri Lankan civil jurisprudence today—and codification of Tamil customary law (Thesawalamai) in 1707.",
+          "Construction of extensive inland waterway canals linking Negombo, Muthurajawela, Colombo, and Kalutara to transport cinnamon, pearls, and elephants to VOC East Indiamen ships.",
+          "1765–1766 CE: Governor Iman Willem Falck forces the Treaty of Batticaloa (1766), ceding the entire coastline of Sri Lanka to the VOC and landlocking the Kandyan Kingdom."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "british-ceylon",
+    "title": "British Ceylon (Crown Colony of Ceylon)",
+    "reign": "1796–1948 CE",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "capital": "Colombo",
+    "startYear": 1796,
+    "description": "British imperial rule from the 1796 seizure of VOC ports and the 1815 Kandyan Convention to the 1818 Uva-Wellassa and 1848 Matale Rebellions, plantation transformation, and independence in 1948.",
+    "biography": "Seizing the coastal VOC settlements in 1796 and declared a British Crown Colony under the 1802 Treaty of Amiens, British Ceylon achieved what neither the Portuguese nor the Dutch VOC could: total island-wide rule. After the failed 1803 invasion of Kandy, Governor Robert Brownrigg and master intelligence chief John D'Oyly exploited divisions among the Kandyan nobility to depose King Sri Vikrama Rajasinha and sign the Kandyan Convention on March 2, 1815. Fierce patriotic uprisings erupted in the 1817–1818 Great Uva-Wellassa Rebellion (led by Keppetipola Disawe) and the 1848 Matale Rebellion (led by Veera Puran Appu and Gongalegoda Banda). Through the 1833 Colebrooke-Cameron Reforms, the British unified the island's administration, carved highlands into vast coffee, tea, and rubber plantations linked by daring mountain railways and military roads, and fortified Trincomalee and Colombo into the premier Royal Navy bastions of the Indian Ocean until Sri Lanka regained independence on February 4, 1948.",
+    "sections": [
+      {
+        "heading": "Conquest, Patriots' Rebellions & Imperial Transformation",
+        "content": [
+          "1796–1802 CE: Seizure of VOC maritime provinces by British East India Company forces and formal designation as the British Crown Colony of Ceylon.",
+          "March 2, 1815: Signing of the Kandyan Convention at the Magul Maduwa in Kandy, ending 2,358 years of unbroken indigenous monarchy.",
+          "1817–1818 & 1848 CE: Heroic anti-colonial wars of independence—the Great Uva-Wellassa Rebellion (Keppetipola Disawe) and the 1848 Matale Rebellion (Puran Appu & Gongalegoda Banda).",
+          "1833–1948 CE: Colebrooke-Cameron administrative unification, Ceylon Government Railway & Kadugannawa Pass engineering, tea economy expansion, and constitutional struggles leading to the 1948 Independence Act."
+        ]
+      }
+    ]
   }
 ]

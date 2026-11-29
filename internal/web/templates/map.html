@@ -11,7 +11,7 @@
         Google Earth 3D & Spatial Map
       </h1>
       <p class="text-[#86868b] text-xs sm:text-sm font-light mt-1">
-        Explore 82 ancient monuments, fortresses, and world wonders across 19 global civilizations in photorealistic 3D orbit or high-resolution satellite cartography.
+        Explore {{len .Sites}} ancient monuments, fortresses, and world wonders across {{len .Countries}} global civilizations in photorealistic 3D orbit or high-resolution satellite cartography.
       </p>
     </div>
 
@@ -88,15 +88,15 @@
     <div class="absolute top-5 left-5 right-5 z-20 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pointer-events-none">
       <!-- Search Input -->
       <div class="relative w-full sm:w-80 pointer-events-auto shadow-2xl">
-        <input type="text" id="map-search-input" placeholder="Search 82 ancient monuments..." 
+        <input type="text" id="map-search-input" placeholder="Search {{len .Sites}} ancient monuments..." 
                class="w-full bg-[#121216]/95 backdrop-blur-2xl text-xs rounded-full pl-9 pr-4 py-2.5 border border-white/[0.12] focus:outline-none focus:border-amber-400/50 text-white placeholder-[#86868b]">
         <span class="absolute left-3.5 top-3 text-xs text-[#86868b]">🔍</span>
       </div>
 
       <!-- Civilization & Wonder Filter Chips Carousel -->
       <div id="map-chips-bar" class="flex items-center gap-1.5 overflow-x-auto pb-1 pointer-events-auto bg-black/60 backdrop-blur-xl px-3 py-1.5 rounded-full border border-white/[0.08] shadow-2xl">
-        <button class="map-chip px-3 py-1 text-xs font-semibold rounded-full bg-white text-black apple-pill-btn shadow-md" data-slug="all">All Sites (82)</button>
-        <button class="map-chip px-3 py-1 text-xs font-bold rounded-full bg-amber-400 text-black shadow-md flex items-center gap-1 hover:bg-amber-300 transition-all" data-slug="wonders">🏆 World Wonders (16)</button>
+        <button class="map-chip px-3 py-1 text-xs font-semibold rounded-full bg-white text-black apple-pill-btn shadow-md" data-slug="all">All Sites ({{len .Sites}})</button>
+        <button class="map-chip px-3 py-1 text-xs font-bold rounded-full bg-amber-400 text-black shadow-md flex items-center gap-1 hover:bg-amber-300 transition-all" data-slug="wonders">🏆 World Wonders (18)</button>
         <button class="map-chip px-3 py-1 text-xs font-medium rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white" data-slug="sri-lanka">🇱🇰 Sri Lanka</button>
         <button class="map-chip px-3 py-1 text-xs font-medium rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white" data-slug="egypt">🇪🇬 Egypt</button>
         <button class="map-chip px-3 py-1 text-xs font-medium rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-white" data-slug="rome">🇮🇹 Rome</button>
@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ["china", "persia"],
         ["persia", "rome"],
         ["india", "sri-lanka"],
-        ["ancient-egypt", "ancient-greece"],
+        ["egypt", "ancient-greece"],
         ["ancient-greece", "rome"]
       ];
 

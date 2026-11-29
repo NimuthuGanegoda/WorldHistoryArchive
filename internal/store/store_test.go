@@ -145,3 +145,39 @@ func TestCountryKingdomHierarchy(t *testing.T) {
 	}
 }
 
+func TestCountryNameSlugResolutionAndValidation(t *testing.T) {
+	s := New()
+	countries := []models.Country{
+		{Name: "Ancient Egypt", Code: "EG", Slug: "egypt", Description: "Nile civilization."},
+		{Name: "Persia & Iran", Code: "IR", Slug: "persia", Description: "Iranian plateau empire."},
+	}
+	kingdoms := []models.Kingdom{
+		{Slug: "old-kingdom-egypt", Title: "Old Kingdom of Egypt", Reign: "2686–2181 BCE", Country: "Ancient Egypt"},
+		{Slug: "achaemenid-empire", Title: "Achaemenid Empire", Reign: "550–330 BCE", Country: "Persia & Iran"},
+	}
+	kings := []models.King{
+		{Slug: "khufu", Title: "Pharaoh Khufu", Kingdom: "Old Kingdom of Egypt", Country: "Ancient Egypt", Reign: "2589–2566 BCE"},
+		{Slug: "cyrus", Title: "Cyrus the Great", KingdomSlug: "achaemenid-empire", Country: "Persia & Iran", Reign: "559–530 BCE"},
+	}
+	sites := []models.Site{
+		{ID: "giza", Name: "Great Pyramid of Giza", Kingdom: "Old Kingdom of Egypt", Country: "Ancient Egypt", Coordinates: models.Coordinates{Lat: 29.9792, Lng: 31.1342}},
+		{ID: "persepolis", Name: "Persepolis", KingdomSlug: "achaemenid-empire", Country: "Persia & Iran", Coordinates: models.Coordinates{Lat: 29.9352, Lng: 52.8916}},
+	}
+
+	s.populate(kings, kingdoms, sites, countries)
+
+	if errs := s.Validate(); len(errs) > 0 {
+		t.Fatalf("expected 0 validation errors, got: %v", errs)
+	}
+
+	eg, ok := s.GetCountryBySlug("egypt")
+	if !ok || eg.KingdomsCount != 1 || eg.RulersCount != 1 || eg.SitesCount != 1 {
+		t.Errorf("expected Egypt counts 1/1/1, got %+v", eg)
+	}
+
+	ir, ok := s.GetCountryBySlug("persia")
+	if !ok || ir.KingdomsCount != 1 || ir.RulersCount != 1 || ir.SitesCount != 1 {
+		t.Errorf("expected Persia counts 1/1/1, got %+v", ir)
+	}
+}
+

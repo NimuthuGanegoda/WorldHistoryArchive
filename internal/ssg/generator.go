@@ -135,7 +135,11 @@ func (g *Generator) ExportMarkdown(outputDir string) error {
 
 	// 2. Export Kings
 	for _, k := range g.store.GetKings() {
-		kdDir := filepath.Join(outputDir, k.Kingdom)
+		kdSlug := k.KingdomSlug
+		if kdSlug == "" {
+			kdSlug = store.Slugify(k.Kingdom)
+		}
+		kdDir := filepath.Join(outputDir, kdSlug)
 		_ = os.MkdirAll(kdDir, 0755)
 
 		var kContent = fmt.Sprintf("# %s\n\n**Reign:** %s\n**Kingdom:** %s\n**Region:** %s\n\n## Biography\n\n%s\n",

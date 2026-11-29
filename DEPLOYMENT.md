@@ -5,116 +5,52 @@
 This website automatically builds and deploys to **GitHub Pages** at:
 **`https://nimuthuganegoda.github.io/WorldHistoryArchive/`**
 
-The deployment is handled natively by the Go Static Site Generator (SSG) via GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) whenever commits are merged into `main`.
+The deployment is handled natively by the Go Static Site Generator (SSG) via GitHub Actions ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) whenever commits are merged into `main`, or on a daily UTC cron for spotlight monarch rotation.
 
 ---
 
 ## ⚙️ Architecture & Build Pipeline
 
-1. **Trigger**: Push to `main`, manual dispatch, or daily UTC cron (for spotlight rotation).
-2. **Build Engine**: Pure Go binary compiles static HTML, JSON API endpoints, and assets to `./dist`.
-3. **GitHub Pages Deploy**: Deploys `./dist` artifact directly to GitHub Pages with `.nojekyll` and `404.html` fallback.
+1. **Trigger**: Push to `main`, manual dispatch (`workflow_dispatch`), or daily UTC cron (`0 19 * * *` / 00:30 SLST) for featured monarch rotation.
+2. **Validation & Tests**: Runs `go test -v ./...` and `./wha validate` to verify 100% referential integrity across all 19 civilizations, 82 dynasties, 286 monarchs, and 92 sites.
+3. **Build Engine**: Pure Go binary (`./wha build --out dist`) compiles static HTML pages and static JSON API endpoints directly to `./dist`.
+4. **GitHub Pages Deploy**: Deploys `./dist` artifact directly to GitHub Pages with `.nojekyll` and `404.html` fallback.
 
 ```bash
 # Local static build command
-./wha build --out dist
-```
+make ssg
+# or: ./wha build --out dist
 ```
 
 ### Build Output
-- **Location**: `./out` directory
-- **Pages**: 248+ static HTML pages
-- **Assets**: Optimized CSS, JS, and images
-
-## Troubleshooting
-
-### Build Failures
-
-#### Google Fonts Error
-**Error**: `Failed to fetch from Google Fonts`
-**Solution**: Use Tailwind system fonts
-```tsx
-// ❌ DON'T
-import { Inter } from 'next/font/google';
-
-// ✅ DO
-<body className="font-sans">
-```
-
-#### Duplicate Workflow Conflicts
-**Error**: `Missing environment. Ensure your workflow's deployment job has an environment`
-**Solution**: Remove duplicate workflows, keep only `nextjs.yml`
-
-#### Network Restrictions
-**Error**: Build hangs or fails to fetch external resources
-**Solution**: Remove all external dependencies (fonts, CDNs, etc.)
-
-### Deployment Verification
-
-1. **Check Workflow Status**:
-   - Visit: https://github.com/NimuthuGanegoda/WorldHistoryArchive/actions
-   - Look for green checkmarks ✅
-
-2. **Check Website**:
-   - Visit: https://srilankanhistory.dev/
-   - Verify your changes are live
-
-3. **Check Build Logs**:
-   - Click on workflow run
-   - Review build and deploy job logs
-
-## Custom Domain Setup
-
-The website uses a custom domain: `srilankanhistory.dev`
-
-### Configuration
-- **CNAME File**: `/CNAME` contains the domain
-- **DNS Settings**: Configured externally at domain registrar
-- **HTTPS**: Automatically enabled by GitHub Pages
-
-## Performance & Security
-
-### Build Optimizations
-- Static site generation (SSG)
-- Optimized assets and images
-- Minimal JavaScript bundle
-- CDN delivery via GitHub Pages
-
-### Security Headers
-Configured in `next.config.ts` (note: only work in dev mode with static export):
-- Strict-Transport-Security
-- X-Frame-Options: SAMEORIGIN
-- X-Content-Type-Options: nosniff
-- X-XSS-Protection
-
-For production, configure these headers in your DNS/hosting provider if needed.
-
-## Maintenance
-
-### Regular Tasks
-- ✅ Keep dependencies updated: `npm update`
-- ✅ Test builds before pushing to main
-- ✅ Monitor workflow runs for failures
-- ✅ Validate data integrity: `npm run validate`
-
-### Best Practices
-1. Work on feature branches, not directly on `main`
-2. Test locally before creating pull requests
-3. Review workflow logs if deployment fails
-4. Keep the single workflow pattern (no duplicates)
-
-## Support
-
-If you encounter deployment issues:
-
-1. Check GitHub Actions logs for detailed error messages
-2. Verify local build works: `npm run build`
-3. Ensure no external dependencies (fonts, CDNs) are added
-4. Confirm only `nextjs.yml` workflow exists
+- **Location**: `./dist` directory
+- **Pages**: 440+ pre-rendered static HTML pages (`/` + countries + kingdoms + kings + sites + timeline + map + about)
+- **Static JSON API**: Pre-baked `/api/*.json` endpoints for instant client-side search (`⌘K`) and 3D/2D map telemetry
 
 ---
 
-**Last Updated**: February 2026
-**Deployment Method**: GitHub Actions + GitHub Pages
-**Build Time**: ~2-3 minutes
-**Uptime Target**: 99.9%
+## 🔍 Deployment Verification
+
+1. **Check Workflow Status**:
+   - Visit: `https://github.com/NimuthuGanegoda/WorldHistoryArchive/actions`
+   - Confirm the **Deploy Go SSG to GitHub Pages** workflow succeeded ✅
+2. **Test Locally Before Pushing**:
+   ```bash
+   make test
+   make validate
+   make ssg
+   ```
+
+---
+
+## 🛡️ Performance & Security
+
+- **Zero Server Runtime Attack Surface**: Deployed as deterministic static HTML & JSON assets.
+- **Infallible Spatial Data Cache**: `home.html` and `map.html` embed baked JSON caches alongside static `/api/*.json` endpoints so 3D and 2D maps render instantaneously under any hosting path.
+- **Strict Referential Validation**: `./wha validate` enforces cross-entity foreign key validation (`kingdomSlug`, `countrySlug`, coordinates, and non-empty slugs/IDs).
+
+---
+
+**Last Updated**: November 2026
+**Deployment Method**: Pure Go 1.22 SSG + GitHub Actions + GitHub Pages
+**Build Time**: ~1.5 seconds (local SSG) / ~45 seconds (CI pipeline)

@@ -145,25 +145,85 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 	s.kingsByCountry = make(map[string][]models.King)
 	s.sitesByCountry = make(map[string][]models.Site)
 
-	// Map of kingdom slug to country slug for inference
-	kingdomToCountry := make(map[string]string)
-	for _, kd := range kingdoms {
-		cName := kd.Country
-		if cName == "" {
-			cName = "Sri Lanka"
+	// Map of country name (and slug) to canonical country slug
+	countryNameToSlug := make(map[string]string)
+	for i := range countries {
+		if countries[i].Slug == "" {
+			countries[i].Slug = Slugify(countries[i].Name)
 		}
-		cSlug := Slugify(cName)
-		kingdomToCountry[kd.Slug] = cSlug
-		kingdomToCountry[strings.ToLower(kd.Title)] = cSlug
+		cSlug := countries[i].Slug
+		countryNameToSlug[strings.ToLower(countries[i].Name)] = cSlug
+		countryNameToSlug[cSlug] = cSlug
+		countryNameToSlug[Slugify(countries[i].Name)] = cSlug
+	}
+	// Legacy alias mapping
+	countryNameToSlug["ancient-egypt"] = "egypt"
+	countryNameToSlug["greece"] = "ancient-greece"
+
+	resolveCountrySlug := func(rawSlug, rawName string) string {
+		if rawSlug != "" {
+			if canonical, ok := countryNameToSlug[strings.ToLower(rawSlug)]; ok {
+				return canonical
+			}
+		}
+		if rawName != "" {
+			if canonical, ok := countryNameToSlug[strings.ToLower(rawName)]; ok {
+				return canonical
+			}
+			if canonical, ok := countryNameToSlug[Slugify(rawName)]; ok {
+				return canonical
+			}
+		}
+		if rawSlug != "" {
+			return Slugify(rawSlug)
+		}
+		if rawName != "" {
+			return Slugify(rawName)
+		}
+		return "sri-lanka"
+	}
+
+	// Map of kingdom slug/title to canonical kingdom slug and country slug for inference
+	kingdomToCountry := make(map[string]string)
+	kingdomAliasToSlug := make(map[string]string)
+	for i := range kingdoms {
+		if kingdoms[i].Country == "" {
+			kingdoms[i].Country = "Sri Lanka"
+		}
+		cSlug := resolveCountrySlug(kingdoms[i].CountrySlug, kingdoms[i].Country)
+		kingdoms[i].CountrySlug = cSlug
+		kingdomToCountry[kingdoms[i].Slug] = cSlug
+		kingdomToCountry[strings.ToLower(kingdoms[i].Title)] = cSlug
+		kingdomAliasToSlug[kingdoms[i].Slug] = kingdoms[i].Slug
+		kingdomAliasToSlug[strings.ToLower(kingdoms[i].Title)] = kingdoms[i].Slug
+		kingdomAliasToSlug[Slugify(kingdoms[i].Title)] = kingdoms[i].Slug
+	}
+
+	resolveKingdomSlug := func(rawSlug, rawTitle string) string {
+		if rawSlug != "" {
+			if canonical, ok := kingdomAliasToSlug[strings.ToLower(rawSlug)]; ok {
+				return canonical
+			}
+		}
+		if rawTitle != "" {
+			if canonical, ok := kingdomAliasToSlug[strings.ToLower(rawTitle)]; ok {
+				return canonical
+			}
+			if canonical, ok := kingdomAliasToSlug[Slugify(rawTitle)]; ok {
+				return canonical
+			}
+		}
+		if rawSlug != "" {
+			return Slugify(rawSlug)
+		}
+		return Slugify(rawTitle)
 	}
 
 	// 1. Enrich and index Kings
 	for i := range kings {
 		kings[i].StartYear = ParseStartYear(kings[i].Reign)
-		if kings[i].KingdomSlug == "" && kings[i].Kingdom != "" {
-			kings[i].KingdomSlug = Slugify(kings[i].Kingdom)
-		}
-		if kings[i].Country == "" {
+		kings[i].KingdomSlug = resolveKingdomSlug(kings[i].KingdomSlug, kings[i].Kingdom)
+		if kings[i].Country == "" && kings[i].CountrySlug == "" {
 			if cSlug, ok := kingdomToCountry[kings[i].KingdomSlug]; ok {
 				kings[i].CountrySlug = cSlug
 			} else {
@@ -171,7 +231,7 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 				kings[i].CountrySlug = "sri-lanka"
 			}
 		} else {
-			kings[i].CountrySlug = Slugify(kings[i].Country)
+			kings[i].CountrySlug = resolveCountrySlug(kings[i].CountrySlug, kings[i].Country)
 		}
 
 		s.kingsBySlug[kings[i].Slug] = kings[i]
@@ -189,10 +249,8 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 
 	// 2. Enrich and index Sites
 	for i := range sites {
-		if sites[i].KingdomSlug == "" && sites[i].Kingdom != "" {
-			sites[i].KingdomSlug = Slugify(sites[i].Kingdom)
-		}
-		if sites[i].Country == "" {
+		sites[i].KingdomSlug = resolveKingdomSlug(sites[i].KingdomSlug, sites[i].Kingdom)
+		if sites[i].Country == "" && sites[i].CountrySlug == "" {
 			if cSlug, ok := kingdomToCountry[sites[i].KingdomSlug]; ok {
 				sites[i].CountrySlug = cSlug
 			} else {
@@ -200,7 +258,7 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 				sites[i].CountrySlug = "sri-lanka"
 			}
 		} else {
-			sites[i].CountrySlug = Slugify(sites[i].Country)
+			sites[i].CountrySlug = resolveCountrySlug(sites[i].CountrySlug, sites[i].Country)
 		}
 
 		s.sitesByID[sites[i].ID] = sites[i]
@@ -219,7 +277,7 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 		if kingdoms[i].Country == "" {
 			kingdoms[i].Country = "Sri Lanka"
 		}
-		kingdoms[i].CountrySlug = Slugify(kingdoms[i].Country)
+		kingdoms[i].CountrySlug = resolveCountrySlug(kingdoms[i].CountrySlug, kingdoms[i].Country)
 
 		rulerList := s.kingsByKingdom[kingdoms[i].Slug]
 		kingdoms[i].RulerCount = len(rulerList)
@@ -599,6 +657,11 @@ func (s *Store) Validate() []string {
 		if kd.Slug == "" {
 			errs = append(errs, fmt.Sprintf("Kingdom missing slug: %s", kd.Title))
 		}
+		if len(s.countries) > 0 {
+			if _, ok := s.countryBySlug[kd.CountrySlug]; !ok {
+				errs = append(errs, fmt.Sprintf("Kingdom %s references unknown countrySlug: %s", kd.Slug, kd.CountrySlug))
+			}
+		}
 	}
 
 	for _, k := range s.kings {
@@ -608,6 +671,16 @@ func (s *Store) Validate() []string {
 		if k.Title == "" {
 			errs = append(errs, fmt.Sprintf("King missing title: slug=%s", k.Slug))
 		}
+		if len(s.kingdoms) > 0 {
+			if _, ok := s.kingdomBySlug[k.KingdomSlug]; !ok {
+				errs = append(errs, fmt.Sprintf("King %s references unknown kingdomSlug: %s", k.Slug, k.KingdomSlug))
+			}
+		}
+		if len(s.countries) > 0 {
+			if _, ok := s.countryBySlug[k.CountrySlug]; !ok {
+				errs = append(errs, fmt.Sprintf("King %s references unknown countrySlug: %s", k.Slug, k.CountrySlug))
+			}
+		}
 	}
 
 	for _, site := range s.sites {
@@ -616,6 +689,16 @@ func (s *Store) Validate() []string {
 		}
 		if site.Coordinates.Lat == 0 && site.Coordinates.Lng == 0 {
 			errs = append(errs, fmt.Sprintf("Site missing coordinates: %s", site.Name))
+		}
+		if len(s.kingdoms) > 0 {
+			if _, ok := s.kingdomBySlug[site.KingdomSlug]; !ok {
+				errs = append(errs, fmt.Sprintf("Site %s references unknown kingdomSlug: %s", site.ID, site.KingdomSlug))
+			}
+		}
+		if len(s.countries) > 0 {
+			if _, ok := s.countryBySlug[site.CountrySlug]; !ok {
+				errs = append(errs, fmt.Sprintf("Site %s references unknown countrySlug: %s", site.ID, site.CountrySlug))
+			}
 		}
 	}
 

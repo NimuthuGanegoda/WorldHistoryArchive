@@ -27,7 +27,7 @@
         "infoBoxes": []
       }
     ],
-    "countrySlug": "sri-lanka",
+    "countrySlug": "india",
     "kingdomSlug": "maurya-empire"
   },
   {
@@ -132,10 +132,10 @@
   {
     "slug": "constantine-the-great",
     "title": "Emperor Constantine I the Great",
-    "kingdom": "Julio-Claudian Dynasty (Principate)",
-    "kingdomSlug": "julio-claudian-rome",
-    "country": "Rome & Italy",
-    "countrySlug": "rome",
+    "kingdom": "Byzantine (Eastern Roman) Empire",
+    "kingdomSlug": "byzantine-empire",
+    "country": "Byzantine Empire",
+    "countrySlug": "byzantine",
     "reign": "306–337 CE",
     "biography": "Transformative emperor who legalized Christianity across the empire via the Edict of Milan (313 CE), convened the First Council of Nicaea (325 CE), and founded the new imperial capital of Constantinople.",
     "internationalConnections": "Shifted the geopolitical center of the Greco-Roman world to the Bosporus, bridging Europe and Asia."
@@ -4527,5 +4527,280 @@
     "reign": "1402–1424 CE",
     "biography": "Visionary Ming emperor who moved the capital to Beijing, constructed the Forbidden City, rebuilt the Grand Canal, compiled the Yongle Encyclopedia, and sponsored Admiral Zheng He's seven epic maritime treasure voyages.",
     "internationalConnections": "Zheng He's treasure fleet established diplomatic ties with Sri Lanka (Kotte), India (Calicut), Hormuz, and East Africa (Malindi)."
+  },
+  {
+    "slug": "empress-suiko",
+    "title": "Empress Suiko (First Recorded Reigning Empress)",
+    "reign": "593–628 CE",
+    "kingdom": "Asuka & Nara Period",
+    "kingdomSlug": "asuka-nara",
+    "country": "Japan",
+    "countrySlug": "japan",
+    "biography": "First historically verified reigning Empress of Japan. Ruling alongside her regent Prince Shotoku, she officially recognized Buddhism, opened diplomatic embassies to Sui China, instituted the Twelve Level Cap and Rank System, and promulgated the Seventeen-Article Constitution.",
+    "internationalConnections": "Dispatched the first official Japanese imperial embassies (Kenzuishi) under Ono no Imoko to the Sui Dynasty court of Emperor Yang."
+  },
+  {
+    "slug": "pepin-the-short",
+    "title": "King Pepin the Short (Pepin III, First Carolingian King)",
+    "reign": "751–768 CE",
+    "kingdom": "Carolingian & Frankish Empire",
+    "kingdomSlug": "carolingian-empire",
+    "country": "France & Gaul",
+    "countrySlug": "france",
+    "biography": "Founder of the Carolingian royal dynasty and father of Charlemagne. Crowned King of the Franks by Pope Stephen II in 754 CE, he established the Papal States through the Donation of Pepin and unified Gaul under Carolingian rule.",
+    "internationalConnections": "Allied with the Papacy via the Donation of Pepin and exchanged diplomatic envoys with the Abbasid Caliphate of al-Mansur and Byzantine Emperor Constantine V."
+  },
+  {
+    "slug": "kinich-yax-kuk-mo",
+    "title": "K'inich Yax K'uk' Mo' (Founder of Copán Dynasty)",
+    "reign": "426–437 CE",
+    "kingdom": "Classic Maya Era",
+    "kingdomSlug": "maya-civilization",
+    "country": "Mesoamerica & Maya",
+    "countrySlug": "mesoamerica",
+    "biography": "Founder and first divine ruler (k'uhul ajaw) of the Classic Maya kingdom of Copán. Celebrated on Altar Q as the progenitor of a 16-ruler royal lineage that transformed the Copán valley into a scientific and artistic metropolis of the Maya world.",
+    "internationalConnections": "Maintained direct dynastic, military, and architectural alliances with Tikal and the central Mexican metropolis of Teotihuacan."
+  },
+  {
+    "slug": "themistocles",
+    "title": "Themistocles (Archon & Strategos of Athens)",
+    "reign": "493–471 BCE",
+    "kingdom": "Classical Greece & Athens",
+    "kingdomSlug": "classical-greece",
+    "country": "Ancient Greece",
+    "countrySlug": "ancient-greece",
+    "biography": "Visionary Athenian statesman and naval commander who persuaded Athens to use the silver mines of Laurium to construct a fleet of 200 triremes, leading the Greek Allied fleet to decisive victory over Xerxes I at the Battle of Salamis in 480 BCE.",
+    "internationalConnections": "Commanded pan-Hellenic naval forces against the Achaemenid Persian Empire and later served as governor of Magnesia under Persian King Artaxerxes I."
+  },
+  {
+    "slug": "tokugawa-iemitsu",
+    "title": "Tokugawa Iemitsu (Third Tokugawa Shogun)",
+    "reign": "1623–1651 CE",
+    "kingdom": "Edo (Tokugawa) Shogunate",
+    "kingdomSlug": "edo-shogunate",
+    "country": "Japan",
+    "countrySlug": "japan",
+    "biography": "Grandson of Tokugawa Ieyasu who codified the institutional pillars of the Edo Shogunate, enforcing the Sankin-kotai (alternate attendance) system over regional daimyo and enacting the Sakoku maritime edicts that preserved over two centuries of peace.",
+    "internationalConnections": "Restricted European trade exclusively to the Dutch East India Company at Dejima while maintaining regulated diplomatic relations with Joseon Korea and the Ryukyu Kingdom."
+  },
+  {
+    "slug": "emperor-vespasian",
+    "title": "Emperor Vespasian (Titus Flavius Vespasianus)",
+    "reign": "69–79 CE",
+    "kingdom": "Flavian Dynasty",
+    "kingdomSlug": "flavian-rome",
+    "country": "Rome & Italy",
+    "countrySlug": "rome",
+    "biography": "Founder of the Flavian Dynasty who restored political and fiscal stability to the Roman Empire following the Year of the Four Emperors. He initiated an ambitious public building program in Rome, most notably commissioning the Flavian Amphitheatre (The Colosseum).",
+    "internationalConnections": "Commanded legions in the Roman conquest of Britain, pacified the eastern frontier in Judaea, and reorganized provincial taxation across the Mediterranean."
+  },
+  {
+    "slug": "emperor-kanmu",
+    "title": "Emperor Kanmu (Founder of Heian-kyo / Kyoto)",
+    "reign": "781–806 CE",
+    "kingdom": "Heian Period",
+    "kingdomSlug": "heian-period",
+    "country": "Japan",
+    "countrySlug": "japan",
+    "biography": "Fiftieth Emperor of Japan who relocated the imperial capital from Nara to Heian-kyo (modern Kyoto) in 794 CE, inaugurating the nearly four-century Heian golden age of classical court culture while sponsoring the Buddhist monks Saicho and Kukai.",
+    "internationalConnections": "Authorized the final imperial embassies to Tang China, enabling Japanese scholars to bring Tendai and Shingon Buddhism back to Kyoto."
+  },
+  {
+    "slug": "fujiwara-no-michinaga",
+    "title": "Fujiwara no Michinaga (Supreme Heian Regent / Kampaku)",
+    "reign": "995–1027 CE",
+    "kingdom": "Heian Period (Classical Imperial Court)",
+    "kingdomSlug": "heian-japan",
+    "country": "Japan",
+    "countrySlug": "japan",
+    "biography": "The zenith of Fujiwara clan regency power at the Heian imperial court. Father to four empresses and grandfather to three emperors, his court patronized Lady Murasaki Shikibu (author of The Tale of Genji) and Sei Shonagon.",
+    "internationalConnections": "Engaged in informal maritime commerce with Song Dynasty Chinese merchants and Korean envoys via Dazaifu in Kyushu."
+  },
+  {
+    "slug": "ptolemy-i-soter",
+    "title": "Pharaoh Ptolemy I Soter (Founder of the Ptolemaic Dynasty)",
+    "reign": "305–282 BCE",
+    "kingdom": "Ptolemaic Kingdom of Egypt",
+    "kingdomSlug": "ptolemaic-dynasty",
+    "country": "Ancient Egypt",
+    "countrySlug": "egypt",
+    "biography": "Macedonian general and trusted companion of Alexander the Great who established the Ptolemaic Kingdom in Egypt. He founded the Mouseion and the Great Library of Alexandria, blending Hellenistic Greek and pharaonic Egyptian traditions.",
+    "internationalConnections": "Commissioned the Pharos Lighthouse of Alexandria and forged strategic alliances across the Hellenistic Mediterranean with Rhodes, Cyprus, and Seleucid Syria."
+  },
+  {
+    "slug": "emperor-septimius-severus",
+    "title": "Emperor Septimius Severus (Founder of the Severan Dynasty)",
+    "reign": "193–211 CE",
+    "kingdom": "Roman Empire",
+    "kingdomSlug": "roman-empire",
+    "country": "Rome & Italy",
+    "countrySlug": "rome",
+    "biography": "First African-born Roman Emperor, hailing from Leptis Magna in Libya. He founded the Severan Dynasty, expanded the imperial borders into Mesopotamia, fortified Hadrian's Wall in Britain, and reformed the Roman military and legal system.",
+    "internationalConnections": "Led victorious campaigns against the Parthian Empire (capturing Ctesiphon) and campaigned up to the Caledonian highlands of Scotland."
+  },
+  {
+    "slug": "khosrow-i-anushirvan",
+    "title": "Khosrow I Anushirvan (The Immortal Soul)",
+    "reign": "531–579 CE",
+    "kingdom": "Sasanian Empire (Neo-Persian Empire)",
+    "kingdomSlug": "sasanian-persia",
+    "country": "Persia & Iran",
+    "countrySlug": "persia",
+    "biography": "The most celebrated Shahanshah of the Sasanian Empire. He overhauled the imperial tax and military system, founded the Academy of Gondishapur, welcomed Neo-Platonic Greek philosophers fleeing Athens, and built the monumental Taq Kasra archway at Ctesiphon.",
+    "internationalConnections": "Signed the Eternal Peace treaty with Byzantine Emperor Justinian I, allied with the Göktürks to defeat the Hephthalites, and imported chess (Shatranj) from India."
+  },
+  {
+    "slug": "emperor-taizu-song",
+    "title": "Emperor Taizu of Song (Zhao Kuangyin)",
+    "reign": "960–976 CE",
+    "kingdom": "Song Dynasty (The Renaissance of Science & Arts)",
+    "kingdomSlug": "song-dynasty",
+    "country": "China",
+    "countrySlug": "china",
+    "biography": "Founder and first emperor of the Song Dynasty who ended the fragmentation of the Five Dynasties and Ten Kingdoms period. He subordinated military generals to civilian scholar-officials via the imperial examination system, sparking an unprecedented scientific and economic renaissance.",
+    "internationalConnections": "Expanded maritime Silk Road commerce across Southeast Asia and the Indian Ocean while negotiating diplomatic treaties with the Khitan Liao Dynasty."
+  },
+  {
+    "slug": "krishnadevaraya",
+    "title": "Emperor Krishnadevaraya (Golden Age of Vijayanagara)",
+    "reign": "1509–1529 CE",
+    "kingdom": "Vijayanagara Empire",
+    "kingdomSlug": "vijayanagara-empire",
+    "country": "India",
+    "countrySlug": "india",
+    "biography": "Greatest emperor of the Vijayanagara Empire in Southern India. An undefeated military commander and accomplished poet-scholar (author of the Telugu epic Amuktamalyada), he patronized the Ashtadiggajas literary court and built the iconic stone temples of Hampi.",
+    "internationalConnections": "Established strategic trade treaties with Portuguese Governor Afonso de Albuquerque in Goa to secure Arabian and Persian warhorses."
+  },
+  {
+    "slug": "rajendra-chola-i-lanka",
+    "title": "Emperor Rajendra Chola I (Conqueror of Rajarata)",
+    "reign": "1014–1044 CE",
+    "kingdom": "Chola Occupation of Rajarata (Mummudi Chola Mandalam)",
+    "kingdomSlug": "chola-occupation-lanka",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Son of Rajaraja Chola I who launched the decisive 1017 CE invasion of Sri Lanka, capturing King Mahinda V and the Sinhalese royal crown jewels, completing the annexation of Rajarata as Mummudi Chola Mandalam with Polonnaruwa as its fortified capital.",
+    "internationalConnections": "Commanded naval expeditions across the Bay of Bengal against the Srivijaya Empire in Malaya/Sumatra and sent diplomatic trade missions to Song Dynasty China."
+  },
+  {
+    "slug": "lourenco-de-almeida",
+    "title": "Dom Lourenço de Almeida (First Portuguese Commander in Ceylon)",
+    "reign": "1505–1506 CE",
+    "kingdom": "Portuguese Ceylon (Ceilão)",
+    "kingdomSlug": "portuguese-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Portuguese naval commander and son of Viceroy Francisco de Almeida who made landfall at Galle and Colombo in November 1505. He negotiated the first cinnamon tribute treaty with King Dharma Parakramabahu IX of Kotte and carved the famous 1505 Portuguese coat-of-arms boulder (Padrao) at Colombo harbour.",
+    "internationalConnections": "Operated under the Portuguese Estado da Índia centered at Cochin and Goa to intercept Moorish spice shipping across the Indian Ocean."
+  },
+  {
+    "slug": "constantino-de-sa",
+    "title": "Dom Constantino de Sá de Noronha (Captain-General of Portuguese Ceylon)",
+    "reign": "1618–1620 & 1623–1630 CE",
+    "kingdom": "Portuguese Ceylon (Ceilão)",
+    "kingdomSlug": "portuguese-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "The most formidable Portuguese Captain-General of Ceylon. He fortified Trincomalee (Fort Triquillimale, destroying the ancient Koneswaram Temple of a Thousand Pillars), built Batticaloa Fort, expelled Danish interlopers, and led the fateful 1630 invasion of Uva, where his army was encircled and annihilated by King Senarat and Prince Rajasinghe II at the Battle of Randeniwela.",
+    "internationalConnections": "Fought against Kandyan, Dutch VOC, and Danish East India Company forces competing for eastern Sri Lankan harbors."
+  },
+  {
+    "slug": "gerard-hulft",
+    "title": "Director-General Gerard Hulft (VOC Supreme Commander)",
+    "reign": "1655–1656 CE",
+    "kingdom": "Dutch Ceylon — VOC Governorate (Nederlands-Ceylon)",
+    "kingdomSlug": "dutch-voc-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Former Amsterdam City Secretary and Director-General of the Dutch East India Company (VOC) who sailed from Batavia with a massive fleet in 1655 to capture Kalutara and lay siege to Portuguese Colombo. He held high-level court diplomacy with King Rajasinghe II before being killed in action on the ramparts during the final siege of Colombo Fort in April 1656.",
+    "internationalConnections": "Coordinated VOC naval squadrons between Amsterdam, Batavia (Jakarta), and the Malabar/Coromandel coasts."
+  },
+  {
+    "slug": "rijckloff-van-goens",
+    "title": "Governor Rijckloff van Goens (VOC Governor of Ceylon & Governor-General)",
+    "reign": "1660–1675 CE",
+    "kingdom": "Dutch Ceylon — VOC Governorate (Nederlands-Ceylon)",
+    "kingdomSlug": "dutch-voc-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Architect of Dutch VOC supremacy in Sri Lanka. As Admiral and Governor of Dutch Ceylon, he captured Mannar and Jaffna Fort from the Portuguese in 1658, engineered the massive coral and granite star-bastions of Galle Fort and Jaffna Fort, and pursued an aggressive policy of encircling the Kandyan Kingdom to monopolize the island's cinnamon and pearl fisheries.",
+    "internationalConnections": "Defeated French Admiral Jacob Blanquet de la Haye's attempt to establish a French naval base at Trincomalee Bay in 1672 and later served as VOC Governor-General of the Dutch East Indies in Batavia."
+  },
+  {
+    "slug": "gustaaf-willem-van-imhoff",
+    "title": "Baron Gustaaf Willem van Imhoff (Reformist VOC Governor of Ceylon)",
+    "reign": "1736–1740 CE",
+    "kingdom": "Dutch Ceylon — VOC Governorate (Nederlands-Ceylon)",
+    "kingdomSlug": "dutch-voc-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Enlightened VOC Governor of Ceylon who stabilized relations with the Kandyan Court of King Sri Vijaya Rajasinha, established the first printing press in Sri Lanka (publishing Sinhala and Tamil type in 1737), expanded coconut and cinnamon plantations, and modernized the Roman-Dutch Landraad judicial courts.",
+    "internationalConnections": "Later appointed Governor-General of the Dutch East Indies in Batavia, integrating Ceylon's maritime commerce with Southeast Asian spice markets."
+  },
+  {
+    "slug": "iman-willem-falck",
+    "title": "Governor Iman Willem Falck (VOC Governor of the 1766 Treaty)",
+    "reign": "1765–1785 CE",
+    "kingdom": "Dutch Ceylon — VOC Governorate (Nederlands-Ceylon)",
+    "kingdomSlug": "dutch-voc-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Long-serving Ceylon-born VOC Governor who concluded the Kandyan-Dutch War by enforcing the historic Treaty of Batticaloa (1766) on King Kirti Sri Rajasinha—ceding the entire coastal belt of Sri Lanka (one Sinhalese mile inland) to the VOC and completely landlocking Kandy. He also pioneered systematic commercial cinnamon plantations in Maradana and Cinnamon Gardens (Colombo 07).",
+    "internationalConnections": "Defended Dutch Ceylon during the Fourth Anglo-Dutch War alongside French Admiral Pierre André de Suffren."
+  },
+  {
+    "slug": "frederick-north",
+    "title": "Governor Frederick North (First British Governor of Ceylon)",
+    "reign": "1798–1805 CE",
+    "kingdom": "British Ceylon (Crown Colony of Ceylon)",
+    "kingdomSlug": "british-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "First civil British Governor of Ceylon (later 5th Earl of Guilford), appointed following the capture of Dutch VOC maritime ports. He oversaw the transition from East India Company revenue administration to a British Crown Colony in 1802, abolished torture in judicial proceedings, and launched the disastrous First Kandyan War of 1803, in which Major Adam Davie's garrison was routed by King Sri Vikrama Rajasinha.",
+    "internationalConnections": "Administered Ceylon during the Napoleonic Wars under the British Colonial Office in London following the 1802 Treaty of Amiens."
+  },
+  {
+    "slug": "robert-brownrigg",
+    "title": "General Sir Robert Brownrigg (British Conqueror of Kandy)",
+    "reign": "1812–1820 CE",
+    "kingdom": "British Ceylon (Crown Colony of Ceylon)",
+    "kingdomSlug": "british-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "British Governor and Commander-in-Chief who, aided by fluent Sinhala intelligence chief Sir John D'Oyly and disaffected Kandyan Adigar Ehelepola, invaded the Kandyan Kingdom in 1815, captured King Sri Vikrama Rajasinha, and signed the Kandyan Convention of March 2, 1815. In 1817–1818, he ruthlessly suppressed the Great Uva-Wellassa Rebellion using scorched-earth tactics across Uva.",
+    "internationalConnections": "Integrated the entirety of Sri Lanka into the global British Empire and deported the last Kandyan royal family to Vellore Fort in British India."
+  },
+  {
+    "slug": "keppetipola-disawe",
+    "title": "Monarawila Keppetipola Disawe (National Hero of the 1818 Uva Rebellion)",
+    "reign": "1817–1818 CE (Great Liberation Uprising)",
+    "kingdom": "British Ceylon (Crown Colony of Ceylon)",
+    "kingdomSlug": "british-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Signatory to the 1815 Kandyan Convention (in antique Sinhala script) and Disawe of Uva. Originally dispatched by British Governor Brownrigg with 500 troops to crush the 1817 Uva-Wellassa uprising, Keppetipola famously returned his British weapons and ammunition to the colonial lines—declaring he would not slay his own countrymen with their own arms—and assumed supreme command of the liberation war until his capture and fearless execution at Bogambara on November 26, 1818.",
+    "internationalConnections": "Revered in both Sri Lankan and British military annals for his chivalrous battlefield code and stoic martyrdom."
+  },
+  {
+    "slug": "edward-barnes",
+    "title": "Lieutenant-General Sir Edward Barnes (Builder of the Colonial Road & Plantation Network)",
+    "reign": "1820–1822 & 1824–1831 CE",
+    "kingdom": "British Ceylon (Crown Colony of Ceylon)",
+    "kingdomSlug": "british-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Waterloo veteran and transformative British Governor who recognized that Kandy could never be permanently held without all-weather military roads. Collaborating with Major Thomas Skinner and Captain William Francis Dawson, he blasted the Colombo–Kandy highway through the Kadugannawa rock pass, bridged the Mahaweli River at Peradeniya, and established the first commercial coffee plantation at Gannoruwa.",
+    "internationalConnections": "Opened Sri Lanka's central highlands to global European capital and international maritime coffee and tea exports."
+  },
+  {
+    "slug": "veera-puran-appu",
+    "title": "Veera Puran Appu & Gongalegoda Banda (Leaders of the 1848 Matale Rebellion)",
+    "reign": "1848 CE (Matale Independence Uprising)",
+    "kingdom": "British Ceylon (Crown Colony of Ceylon)",
+    "kingdomSlug": "british-ceylon",
+    "country": "Sri Lanka",
+    "countrySlug": "sri-lanka",
+    "biography": "Leaders of the 1848 Matale Peasant Rebellion against British Governor Lord Torrington's oppressive gun, dog, shop, and road poll taxes and the seizure of peasant ancestral lands under the Crown Lands (Encroachments) Ordinance. Crowned by Buddhist monks at Dambulla Vihara to liberate Kandy, Puran Appu captured Matale before being captured and executed by British firing squad on August 8, 1848—triggering a British Parliamentary inquiry that recalled Governor Torrington.",
+    "internationalConnections": "The 1848 uprising echoed the 1848 Year of Revolutions across Europe and prompted a select committee investigation in the British House of Commons."
   }
 ]
