@@ -5,7 +5,7 @@
 ![Stack](https://img.shields.io/badge/Stack-Go_1.22_%26_WebGL_3D-00ADD8?style=flat-square&logo=go)
 ![Data](https://img.shields.io/badge/Data-JSON_Powered-FFD700?style=flat-square&logo=json)
 
-**World History Archive** is a high-performance knowledge platform and CLI engineered in **Go (Golang)** to preserve and visualize the complex narratives of human civilization. Leveraging an in-memory indexed store, sub-millisecond REST APIs, Three.js 3D planetary globe & Leaflet 2D spatial mapping, and deterministic Static Site Generation (SSG), it provides an elite research environment for exploring 19 world civilizations, 82 dynasties & colonial eras, 286 monarchs & governors, and 92 archaeological monuments & fortresses (including 18 World Wonders).
+**World History Archive** is a high-performance knowledge platform and CLI engineered in **Go (Golang)** to preserve and visualize the complex narratives of human civilization. Leveraging an in-memory indexed store, sub-millisecond REST APIs, Three.js 3D planetary globe & Leaflet 2D spatial mapping, and deterministic Static Site Generation (SSG), it provides an elite research environment for exploring 19 world civilizations, 82 dynasties & colonial eras, 286 monarchs & governors, and 102 archaeological monuments, colonial fortresses & demolished heritage sites (including 18 World Wonders).
 
 ---
 

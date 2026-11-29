@@ -10,7 +10,7 @@
    - **19 World Civilizations** (`data/countries.json`)
    - **82 Sovereign Dynasties & Colonial Eras** (`data/kingdoms.json`)
    - **286 Historical Monarchs, Governors & Freedom Heroes** (`data/kings.json`)
-   - **92 Archaeological Monuments, Colonial Forts & 18 World Wonders** (`data/sites.json`)
+   - **102 Archaeological Monuments, Colonial Forts, Demolished Sites & 18 World Wonders** (`data/sites.json`)
 
 3. **3D Planetary Globe & 2D Spatial Atlas** ✅
    - Photorealistic Three.js 3D Earth (NASA Blue Marble + rotating cloud atmosphere + anisotropic filtering + Fly-To horizon controls).

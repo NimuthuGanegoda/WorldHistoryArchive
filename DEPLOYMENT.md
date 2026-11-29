@@ -12,7 +12,7 @@ The deployment is handled natively by the Go Static Site Generator (SSG) via Git
 ## ⚙️ Architecture & Build Pipeline
 
 1. **Trigger**: Push to `main`, manual dispatch (`workflow_dispatch`), or daily UTC cron (`0 19 * * *` / 00:30 SLST) for featured monarch rotation.
-2. **Validation & Tests**: Runs `go test -v ./...` and `./wha validate` to verify 100% referential integrity across all 19 civilizations, 82 dynasties, 286 monarchs, and 92 sites.
+2. **Validation & Tests**: Runs `go test -v ./...` and `./wha validate` to verify 100% referential integrity across all 19 civilizations, 82 dynasties, 286 monarchs, and 102 sites.
 3. **Build Engine**: Pure Go binary (`./wha build --out dist`) compiles static HTML pages and static JSON API endpoints directly to `./dist`.
 4. **GitHub Pages Deploy**: Deploys `./dist` artifact directly to GitHub Pages with `.nojekyll` and `404.html` fallback.
 

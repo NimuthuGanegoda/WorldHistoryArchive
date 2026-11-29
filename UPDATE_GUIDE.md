@@ -7,7 +7,7 @@ All canonical historical datasets reside in `data/` (which are automatically cop
 - `data/countries.json` — Add or edit primary Civilizations / Countries (19 total)
 - `data/kingdoms.json` — Add or edit Dynasties & Eras (82 total)
 - `data/kings.json` — Add or edit Monarchs & Rulers (286 total)
-- `data/sites.json` — Add or edit Archaeological Monuments, Forts & World Wonders (92 total)
+- `data/sites.json` — Add or edit Archaeological Monuments, Forts, Demolished Sites & World Wonders (102 total)
 - `internal/web/templates/*.html` — Edit UI templates, 3D Globe, or 2D Leaflet Map
 
 ### 2️⃣ Validate, Test & Build Locally

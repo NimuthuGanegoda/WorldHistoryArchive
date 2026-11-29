@@ -123,6 +123,13 @@
     </div>
     {{end}}
 
+    {{if .Site.CurrentStatus}}
+    <div class="mt-8 pt-6 border-t border-white/[0.06]">
+      <h2 class="text-lg font-bold apple-headline text-[#f5f5f7] mb-2">🛡️ Current Preservation & Demolition Status</h2>
+      <p class="text-amber-300/90 leading-relaxed font-medium text-sm">{{.Site.CurrentStatus}}</p>
+    </div>
+    {{end}}
+
     <!-- Coordinates & Mini Map Action -->
     <div class="mt-10 p-6 rounded-3xl bg-white/[0.03] border border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
