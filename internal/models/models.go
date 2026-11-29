@@ -6,6 +6,18 @@ type InfoBox struct {
 	Content string `json:"content"`
 }
 
+// MediaVideo represents an embedded documentary, historical film, or YouTube lecture.
+type MediaVideo struct {
+	Title       string `json:"title"`
+	Category    string `json:"category"`              // e.g. "Historical Feature Film", "Archaeological Documentary", "3D Reconstruction"
+	Year        string `json:"year,omitempty"`        // e.g. "2008", "1979", "2018"
+	Director    string `json:"director,omitempty"`    // e.g. "Jayantha Chandrasiri", "Lester James Peries", "Ridley Scott"
+	Description string `json:"description,omitempty"` // Historical context & portrayal notes
+	YouTubeID   string `json:"youtubeId,omitempty"`   // Optional direct 11-char YouTube video ID
+	EmbedQuery  string `json:"embedQuery,omitempty"`  // Search/playlist query for embedded YouTube player
+	WatchURL    string `json:"watchUrl,omitempty"`    // Direct link to watch/search on YouTube
+}
+
 // Section represents a structured section in a biography or kingdom description.
 type Section struct {
 	Heading   string    `json:"heading"`
@@ -24,26 +36,28 @@ type King struct {
 	CountrySlug              string    `json:"countrySlug,omitempty"`
 	Biography                string    `json:"biography"`
 	Sections                 []Section `json:"sections,omitempty"`
-	InternationalConnections string    `json:"internationalConnections,omitempty"`
-	PrimarySources           []string  `json:"primarySources,omitempty"`
-	StartYear                int       `json:"startYear,omitempty"`
+	InternationalConnections string       `json:"internationalConnections,omitempty"`
+	PrimarySources           []string     `json:"primarySources,omitempty"`
+	Filmography              []MediaVideo `json:"filmography,omitempty"`
+	StartYear                int          `json:"startYear,omitempty"`
 }
 
 // Kingdom represents a historical dynasty, realm, or kingdom (Sub-Category).
 type Kingdom struct {
-	Slug           string    `json:"slug"`
-	Title          string    `json:"title"`
-	Reign          string    `json:"reign"`
-	Country        string    `json:"country,omitempty"`
-	CountrySlug    string    `json:"countrySlug,omitempty"`
-	Capital        string    `json:"capital,omitempty"`
-	StartYear      int       `json:"startYear,omitempty"`
-	RulerCount     int       `json:"rulerCount,omitempty"`
-	SiteCount      int       `json:"siteCount,omitempty"`
-	Description    string    `json:"description,omitempty"`
-	Biography      string    `json:"biography,omitempty"`
-	Sections       []Section `json:"sections,omitempty"`
-	PrimarySources []string  `json:"primarySources,omitempty"`
+	Slug           string       `json:"slug"`
+	Title          string       `json:"title"`
+	Reign          string       `json:"reign"`
+	Country        string       `json:"country,omitempty"`
+	CountrySlug    string       `json:"countrySlug,omitempty"`
+	Capital        string       `json:"capital,omitempty"`
+	StartYear      int          `json:"startYear,omitempty"`
+	RulerCount     int          `json:"rulerCount,omitempty"`
+	SiteCount      int          `json:"siteCount,omitempty"`
+	Description    string       `json:"description,omitempty"`
+	Biography      string       `json:"biography,omitempty"`
+	Sections       []Section    `json:"sections,omitempty"`
+	PrimarySources []string     `json:"primarySources,omitempty"`
+	Filmography    []MediaVideo `json:"filmography,omitempty"`
 }
 
 // Coordinates represents geographic latitude and longitude.
@@ -72,8 +86,9 @@ type Site struct {
 	Dimensions              string      `json:"dimensions,omitempty"`
 	Materials               string      `json:"materials,omitempty"`
 	Epigraphy               string      `json:"epigraphy,omitempty"`
-	PrimarySources          []string    `json:"primarySources,omitempty"`
-	Sections                []Section   `json:"sections,omitempty"`
+	PrimarySources          []string     `json:"primarySources,omitempty"`
+	Filmography             []MediaVideo `json:"filmography,omitempty"`
+	Sections                []Section    `json:"sections,omitempty"`
 	GoogleMapsURL           string      `json:"googleMapsUrl,omitempty"`
 	Media                   []string    `json:"media,omitempty"`
 	Coordinates             Coordinates `json:"coordinates"`

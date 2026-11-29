@@ -144,6 +144,13 @@ func (g *Generator) ExportMarkdown(outputDir string) error {
 			}
 			kdContent += "\n"
 		}
+		if len(kd.Filmography) > 0 {
+			kdContent += "## Cinema, Historical Films & Video Documentaries\n\n"
+			for _, v := range kd.Filmography {
+				kdContent += fmt.Sprintf("- **[%s](%s)** (%s, %s) — %s\n", v.Title, v.WatchURL, v.Category, v.Year, v.Description)
+			}
+			kdContent += "\n"
+		}
 		_ = os.WriteFile(filepath.Join(kdDir, "index.md"), []byte(kdContent), 0644)
 	}
 	_ = os.WriteFile(filepath.Join(outputDir, "kingdoms.md"), []byte(kingdomIndex), 0644)
@@ -180,6 +187,13 @@ func (g *Generator) ExportMarkdown(outputDir string) error {
 			}
 		}
 
+		if len(k.Filmography) > 0 {
+			kContent += "\n## Cinema, Historical Films & Video Documentaries\n\n"
+			for _, v := range k.Filmography {
+				kContent += fmt.Sprintf("- **[%s](%s)** (%s, %s) — %s\n", v.Title, v.WatchURL, v.Category, v.Year, v.Description)
+			}
+		}
+
 		_ = os.WriteFile(filepath.Join(kdDir, k.Slug+".md"), []byte(kContent), 0644)
 	}
 
@@ -193,6 +207,12 @@ func (g *Generator) ExportMarkdown(outputDir string) error {
 			siteContent += "\n## Primary Sources & Archaeological Citations\n\n"
 			for _, src := range site.PrimarySources {
 				siteContent += fmt.Sprintf("- %s\n", src)
+			}
+		}
+		if len(site.Filmography) > 0 {
+			siteContent += "\n## Embedded Video Tours, 3D Reconstructions & Films\n\n"
+			for _, v := range site.Filmography {
+				siteContent += fmt.Sprintf("- **[%s](%s)** (%s, %s) — %s\n", v.Title, v.WatchURL, v.Category, v.Year, v.Description)
 			}
 		}
 		_ = os.WriteFile(filepath.Join(sitesDir, site.ID+".md"), []byte(siteContent), 0644)
