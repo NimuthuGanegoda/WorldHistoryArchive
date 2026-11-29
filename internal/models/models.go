@@ -25,23 +25,25 @@ type King struct {
 	Biography                string    `json:"biography"`
 	Sections                 []Section `json:"sections,omitempty"`
 	InternationalConnections string    `json:"internationalConnections,omitempty"`
+	PrimarySources           []string  `json:"primarySources,omitempty"`
 	StartYear                int       `json:"startYear,omitempty"`
 }
 
 // Kingdom represents a historical dynasty, realm, or kingdom (Sub-Category).
 type Kingdom struct {
-	Slug        string    `json:"slug"`
-	Title       string    `json:"title"`
-	Reign       string    `json:"reign"`
-	Country     string    `json:"country,omitempty"`
-	CountrySlug string    `json:"countrySlug,omitempty"`
-	Capital     string    `json:"capital,omitempty"`
-	StartYear   int       `json:"startYear,omitempty"`
-	RulerCount  int       `json:"rulerCount,omitempty"`
-	SiteCount   int       `json:"siteCount,omitempty"`
-	Description string    `json:"description,omitempty"`
-	Biography   string    `json:"biography,omitempty"`
-	Sections    []Section `json:"sections,omitempty"`
+	Slug           string    `json:"slug"`
+	Title          string    `json:"title"`
+	Reign          string    `json:"reign"`
+	Country        string    `json:"country,omitempty"`
+	CountrySlug    string    `json:"countrySlug,omitempty"`
+	Capital        string    `json:"capital,omitempty"`
+	StartYear      int       `json:"startYear,omitempty"`
+	RulerCount     int       `json:"rulerCount,omitempty"`
+	SiteCount      int       `json:"siteCount,omitempty"`
+	Description    string    `json:"description,omitempty"`
+	Biography      string    `json:"biography,omitempty"`
+	Sections       []Section `json:"sections,omitempty"`
+	PrimarySources []string  `json:"primarySources,omitempty"`
 }
 
 // Coordinates represents geographic latitude and longitude.
@@ -67,6 +69,11 @@ type Site struct {
 	Architecture            string      `json:"architecture,omitempty"`
 	Significance            string      `json:"significance,omitempty"`
 	CurrentStatus           string      `json:"currentStatus,omitempty"`
+	Dimensions              string      `json:"dimensions,omitempty"`
+	Materials               string      `json:"materials,omitempty"`
+	Epigraphy               string      `json:"epigraphy,omitempty"`
+	PrimarySources          []string    `json:"primarySources,omitempty"`
+	Sections                []Section   `json:"sections,omitempty"`
 	GoogleMapsURL           string      `json:"googleMapsUrl,omitempty"`
 	Media                   []string    `json:"media,omitempty"`
 	Coordinates             Coordinates `json:"coordinates"`

@@ -128,7 +128,22 @@ func (g *Generator) ExportMarkdown(outputDir string) error {
 		kdDir := filepath.Join(outputDir, kd.Slug)
 		_ = os.MkdirAll(kdDir, 0755)
 
-		var kdContent = fmt.Sprintf("# %s\n\n*Period: %s* • *Region: %s*\n\n%s\n\n## Monarchs\n\n", kd.Title, kd.Reign, kd.Country, kd.Description)
+		var kdContent = fmt.Sprintf("# %s\n\n*Period: %s* • *Region: %s* • *Capital: %s*\n\n%s\n\n", kd.Title, kd.Reign, kd.Country, kd.Capital, kd.Biography)
+		for _, sec := range kd.Sections {
+			if sec.Heading != "" {
+				kdContent += fmt.Sprintf("## %s\n\n", sec.Heading)
+			}
+			for _, p := range sec.Content {
+				kdContent += fmt.Sprintf("%s\n\n", p)
+			}
+		}
+		if len(kd.PrimarySources) > 0 {
+			kdContent += "## Primary Chronicles & Archival Sources\n\n"
+			for _, src := range kd.PrimarySources {
+				kdContent += fmt.Sprintf("- %s\n", src)
+			}
+			kdContent += "\n"
+		}
 		_ = os.WriteFile(filepath.Join(kdDir, "index.md"), []byte(kdContent), 0644)
 	}
 	_ = os.WriteFile(filepath.Join(outputDir, "kingdoms.md"), []byte(kingdomIndex), 0644)
@@ -145,8 +160,24 @@ func (g *Generator) ExportMarkdown(outputDir string) error {
 		var kContent = fmt.Sprintf("# %s\n\n**Reign:** %s\n**Kingdom:** %s\n**Region:** %s\n\n## Biography\n\n%s\n",
 			k.Title, k.Reign, k.Kingdom, k.Country, k.Biography)
 
+		for _, sec := range k.Sections {
+			if sec.Heading != "" {
+				kContent += fmt.Sprintf("\n## %s\n\n", sec.Heading)
+			}
+			for _, p := range sec.Content {
+				kContent += fmt.Sprintf("%s\n\n", p)
+			}
+		}
+
 		if k.InternationalConnections != "" {
 			kContent += fmt.Sprintf("\n## International Connections\n\n%s\n", k.InternationalConnections)
+		}
+
+		if len(k.PrimarySources) > 0 {
+			kContent += "\n## Primary Chronicles, Epigraphy & Scholarly Sources\n\n"
+			for _, src := range k.PrimarySources {
+				kContent += fmt.Sprintf("- %s\n", src)
+			}
 		}
 
 		_ = os.WriteFile(filepath.Join(kdDir, k.Slug+".md"), []byte(kContent), 0644)
@@ -156,8 +187,14 @@ func (g *Generator) ExportMarkdown(outputDir string) error {
 	sitesDir := filepath.Join(outputDir, "sites")
 	_ = os.MkdirAll(sitesDir, 0755)
 	for _, site := range g.store.GetSites() {
-		siteContent := fmt.Sprintf("# %s\n\n**Type:** %s\n**Kingdom:** %s\n**Period:** %s\n**Coordinates:** %f, %f\n\n## Description\n\n%s\n\n## History\n\n%s\n",
-			site.Name, site.Type, site.Kingdom, site.Period, site.Coordinates.Lat, site.Coordinates.Lng, site.Description, site.History)
+		siteContent := fmt.Sprintf("# %s\n\n**Type:** %s\n**Kingdom:** %s\n**Period:** %s\n**Built By:** %s\n**Coordinates:** %f, %f\n**Status:** %s\n\n## Description\n\n%s\n\n## History\n\n%s\n\n## Engineering & Construction\n\n%s\n\n## Architecture\n\n%s\n\n## Technical Specifications\n\n- **Dimensions:** %s\n- **Materials:** %s\n- **Epigraphy:** %s\n",
+			site.Name, site.Type, site.Kingdom, site.Period, site.BuiltBy, site.Coordinates.Lat, site.Coordinates.Lng, site.CurrentStatus, site.Description, site.History, site.Construction, site.Architecture, site.Dimensions, site.Materials, site.Epigraphy)
+		if len(site.PrimarySources) > 0 {
+			siteContent += "\n## Primary Sources & Archaeological Citations\n\n"
+			for _, src := range site.PrimarySources {
+				siteContent += fmt.Sprintf("- %s\n", src)
+			}
+		}
 		_ = os.WriteFile(filepath.Join(sitesDir, site.ID+".md"), []byte(siteContent), 0644)
 	}
 

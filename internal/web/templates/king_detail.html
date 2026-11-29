@@ -76,6 +76,20 @@
       </p>
     </div>
     {{end}}
+
+    <!-- Primary Historical & Epigraphic Sources -->
+    {{if .King.PrimarySources}}
+    <div class="mt-8 p-6 rounded-2xl bg-amber-500/[0.04] border border-amber-400/20">
+      <h2 class="text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-3 flex items-center gap-2">
+        📚 Primary Chronicles, Epigraphy & Scholarly Sources
+      </h2>
+      <ul class="space-y-2 text-xs text-[#d1d5db] font-light list-disc pl-5">
+        {{range .King.PrimarySources}}
+        <li class="leading-relaxed">{{.}}</li>
+        {{end}}
+      </ul>
+    </div>
+    {{end}}
   </article>
 </div>
 {{end}}

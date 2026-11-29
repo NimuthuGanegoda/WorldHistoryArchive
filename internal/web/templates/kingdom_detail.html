@@ -50,6 +50,29 @@
       {{range .Content}}
       <p class="text-[#86868b] mb-4 leading-relaxed font-light">{{.}}</p>
       {{end}}
+      {{if .InfoBoxes}}
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+        {{range .InfoBoxes}}
+        <div class="bg-white/[0.03] p-5 rounded-2xl border border-white/[0.06]">
+          <h3 class="text-xs font-bold text-amber-300 mb-1.5 uppercase tracking-wider">{{.Title}}</h3>
+          <p class="text-xs text-[#86868b] leading-relaxed font-light">{{.Content}}</p>
+        </div>
+        {{end}}
+      </div>
+      {{end}}
+    </div>
+    {{end}}
+
+    {{if .Kingdom.PrimarySources}}
+    <div class="mt-8 p-6 rounded-2xl bg-amber-500/[0.04] border border-amber-400/20">
+      <h2 class="text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-3 flex items-center gap-2">
+        📚 Primary Chronicles, Epigraphy & Archival Sources
+      </h2>
+      <ul class="space-y-2 text-xs text-[#d1d5db] font-light list-disc pl-5">
+        {{range .Kingdom.PrimarySources}}
+        <li class="leading-relaxed">{{.}}</li>
+        {{end}}
+      </ul>
     </div>
     {{end}}
   </article>
