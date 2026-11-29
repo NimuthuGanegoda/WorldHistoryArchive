@@ -91,16 +91,116 @@
       const basePath = isGitHubPages ? '/' + pathParts[0] : '';
       window.WHA_BASE = basePath;
 
-      if (basePath) {
-        document.addEventListener('DOMContentLoaded', () => {
-          document.querySelectorAll('a[href^="/"]').forEach(a => {
-            const currentHref = a.getAttribute('href');
-            if (currentHref && !currentHref.startsWith(basePath)) {
-              a.setAttribute('href', basePath + currentHref);
+      const countrySlugAliases = {
+        'ancient-egypt': 'egypt',
+        'greece': 'ancient-greece',
+        'great-britain': 'britain',
+        'persia-&-iran': 'persia',
+        'rome-&-italy': 'rome',
+        'france-&-gaul': 'france',
+        'inca-&-andes': 'inca',
+        'mesoamerica-&-maya': 'mesoamerica',
+        'mesopotamia-&-iraq': 'mesopotamia',
+        'mali-&-west-africa': 'mali',
+        'kingdom-of-aksum-&-ethiopia': 'ethiopia',
+        'khmer-empire-(angkor)': 'khmer',
+        'byzantine-empire': 'byzantine',
+        'mongol-empire': 'mongol',
+        'ottoman-empire': 'ottoman'
+      };
+      const kingdomSlugAliases = {
+        'gampola-kingdom': 'gampola',
+        'kandyan-kingdom': 'kandyan',
+        'jaffna-kingdom': 'jaffna',
+        'old-kingdom': 'old-kingdom-egypt',
+        'new-kingdom': 'new-kingdom-egypt',
+        'neo-babylonian': 'babylonian-empire',
+        'achaemenid': 'achaemenid-empire',
+        'nabataean': 'achaemenid-persia',
+        'ancient-britain': 'tudor-era'
+      };
+
+      function healHref(href) {
+        if (!href || !href.startsWith('/')) return href;
+        let healed = href;
+        Object.keys(countrySlugAliases).forEach(alias => {
+          if (healed.includes('/countries/' + alias)) {
+            healed = healed.replace('/countries/' + alias, '/countries/' + countrySlugAliases[alias]);
+          }
+        });
+        Object.keys(kingdomSlugAliases).forEach(alias => {
+          if (healed.includes('/kingdoms/' + alias)) {
+            healed = healed.replace('/kingdoms/' + alias, '/kingdoms/' + kingdomSlugAliases[alias]);
+          }
+        });
+        if (basePath && !healed.startsWith(basePath)) {
+          healed = basePath + healed;
+        }
+        return healed;
+      }
+
+      
+      window.WHA_HEAL_FETCH = function(endpoint) {
+        const clean = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
+        const cacheKey = 'wha_cache_' + clean;
+        const primaryUrl = basePath + (clean.endsWith('.json') ? clean : clean + '.json');
+        const secondaryUrl = basePath + clean;
+
+        return fetch(primaryUrl)
+          .then(res => {
+            if (!res.ok) throw new Error('Primary API 404');
+            return res.json();
+          })
+          .catch(() => fetch(secondaryUrl).then(r => {
+            if (!r.ok) throw new Error('Secondary API 404');
+            return r.json();
+          }))
+          .then(data => {
+            try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch(e) {}
+            return data;
+          })
+          .catch(() => {
+            try {
+              const cached = sessionStorage.getItem(cacheKey);
+              if (cached) return JSON.parse(cached);
+            } catch(e) {}
+            return [];
+          });
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        
+        document.querySelectorAll('a[href^="/"]').forEach(a => {
+          const currentHref = a.getAttribute('href');
+          const healed = healHref(currentHref);
+          if (healed !== currentHref) {
+            a.setAttribute('href', healed);
+          }
+        });
+
+        
+        document.querySelectorAll('img').forEach(img => {
+          img.addEventListener('error', function() {
+            if (!this.dataset.healed) {
+              this.dataset.healed = 'true';
+              this.style.display = 'none';
             }
           });
         });
-      }
+
+        
+        const currentPath = window.location.pathname;
+        Object.keys(countrySlugAliases).forEach(alias => {
+          if (currentPath.endsWith('/countries/' + alias) || currentPath.endsWith('/countries/' + alias + '/')) {
+            window.location.replace(basePath + '/countries/' + countrySlugAliases[alias]);
+          }
+        });
+        Object.keys(kingdomSlugAliases).forEach(alias => {
+          if (currentPath.endsWith('/kingdoms/' + alias) || currentPath.endsWith('/kingdoms/' + alias + '/')) {
+            window.location.replace(basePath + '/kingdoms/' + kingdomSlugAliases[alias]);
+          }
+        });
+      });
     })();
   </script>
 </head>
@@ -443,6 +543,7 @@
       let activeFilter = 'all';
 
       function loadSearchJSON(endpoint) {
+        if (window.WHA_HEAL_FETCH) return window.WHA_HEAL_FETCH(endpoint);
         const base = window.WHA_BASE || '';
         const clean = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
         const url = base + (clean.endsWith('.json') ? clean : clean + '.json');
