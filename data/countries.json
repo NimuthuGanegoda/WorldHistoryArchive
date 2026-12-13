@@ -63,7 +63,7 @@
   },
   {
     "slug": "france",
-    "name": "France & Gaul",
+    "name": "France \u0026 Gaul",
     "code": "FR",
     "center": [
       46.2276,
@@ -105,7 +105,7 @@
   },
   {
     "slug": "inca",
-    "name": "Inca & Andes",
+    "name": "Inca \u0026 Andes",
     "code": "PE",
     "center": [
       -12.0464,
@@ -178,7 +178,7 @@
   },
   {
     "slug": "ethiopia",
-    "name": "Kingdom of Aksum & Ethiopia",
+    "name": "Kingdom of Aksum \u0026 Ethiopia",
     "code": "ET",
     "center": [
       9.145,
@@ -199,7 +199,7 @@
   },
   {
     "slug": "mali",
-    "name": "Mali & West Africa",
+    "name": "Mali \u0026 West Africa",
     "code": "ML",
     "center": [
       17.5707,
@@ -220,7 +220,7 @@
   },
   {
     "slug": "mesoamerica",
-    "name": "Mesoamerica & Maya",
+    "name": "Mesoamerica \u0026 Maya",
     "code": "MX",
     "center": [
       19.4326,
@@ -241,7 +241,7 @@
   },
   {
     "slug": "mesopotamia",
-    "name": "Mesopotamia & Iraq",
+    "name": "Mesopotamia \u0026 Iraq",
     "code": "IQ",
     "center": [
       33.2232,
@@ -282,7 +282,7 @@
   },
   {
     "slug": "persia",
-    "name": "Persia & Iran",
+    "name": "Persia \u0026 Iran",
     "code": "IR",
     "center": [
       32.4279,
@@ -303,7 +303,7 @@
   },
   {
     "slug": "rome",
-    "name": "Rome & Italy",
+    "name": "Rome \u0026 Italy",
     "code": "IT",
     "center": [
       41.8719,
@@ -345,7 +345,7 @@
   },
   {
     "slug": "arabia",
-    "name": "Arabia & Levant",
+    "name": "Arabia \u0026 Levant",
     "code": "ARB",
     "center": [
       30.3285,
