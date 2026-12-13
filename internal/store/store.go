@@ -16,20 +16,20 @@ import (
 
 // Store holds the in-memory indexed historical datasets.
 type Store struct {
-	mu                 sync.RWMutex
-	kings              []models.King
-	kingdoms           []models.Kingdom
-	sites              []models.Site
-	countries          []models.Country
-	kingsBySlug        map[string]models.King
-	kingdomBySlug      map[string]models.Kingdom
-	sitesByID          map[string]models.Site
-	countryBySlug      map[string]models.Country
-	kingsByKingdom     map[string][]models.King
-	sitesByKingdom     map[string][]models.Site
-	kingdomsByCountry  map[string][]models.Kingdom
-	kingsByCountry     map[string][]models.King
-	sitesByCountry     map[string][]models.Site
+	mu                sync.RWMutex
+	kings             []models.King
+	kingdoms          []models.Kingdom
+	sites             []models.Site
+	countries         []models.Country
+	kingsBySlug       map[string]models.King
+	kingdomBySlug     map[string]models.Kingdom
+	sitesByID         map[string]models.Site
+	countryBySlug     map[string]models.Country
+	kingsByKingdom    map[string][]models.King
+	sitesByKingdom    map[string][]models.Site
+	kingdomsByCountry map[string][]models.Kingdom
+	kingsByCountry    map[string][]models.King
+	sitesByCountry    map[string][]models.Site
 }
 
 // New creates an uninitialized Store instance.
@@ -160,6 +160,11 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 	countryNameToSlug["ancient-egypt"] = "egypt"
 	countryNameToSlug["greece"] = "ancient-greece"
 
+	countryNameBySlug := make(map[string]string, len(countries))
+	for i := range countries {
+		countryNameBySlug[countries[i].Slug] = countries[i].Name
+	}
+
 	resolveCountrySlug := func(rawSlug, rawName string) string {
 		if rawSlug != "" {
 			if canonical, ok := countryNameToSlug[strings.ToLower(rawSlug)]; ok {
@@ -186,17 +191,22 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 	// Map of kingdom slug/title to canonical kingdom slug and country slug for inference
 	kingdomToCountry := make(map[string]string)
 	kingdomAliasToSlug := make(map[string]string)
+	kingdomTitleBySlug := make(map[string]string, len(kingdoms))
 	for i := range kingdoms {
 		if kingdoms[i].Country == "" {
 			kingdoms[i].Country = "Sri Lanka"
 		}
 		cSlug := resolveCountrySlug(kingdoms[i].CountrySlug, kingdoms[i].Country)
 		kingdoms[i].CountrySlug = cSlug
+		if name, ok := countryNameBySlug[cSlug]; ok && name != "" {
+			kingdoms[i].Country = name
+		}
 		kingdomToCountry[kingdoms[i].Slug] = cSlug
 		kingdomToCountry[strings.ToLower(kingdoms[i].Title)] = cSlug
 		kingdomAliasToSlug[kingdoms[i].Slug] = kingdoms[i].Slug
 		kingdomAliasToSlug[strings.ToLower(kingdoms[i].Title)] = kingdoms[i].Slug
 		kingdomAliasToSlug[Slugify(kingdoms[i].Title)] = kingdoms[i].Slug
+		kingdomTitleBySlug[kingdoms[i].Slug] = kingdoms[i].Title
 	}
 
 	resolveKingdomSlug := func(rawSlug, rawTitle string) string {
@@ -223,6 +233,9 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 	for i := range kings {
 		kings[i].StartYear = ParseStartYear(kings[i].Reign)
 		kings[i].KingdomSlug = resolveKingdomSlug(kings[i].KingdomSlug, kings[i].Kingdom)
+		if title, ok := kingdomTitleBySlug[kings[i].KingdomSlug]; ok && title != "" {
+			kings[i].Kingdom = title
+		}
 		if kings[i].Country == "" && kings[i].CountrySlug == "" {
 			if cSlug, ok := kingdomToCountry[kings[i].KingdomSlug]; ok {
 				kings[i].CountrySlug = cSlug
@@ -232,6 +245,9 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 			}
 		} else {
 			kings[i].CountrySlug = resolveCountrySlug(kings[i].CountrySlug, kings[i].Country)
+		}
+		if name, ok := countryNameBySlug[kings[i].CountrySlug]; ok && name != "" {
+			kings[i].Country = name
 		}
 
 		s.kingsBySlug[kings[i].Slug] = kings[i]
@@ -250,6 +266,9 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 	// 2. Enrich and index Sites
 	for i := range sites {
 		sites[i].KingdomSlug = resolveKingdomSlug(sites[i].KingdomSlug, sites[i].Kingdom)
+		if title, ok := kingdomTitleBySlug[sites[i].KingdomSlug]; ok && title != "" {
+			sites[i].Kingdom = title
+		}
 		if sites[i].Country == "" && sites[i].CountrySlug == "" {
 			if cSlug, ok := kingdomToCountry[sites[i].KingdomSlug]; ok {
 				sites[i].CountrySlug = cSlug
@@ -259,6 +278,9 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 			}
 		} else {
 			sites[i].CountrySlug = resolveCountrySlug(sites[i].CountrySlug, sites[i].Country)
+		}
+		if name, ok := countryNameBySlug[sites[i].CountrySlug]; ok && name != "" {
+			sites[i].Country = name
 		}
 
 		s.sitesByID[sites[i].ID] = sites[i]
@@ -624,7 +646,7 @@ func (s *Store) GetTimeline() []models.TimelineEntry {
 			Title:       kd.Title,
 			Slug:        kd.Slug,
 			Type:        "kingdom",
-			Kingdom:     kd.Slug,
+			Kingdom:     kd.Title,
 			Country:     kd.Country,
 			Description: fmt.Sprintf("Dynasty established (%s)", kd.Reign),
 		})
@@ -704,4 +726,3 @@ func (s *Store) Validate() []string {
 
 	return errs
 }
-

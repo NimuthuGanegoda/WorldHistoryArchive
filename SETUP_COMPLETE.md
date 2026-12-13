@@ -9,7 +9,7 @@
 2. **4-Tier Historical Knowledge Graph** ✅
    - **19 World Civilizations** (`data/countries.json`)
    - **82 Sovereign Dynasties & Colonial Eras** (`data/kingdoms.json`)
-   - **286 Historical Monarchs, Governors & Freedom Heroes** (`data/kings.json`)
+   - **275 Historical Monarchs, Governors & Freedom Heroes** (`data/kings.json`)
    - **102 Archaeological Monuments, Colonial Forts, Demolished Sites & 18 World Wonders** (`data/sites.json`)
 
 3. **3D Planetary Globe & 2D Spatial Atlas** ✅

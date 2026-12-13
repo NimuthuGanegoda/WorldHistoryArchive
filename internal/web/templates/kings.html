@@ -41,11 +41,11 @@
        data-bio="{{.Biography}}"
        class="king-card glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
-        <div class="flex items-start justify-between gap-4 mb-3">
-          <span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-white/[0.06] text-amber-300 border border-white/[0.08]">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+          <span class="px-2.5 py-1 text-[10px] font-semibold rounded-full bg-white/[0.06] text-amber-300 border border-white/[0.08] max-w-[68%] leading-snug">
             {{.Kingdom}}
           </span>
-          <span class="text-xs font-medium text-[#86868b]">{{.Reign}}</span>
+          <span class="text-[10px] font-medium text-[#86868b] whitespace-nowrap pt-1">{{.Reign}}</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           {{.Title}}
