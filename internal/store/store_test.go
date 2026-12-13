@@ -129,6 +129,100 @@ func TestStoreSearch(t *testing.T) {
 	}
 }
 
+func TestStoreNormalizesKingdomTitles(t *testing.T) {
+	s := New()
+	countries := []models.Country{
+		{Name: "Sri Lanka", Code: "LK", Slug: "sri-lanka"},
+	}
+	kingdoms := []models.Kingdom{
+		{Slug: "anuradhapura", Title: "Anuradhapura Kingdom", Reign: "437 BCE – 1017 CE", Country: "Sri Lanka"},
+	}
+	kings := []models.King{
+		{Slug: "dutugemunu", Title: "King Dutugemunu", Kingdom: "anuradhapura", KingdomSlug: "anuradhapura", Country: "Sri Lanka", Reign: "161–137 BCE"},
+	}
+	sites := []models.Site{
+		{ID: "ruwanwelisaya", Name: "Ruwanwelisaya", Kingdom: "anuradhapura", KingdomSlug: "anuradhapura", Country: "Sri Lanka", Coordinates: models.Coordinates{Lat: 8.35, Lng: 80.39}},
+	}
+
+	s.populate(kings, kingdoms, sites, countries)
+
+	king, ok := s.GetKingBySlug("dutugemunu")
+	if !ok {
+		t.Fatal("expected king to be indexed")
+	}
+	if king.Kingdom != "Anuradhapura Kingdom" {
+		t.Errorf("expected canonical kingdom title, got %q", king.Kingdom)
+	}
+
+	site, ok := s.GetSiteByID("ruwanwelisaya")
+	if !ok {
+		t.Fatal("expected site to be indexed")
+	}
+	if site.Kingdom != "Anuradhapura Kingdom" {
+		t.Errorf("expected canonical kingdom title, got %q", site.Kingdom)
+	}
+
+	var kingdomEntry *models.TimelineEntry
+	for _, entry := range s.GetTimeline() {
+		if entry.Type == "kingdom" && entry.Slug == "anuradhapura" {
+			entryCopy := entry
+			kingdomEntry = &entryCopy
+			break
+		}
+	}
+	if kingdomEntry == nil {
+		t.Fatal("expected Anuradhapura kingdom in timeline")
+	}
+	if kingdomEntry.Kingdom != "Anuradhapura Kingdom" {
+		t.Errorf("expected timeline to show kingdom title, got %q", kingdomEntry.Kingdom)
+	}
+}
+
+func TestStoreResolvesLegacyAliases(t *testing.T) {
+	s := New()
+	countries := []models.Country{
+		{Name: "Ancient Egypt", Code: "EG", Slug: "egypt"},
+	}
+	kingdoms := []models.Kingdom{
+		{Slug: "old-kingdom-egypt", Title: "Old Kingdom of Egypt (Age of the Pyramids)", Reign: "c. 2686–2181 BCE", Country: "Ancient Egypt", CountrySlug: "ancient-egypt"},
+	}
+	kings := []models.King{
+		{Slug: "khufu", Title: "Pharaoh Khufu", Kingdom: "Old Kingdom of Egypt (Age of the Pyramids)", Country: "Ancient Egypt", CountrySlug: "ancient-egypt", Reign: "c. 2589–2566 BCE"},
+	}
+	sites := []models.Site{
+		{ID: "giza-pyramids", Name: "Great Pyramids of Giza", Kingdom: "old-kingdom-egypt", Country: "Ancient Egypt", CountrySlug: "ancient-egypt"},
+	}
+
+	s.populate(kings, kingdoms, sites, countries)
+
+	kingdom, ok := s.GetKingdomBySlug("old-kingdom-egypt")
+	if !ok {
+		t.Fatal("expected kingdom to be indexed")
+	}
+	if kingdom.CountrySlug != "egypt" || kingdom.Country != "Ancient Egypt" {
+		t.Errorf("expected legacy country alias to resolve to Egypt, got %q (%q)", kingdom.Country, kingdom.CountrySlug)
+	}
+
+	king, ok := s.GetKingBySlug("khufu")
+	if !ok {
+		t.Fatal("expected king to be indexed")
+	}
+	if king.KingdomSlug != "old-kingdom-egypt" {
+		t.Errorf("expected kingdom title to resolve by name, got %q", king.KingdomSlug)
+	}
+
+	site, ok := s.GetSiteByID("giza-pyramids")
+	if !ok {
+		t.Fatal("expected site to be indexed")
+	}
+	if site.Kingdom != "Old Kingdom of Egypt (Age of the Pyramids)" {
+		t.Errorf("expected canonical kingdom title, got %q", site.Kingdom)
+	}
+	if site.Country != "Ancient Egypt" {
+		t.Errorf("expected canonical country name, got %q", site.Country)
+	}
+}
+
 func TestCountryKingdomHierarchy(t *testing.T) {
 	s := New()
 	countries := []models.Country{

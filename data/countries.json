@@ -63,7 +63,7 @@
   },
   {
     "slug": "france",
-    "name": "France \u0026 Gaul",
+    "name": "France & Gaul",
     "code": "FR",
     "center": [
       46.2276,
@@ -105,7 +105,7 @@
   },
   {
     "slug": "inca",
-    "name": "Inca \u0026 Andes",
+    "name": "Inca & Andes",
     "code": "PE",
     "center": [
       -12.0464,
@@ -178,7 +178,7 @@
   },
   {
     "slug": "ethiopia",
-    "name": "Kingdom of Aksum \u0026 Ethiopia",
+    "name": "Kingdom of Aksum & Ethiopia",
     "code": "ET",
     "center": [
       9.145,
@@ -199,7 +199,7 @@
   },
   {
     "slug": "mali",
-    "name": "Mali \u0026 West Africa",
+    "name": "Mali & West Africa",
     "code": "ML",
     "center": [
       17.5707,
@@ -220,7 +220,7 @@
   },
   {
     "slug": "mesoamerica",
-    "name": "Mesoamerica \u0026 Maya",
+    "name": "Mesoamerica & Maya",
     "code": "MX",
     "center": [
       19.4326,
@@ -241,7 +241,7 @@
   },
   {
     "slug": "mesopotamia",
-    "name": "Mesopotamia \u0026 Iraq",
+    "name": "Mesopotamia & Iraq",
     "code": "IQ",
     "center": [
       33.2232,
@@ -282,7 +282,7 @@
   },
   {
     "slug": "persia",
-    "name": "Persia \u0026 Iran",
+    "name": "Persia & Iran",
     "code": "IR",
     "center": [
       32.4279,
@@ -303,7 +303,7 @@
   },
   {
     "slug": "rome",
-    "name": "Rome \u0026 Italy",
+    "name": "Rome & Italy",
     "code": "IT",
     "center": [
       41.8719,
@@ -342,5 +342,26 @@
     ],
     "zoom": 8,
     "description": "Emerald island civilization with continuous historical chronicles spanning over 2,500 years—from the ancient hydraulic kingdoms of Anuradhapura, Polonnaruwa, and Sigiriya to the Chola occupation, the fierce anti-colonial wars of Sitawaka and Kandy, and the coastal star fortresses of Portuguese Ceilão, the Dutch East India Company (VOC), and British Ceylon."
+  },
+  {
+    "slug": "arabia",
+    "name": "Arabia & Levant",
+    "code": "ARB",
+    "center": [
+      30.3285,
+      35.4444
+    ],
+    "bounds": [
+      [
+        12,
+        34
+      ],
+      [
+        38,
+        60
+      ]
+    ],
+    "zoom": 4,
+    "description": "Crossroads of the ancient Near East, home to Nabataean caravan cities, Levantine kingdoms, and the desert civilizations of Arabia."
   }
 ]
