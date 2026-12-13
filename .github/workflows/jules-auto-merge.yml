@@ -71,6 +71,29 @@ jobs:
             exit 1
           fi
 
+      - name: Wait for legacy Pages build
+        env:
+          GH_TOKEN: ${{ secrets.JULES_AUTO_MERGE_TOKEN != '' && secrets.JULES_AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_url || github.event.pull_request.html_url }}
+        run: |
+          set -euo pipefail
+          MERGE_SHA=$(gh pr view "$PR_URL" --json mergeCommit --jq '.mergeCommit.oid // empty')
+          if [[ -z "$MERGE_SHA" ]]; then
+            echo "No merge commit found; skipping Pages wait."
+            exit 0
+          fi
+          JQ_FILTER=".[] | select(.name == \"pages build and deployment\" and .headSha == \"$MERGE_SHA\") | .databaseId"
+          for _ in $(seq 1 36); do
+            RUN_ID=$(gh run list --repo "$GITHUB_REPOSITORY" --limit 30 --json databaseId,name,headSha --jq "$JQ_FILTER" | head -1)
+            if [[ -n "$RUN_ID" ]]; then
+              echo "Waiting for Pages build $RUN_ID"
+              gh run watch "$RUN_ID" --repo "$GITHUB_REPOSITORY" --exit-status || true
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "No Pages build found; continuing."
+
       - name: Trigger Pages deployment
         env:
           GH_TOKEN: ${{ secrets.JULES_AUTO_MERGE_TOKEN != '' && secrets.JULES_AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
