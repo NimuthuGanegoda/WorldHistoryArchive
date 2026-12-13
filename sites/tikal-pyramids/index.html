@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,572 +13,578 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-oled: #000000;
-      --bg-surface: #0a0a0c;
-      --card-apple: rgba(18, 18, 22, 0.65);
-      --border-apple: rgba(255, 255, 255, 0.08);
-      --border-apple-hover: rgba(255, 255, 255, 0.18);
-      --apple-blue: #2997ff;
-      --apple-gold: #e5b869;
+      --paper: #efe7da;
+      --paper-2: #f9f4ea;
+      --paper-3: #e4dac9;
+      --ink: #171410;
+      --ink-2: #3d372e;
+      --muted: #766c5d;
+      --line: rgba(23, 20, 16, 0.16);
+      --line-strong: rgba(23, 20, 16, 0.34);
+      --accent: #b3392b;
+      --accent-dark: #8d2b20;
+      --ochre: #a8752a;
+      --forest: #29463a;
     }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', sans-serif;
-      background-color: var(--bg-oled);
-      color: #f5f5f7;
+      margin: 0;
+      font-family: 'Archivo', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-    h1, h2, h3, .brand-font {
-      font-family: 'Cinzel', serif;
-      letter-spacing: -0.02em;
-    }
-    .apple-headline {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      letter-spacing: -0.035em;
-    }
-    .glass-apple {
-      background: var(--card-apple);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1px solid var(--border-apple);
-      box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .glass-apple:hover {
-      border-color: var(--border-apple-hover);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(229, 184, 105, 0.08);
-      transform: translateY(-3px);
-    }
-    .apple-silver-text {
-      background: linear-gradient(180deg, #ffffff 0%, #d1d5db 50%, #86868b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .apple-gold-text {
-      background: linear-gradient(180deg, #fff2cc 0%, #e5b869 60%, #b8862d 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .apple-pill-btn {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .apple-pill-btn:hover {
-      transform: scale(1.03);
-    }
-    .apple-pill-btn:active {
-      transform: scale(0.98);
-    }
-    #ambient-particles {
+    body::before {
+      content: "";
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
+      z-index: 100;
       pointer-events: none;
-      z-index: 0;
-      opacity: 0.5;
+      opacity: 0.24;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+    }
+    ::selection { background: var(--accent); color: var(--paper-2); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+    .display, h1, h2, h3, .serif {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+    }
+    .display-xl { font-size: clamp(3.4rem, 8.5vw, 7.6rem); }
+    .display-lg { font-size: clamp(2.6rem, 5.2vw, 4.8rem); }
+    .display-md { font-size: clamp(1.9rem, 3.2vw, 3rem); }
+    .display-sm { font-size: clamp(1.45rem, 2.1vw, 2rem); }
+    .mono, .kicker, .nav-link, .btn, .tag, .meta, .index-num, .stat-label, .field-label {
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.63rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .kicker::before { content: ""; width: 2.2rem; height: 1px; background: currentColor; flex: none; }
+    .kicker.no-rule::before { display: none; }
+    .lede { font-size: clamp(1.02rem, 1.5vw, 1.22rem); line-height: 1.7; color: var(--ink-2); }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .rule { border-top: 1px solid var(--line-strong); }
+    .hairline { border-top: 1px solid var(--line); }
+    .paper-card {
+      position: relative;
+      background: var(--paper-2);
+      border: 1px solid var(--line-strong);
+      box-shadow: 5px 5px 0 rgba(23, 20, 16, 0.08);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+    }
+    .paper-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 9px 9px 0 rgba(23, 20, 16, 0.12);
+      border-color: var(--ink);
+    }
+    .paper-card.flat { box-shadow: none; }
+    .paper-card.flat:hover { transform: none; box-shadow: 4px 4px 0 rgba(23, 20, 16, 0.08); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--line-strong);
+      padding: 0.28rem 0.5rem;
+      font-size: 0.56rem;
+      line-height: 1;
+      color: var(--ink-2);
+      background: rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+    }
+    .tag-accent { border-color: var(--accent); color: var(--accent); background: rgba(179, 57, 43, 0.06); }
+    .tag-dark { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      border: 1px solid var(--ink);
+      padding: 0.9rem 1.15rem;
+      font-size: 0.63rem;
+      font-weight: 500;
+      line-height: 1;
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--ink); color: var(--paper-2); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff8ef; }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--paper-2); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff8ef; }
+    .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 0.25rem;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
+    .link-arrow span { transition: transform 160ms ease; }
+    .link-arrow:hover span { transform: translateX(4px); }
+
+     
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(239, 231, 218, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 5rem; }
+    .brand { display: flex; align-items: center; gap: 0.85rem; flex: none; }
+    .brand-mark {
+      width: 2.55rem;
+      height: 2.55rem;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--paper-2);
+      border: 1px solid var(--ink);
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      letter-spacing: -0.06em;
+    }
+    .brand-name { display: block; font-family: 'Fraunces', serif; font-size: 1.12rem; line-height: 1; letter-spacing: -0.035em; }
+    .brand-sub { display: block; margin-top: 0.25rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; letter-spacing: 0.17em; text-transform: uppercase; color: var(--muted); }
+    .main-nav { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { position: relative; padding: 0.35rem 0; font-size: 0.6rem; font-weight: 500; color: var(--ink-2); transition: color 160ms ease; }
+    .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 180ms ease; }
+    .nav-link:hover { color: var(--accent); }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      padding: 0.62rem 0.72rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.57rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .search-trigger:hover { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+    .search-trigger kbd { border: 1px solid currentColor; padding: 0.1rem 0.28rem; font-size: 0.52rem; opacity: 0.7; }
+    .mobile-nav { display: none; gap: 1.2rem; overflow-x: auto; padding-top: 0.75rem; padding-bottom: 0.75rem; border-top: 1px solid var(--line); scrollbar-width: none; }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    .mobile-nav .nav-link { white-space: nowrap; }
+    .site-main { position: relative; z-index: 1; }
+
+     
+    .spotlight-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-start; justify-content: center; padding: 5.5rem 1rem 1rem; background: rgba(23, 20, 16, 0.62); backdrop-filter: blur(10px); }
+    .spotlight-modal.hidden { display: none; }
+    .spotlight-panel { width: 100%; max-width: 44rem; background: var(--paper-2); border: 1px solid var(--ink); box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.28); overflow: hidden; }
+    .spotlight-search { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--line-strong); }
+    .spotlight-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; font-size: 1rem; color: var(--ink); }
+    .spotlight-search input::placeholder { color: var(--muted); }
+    .spotlight-filters { display: flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+    .spotlight-filters::-webkit-scrollbar { display: none; }
+    .spotlight-filter { border: 1px solid transparent; background: transparent; padding: 0.32rem 0.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+    .spotlight-filter:hover { color: var(--ink); }
+    .spotlight-filter.is-active { border-color: var(--ink); background: var(--ink); color: var(--paper-2); }
+    .spotlight-results { max-height: 25rem; overflow-y: auto; padding: 0.5rem; }
+    .spotlight-result { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--line); transition: background 150ms ease, padding 150ms ease; }
+    .spotlight-result:last-child { border-bottom: 0; }
+    .spotlight-result:hover { background: rgba(179, 57, 43, 0.06); padding-left: 1.1rem; }
+    .spotlight-result-title { font-family: 'Fraunces', serif; font-size: 1.05rem; line-height: 1.1; }
+    .spotlight-result-sub { margin-top: 0.18rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .spotlight-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; border-top: 1px solid var(--line-strong); background: var(--paper-3); font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .spotlight-foot kbd { border: 1px solid var(--line-strong); padding: 0.08rem 0.24rem; }
+
+     
+    .page-head { padding-top: 4.5rem; padding-bottom: 3rem; }
+    .page-head-grid { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; align-items: end; }
+    .page-head p { max-width: 44rem; }
+    .index-row { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr) auto; gap: 1rem; align-items: start; padding: 1.35rem 0; border-top: 1px solid var(--line); transition: background 160ms ease, padding 160ms ease; }
+    .index-row:hover { background: rgba(179, 57, 43, 0.045); padding-left: 0.65rem; padding-right: 0.65rem; }
+    .index-num { padding-top: 0.35rem; font-size: 0.58rem; color: var(--muted); }
+    .index-title { font-family: 'Fraunces', serif; font-size: 1.45rem; line-height: 1.08; letter-spacing: -0.035em; }
+    .index-title:hover { color: var(--accent); }
+    .index-meta { margin-top: 0.32rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .index-desc { margin-top: 0.45rem; max-width: 48rem; font-size: 0.82rem; line-height: 1.65; color: var(--ink-2); }
+    .index-side { padding-top: 0.2rem; text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); white-space: nowrap; }
+    .index-side strong { display: block; font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; }
+    .section-block { padding-top: 4rem; padding-bottom: 4rem; border-top: 1px solid var(--line-strong); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.25rem; }
+    .section-head .section-index { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; color: var(--accent); }
+    .stat-number { font-family: 'Fraunces', serif; font-size: clamp(2.1rem, 3.4vw, 3.4rem); line-height: 0.9; letter-spacing: -0.06em; }
+    .stat-label { margin-top: 0.5rem; font-size: 0.55rem; color: var(--muted); }
+    .fact-box { background: var(--paper-2); border: 1px solid var(--line-strong); padding: 1.2rem; }
+    .fact-box h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.57rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 0.5rem; font-weight: 500; }
+    .fact-box p { margin: 0; font-size: 0.82rem; line-height: 1.65; color: var(--ink-2); }
+    .source-box { border: 1px solid var(--line-strong); background: rgba(168, 117, 42, 0.055); padding: 1.35rem; }
+    .source-box h2 { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ochre); margin: 0 0 0.8rem; font-weight: 500; }
+    .source-box ul { margin: 0; padding-left: 1.1rem; }
+    .source-box li { margin-bottom: 0.5rem; font-size: 0.78rem; line-height: 1.6; color: var(--ink-2); }
+    .prose-archive p { margin: 0 0 1.15rem; font-size: 1.02rem; line-height: 1.8; color: var(--ink-2); }
+    .prose-archive p:first-of-type::first-letter { float: left; font-family: 'Fraunces', serif; font-size: 4.1rem; line-height: 0.78; padding: 0.1rem 0.55rem 0 0; color: var(--accent); }
+    .prose-archive h2 { margin: 2rem 0 0.8rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+    .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 3.5rem; align-items: start; }
+    .sticky-aside { position: sticky; top: 6rem; }
+    .detail-hero { padding-top: 3.5rem; padding-bottom: 2.5rem; }
+    .detail-hero h1 { max-width: 16ch; }
+    .detail-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); margin-top: 2rem; }
+    .detail-meta > div { padding: 1rem 1rem 1rem 0; }
+    .detail-meta > div + div { border-left: 1px solid var(--line); padding-left: 1rem; }
+    .detail-meta .field-label { display: block; font-size: 0.52rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .detail-meta .field-value { font-family: 'Fraunces', serif; font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.02em; }
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding-top: 1.6rem; }
+    .breadcrumbs a:hover { color: var(--accent); }
+    .breadcrumbs .sep { color: var(--line-strong); }
+    .timeline { position: relative; margin-left: 0.5rem; border-left: 1px solid var(--line-strong); }
+    .timeline-entry { position: relative; padding: 0 0 2.25rem 2rem; }
+    .timeline-entry::before { content: ""; position: absolute; left: -0.31rem; top: 0.4rem; width: 0.62rem; height: 0.62rem; background: var(--paper); border: 1px solid var(--accent); }
+    .timeline-entry:hover::before { background: var(--accent); }
+    .timeline-year { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .footer { margin-top: 5rem; background: var(--ink); color: var(--paper-3); }
+    .footer a:hover { color: #fff; }
+    .floating-index { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.8rem; background: var(--ink); color: var(--paper-2); border: 1px solid var(--ink); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2); font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.08em; transition: transform 160ms ease, background 160ms ease; }
+    .floating-index:hover { transform: translateY(-2px); background: var(--accent); border-color: var(--accent); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { scroll-behavior: auto !important; }
+    }
+    @media (max-width: 1023px) {
+      .main-nav { display: none; }
+      .mobile-nav { display: flex; }
+      .page-head-grid, .detail-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .sticky-aside { position: static; }
+    }
+    .index-row.index-row-date { grid-template-columns: 7.5rem minmax(0, 1fr) 7rem; }
+    .index-row-date .index-num { white-space: nowrap; font-size: 0.55rem; }
+    @media (max-width: 640px) { .index-row.index-row-date { grid-template-columns: 5.5rem minmax(0, 1fr); } }
+    @media (max-width: 640px) {
+      .header-inner { height: 4.35rem; }
+      .brand-sub { display: none; }
+      .search-trigger .search-label { display: none; }
+      .search-trigger { padding: 0.55rem; }
+      .display-xl { font-size: clamp(3rem, 15vw, 4.7rem); }
+      .index-row { grid-template-columns: 2rem minmax(0, 1fr); }
+      .index-side { display: none; }
+      .detail-meta { grid-template-columns: 1fr; }
+      .detail-meta > div + div { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .spotlight-modal { padding-top: 1rem; }
+      .floating-index { display: none; }
     }
   </style>
   <script>
     (function() {
-      
       const pathParts = window.location.pathname.split('/').filter(Boolean);
       const isGitHubPages = window.location.hostname.endsWith('github.io') && pathParts.length > 0;
       const basePath = isGitHubPages ? '/' + pathParts[0] : '';
       window.WHA_BASE = basePath;
 
       const countrySlugAliases = {
-        'ancient-egypt': 'egypt',
-        'greece': 'ancient-greece',
-        'great-britain': 'britain',
-        'persia-&-iran': 'persia',
-        'rome-&-italy': 'rome',
-        'france-&-gaul': 'france',
-        'inca-&-andes': 'inca',
-        'mesoamerica-&-maya': 'mesoamerica',
-        'mesopotamia-&-iraq': 'mesopotamia',
-        'mali-&-west-africa': 'mali',
-        'kingdom-of-aksum-&-ethiopia': 'ethiopia',
-        'khmer-empire-(angkor)': 'khmer',
-        'byzantine-empire': 'byzantine',
-        'mongol-empire': 'mongol',
-        'ottoman-empire': 'ottoman'
+        'ancient-egypt': 'egypt', 'greece': 'ancient-greece', 'great-britain': 'britain',
+        'persia-&-iran': 'persia', 'rome-&-italy': 'rome', 'france-&-gaul': 'france',
+        'inca-&-andes': 'inca', 'mesoamerica-&-maya': 'mesoamerica',
+        'mesopotamia-&-iraq': 'mesopotamia', 'mali-&-west-africa': 'mali',
+        'kingdom-of-aksum-&-ethiopia': 'ethiopia', 'khmer-empire-(angkor)': 'khmer',
+        'byzantine-empire': 'byzantine', 'mongol-empire': 'mongol', 'ottoman-empire': 'ottoman'
       };
       const kingdomSlugAliases = {
-        'gampola-kingdom': 'gampola',
-        'kandyan-kingdom': 'kandyan',
-        'jaffna-kingdom': 'jaffna',
-        'old-kingdom': 'old-kingdom-egypt',
-        'new-kingdom': 'new-kingdom-egypt',
-        'neo-babylonian': 'babylonian-empire',
-        'achaemenid': 'achaemenid-empire',
-        'nabataean': 'achaemenid-persia',
-        'ancient-britain': 'tudor-era'
+        'gampola-kingdom': 'gampola', 'kandyan-kingdom': 'kandyan', 'jaffna-kingdom': 'jaffna',
+        'old-kingdom': 'old-kingdom-egypt', 'new-kingdom': 'new-kingdom-egypt',
+        'neo-babylonian': 'babylonian-empire', 'achaemenid': 'achaemenid-empire',
+        'nabataean': 'achaemenid-persia', 'ancient-britain': 'tudor-era'
       };
 
       function healHref(href) {
         if (!href || !href.startsWith('/')) return href;
-        let healed = href;
-        Object.keys(countrySlugAliases).forEach(alias => {
-          if (healed.includes('/countries/' + alias)) {
-            healed = healed.replace('/countries/' + alias, '/countries/' + countrySlugAliases[alias]);
-          }
-        });
-        Object.keys(kingdomSlugAliases).forEach(alias => {
-          if (healed.includes('/kingdoms/' + alias)) {
-            healed = healed.replace('/kingdoms/' + alias, '/kingdoms/' + kingdomSlugAliases[alias]);
-          }
-        });
-        if (basePath && !healed.startsWith(basePath)) {
-          healed = basePath + healed;
-        }
+        const parts = href.split('/');
+        if (parts[1] === 'countries' && countrySlugAliases[parts[2]]) parts[2] = countrySlugAliases[parts[2]];
+        if (parts[1] === 'kingdoms' && kingdomSlugAliases[parts[2]]) parts[2] = kingdomSlugAliases[parts[2]];
+        let healed = parts.join('/');
+        if (basePath && !healed.startsWith(basePath)) healed = basePath + healed;
         return healed;
       }
 
-      
       window.WHA_HEAL_FETCH = function(endpoint) {
         const clean = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
         const cacheKey = 'wha_cache_' + clean;
         const primaryUrl = basePath + (clean.endsWith('.json') ? clean : clean + '.json');
         const secondaryUrl = basePath + clean;
-
         return fetch(primaryUrl)
-          .then(res => {
-            if (!res.ok) throw new Error('Primary API 404');
-            return res.json();
-          })
-          .catch(() => fetch(secondaryUrl).then(r => {
-            if (!r.ok) throw new Error('Secondary API 404');
-            return r.json();
-          }))
-          .then(data => {
-            try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch(e) {}
-            return data;
-          })
-          .catch(() => {
-            try {
-              const cached = sessionStorage.getItem(cacheKey);
-              if (cached) return JSON.parse(cached);
-            } catch(e) {}
-            return [];
-          });
+          .then(res => { if (!res.ok) throw new Error('Primary API 404'); return res.json(); })
+          .catch(() => fetch(secondaryUrl).then(r => { if (!r.ok) throw new Error('Secondary API 404'); return r.json(); }))
+          .then(data => { try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch(e) {} return data; })
+          .catch(() => { try { const cached = sessionStorage.getItem(cacheKey); if (cached) return JSON.parse(cached); } catch(e) {} return []; });
       };
 
       document.addEventListener('DOMContentLoaded', () => {
-        
         document.querySelectorAll('a[href^="/"]').forEach(a => {
           const currentHref = a.getAttribute('href');
           const healed = healHref(currentHref);
-          if (healed !== currentHref) {
-            a.setAttribute('href', healed);
-          }
+          if (healed !== currentHref) a.setAttribute('href', healed);
         });
-
-        
         document.querySelectorAll('img').forEach(img => {
-          img.addEventListener('error', function() {
-            if (!this.dataset.healed) {
-              this.dataset.healed = 'true';
-              this.style.display = 'none';
-            }
-          });
+          img.addEventListener('error', function() { if (!this.dataset.healed) { this.dataset.healed = 'true'; this.style.display = 'none'; } });
         });
-
-        
         const currentPath = window.location.pathname;
         Object.keys(countrySlugAliases).forEach(alias => {
-          if (currentPath.endsWith('/countries/' + alias) || currentPath.endsWith('/countries/' + alias + '/')) {
-            window.location.replace(basePath + '/countries/' + countrySlugAliases[alias]);
-          }
+          if (currentPath.endsWith('/countries/' + alias) || currentPath.endsWith('/countries/' + alias + '/')) window.location.replace(basePath + '/countries/' + countrySlugAliases[alias]);
         });
         Object.keys(kingdomSlugAliases).forEach(alias => {
-          if (currentPath.endsWith('/kingdoms/' + alias) || currentPath.endsWith('/kingdoms/' + alias + '/')) {
-            window.location.replace(basePath + '/kingdoms/' + kingdomSlugAliases[alias]);
-          }
+          if (currentPath.endsWith('/kingdoms/' + alias) || currentPath.endsWith('/kingdoms/' + alias + '/')) window.location.replace(basePath + '/kingdoms/' + kingdomSlugAliases[alias]);
         });
       });
     })();
   </script>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-black relative bg-black">
+<body>
 
-  
-  <canvas id="ambient-particles"></canvas>
-
-  
-  <div class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
-    <header class="w-full max-w-6xl rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.09] shadow-2xl px-5 py-2.5 flex items-center justify-between transition-all duration-300">
-      
-      <a href="/" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-b from-white/15 to-white/5 border border-white/10 flex items-center justify-center group-hover:scale-105 transition-transform shadow-inner">
-          <span class="text-base">🏛️</span>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-sm font-semibold tracking-tight text-white group-hover:text-amber-300 transition-colors">World History</span>
-          <span class="text-[9px] uppercase tracking-widest text-[#86868b] font-medium -mt-0.5">Archive</span>
-        </div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="/" class="brand" aria-label="World History Archive home">
+        <span class="brand-mark">WHA</span>
+        <span>
+          <span class="brand-name">World History Archive</span>
+          <span class="brand-sub">Open historical index · est. 2026</span>
+        </span>
       </a>
-
-      
-      <nav class="hidden md:flex items-center gap-1 bg-white/[0.04] p-1 rounded-full border border-white/[0.06]">
-        <a href="/countries" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Civilizations</a>
-        <a href="/kingdoms" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Dynasties</a>
-        <a href="/kings" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Monarchs</a>
-        <a href="/timeline" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Timeline</a>
-        <a href="/sites" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Monuments</a>
-        <a href="/map" class="px-3.5 py-1.5 text-[13px] font-medium text-amber-300 hover:text-amber-200 hover:bg-white/[0.08] rounded-full transition-all flex items-center gap-1">
-          <span>🗺️</span> 3D Atlas
-        </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/countries" class="nav-link">Civilizations</a>
+        <a href="/kingdoms" class="nav-link">Dynasties</a>
+        <a href="/kings" class="nav-link">Monarchs</a>
+        <a href="/sites" class="nav-link">Monuments</a>
+        <a href="/timeline" class="nav-link">Timeline</a>
+        <a href="/map" class="nav-link">Atlas</a>
       </nav>
-
-      
-      <button id="spotlight-btn" class="flex items-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] text-xs rounded-full pl-3 pr-2.5 py-1.5 border border-white/[0.08] text-[#86868b] hover:text-[#f5f5f7] transition-all">
-        <span class="text-xs">🔍</span>
-        <span class="hidden sm:inline font-medium">Search archives...</span>
-        <kbd class="hidden sm:inline text-[10px] font-semibold bg-white/10 text-white/70 px-1.5 py-0.5 rounded border border-white/10">⌘K</kbd>
+      <button id="spotlight-btn" class="search-trigger" aria-label="Search the archive">
+        <span aria-hidden="true">⌕</span>
+        <span class="search-label">Search the archive</span>
+        <kbd>⌘K</kbd>
       </button>
-    </header>
+    </div>
+    <nav class="mobile-nav shell" aria-label="Mobile">
+      <a href="/countries" class="nav-link">Civilizations</a>
+      <a href="/kingdoms" class="nav-link">Dynasties</a>
+      <a href="/kings" class="nav-link">Monarchs</a>
+      <a href="/sites" class="nav-link">Monuments</a>
+      <a href="/timeline" class="nav-link">Timeline</a>
+      <a href="/map" class="nav-link">Atlas</a>
+      <a href="/about" class="nav-link">About</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    
+<div class="shell breadcrumbs">
+  <a href="/">Home</a><span class="sep">/</span>
+  <a href="/countries">Civilizations</a><span class="sep">/</span>
+  <a href="/countries/mesoamerica">Mesoamerica &amp; Maya</a><span class="sep">/</span>
+  <a href="/kingdoms/maya-civilization">Classic Maya Era</a><span class="sep">/</span>
+  <span>Tikal Temple I (Temple of the Great Jaguar)</span>
+</div>
+
+<section class="shell detail-hero">
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="/countries/mesoamerica" class="tag tag-accent">Mesoamerica &amp; Maya</a>
+    <a href="/kingdoms/maya-civilization" class="tag">Classic Maya Era</a>
+    <span class="tag">Stepped Pyramid Tomb</span>
+    
   </div>
+  <h1 class="display-xl mt-6 max-w-4xl">Tikal Temple I (Temple of the Great Jaguar)</h1>
+  <p class="lede mt-6 max-w-3xl">Towering 47-meter limestone stepped pyramid rising above the Petén jungle canopy, built as the mortuary temple for King Jasaw Chan K&#39;awiil I.</p>
+  <div class="detail-meta">
+    <div><span class="field-label">Commissioned by</span><span class="field-value">Jasaw Chan K&#39;awiil I</span></div>
+    <div><span class="field-label">Constructed</span><span class="field-value">c. 732 CE</span></div>
+    <div><span class="field-label">Coordinates</span><span class="field-value">17.222, -89.6237</span></div>
+  </div>
+</section>
 
-  
-  <div class="h-24"></div>
+<div class="shell" style="padding-bottom:5rem;">
+  <div class="detail-grid">
+    <article>
+      
 
-  
-  <main class="flex-1 relative z-10 pb-24">
-    
-<div class="max-w-4xl mx-auto px-6 py-12">
-  <nav class="flex items-center gap-2 text-xs font-medium text-[#86868b] mb-8">
-    <a href="/" class="hover:text-white transition-colors">Home</a>
-    <span>&rsaquo;</span>
-    <a href="/countries" class="hover:text-white transition-colors">Civilizations</a>
-    <span>&rsaquo;</span>
-    <a href="/countries/mesoamerica" class="hover:text-white transition-colors">Mesoamerica &amp; Maya</a>
-    <span>&rsaquo;</span>
-    <a href="/kingdoms/maya-civilization" class="hover:text-white transition-colors">Classic Maya Era</a>
-    <span>&rsaquo;</span>
-    <span class="text-white">Tikal Temple I (Temple of the Great Jaguar)</span>
-  </nav>
+      <section class="mb-9"><h2 class="display-md mb-3">History &amp; lore</h2><div class="prose-archive"><p>Tikal was the dominant superpower of the Classic Maya lowlands, controlling extensive trade routes and defeating its rival Calakmul. Commissioned during the era of Classic Maya Civilization (c. 732 CE) in Mesoamerica &amp; Maya by Jasaw Chan K&#39;awiil I, Tikal Temple I (Temple of the Great Jaguar) served as a focal monument of political, religious, and architectural authority. Recorded across primary dynastic chronicles, archaeological surveys, and regional epigraphy, the site endured centuries of geopolitical change while preserving the material culture and engineering mastery of Mesoamerica &amp; Maya.</p></div></section>
+      <section class="mb-9"><h2 class="display-md mb-3">Engineering &amp; construction</h2><div class="prose-archive"><p>Constructed from locally quarried limestone blocks with nine stepped tiers representing the nine levels of the Maya underworld (Xibalba). Engineered by specialized royal guilds and master masons of Classic Maya Civilization, the construction of Tikal Temple I (Temple of the Great Jaguar) mobilized large-scale quarrying, precision stone-dressing, high-strength lime or brick masonry, and load-bearing foundation terracing calibrated to the local topography at 17.2220°, -89.6237°.</p></div></section>
+      <section class="mb-9"><h2 class="display-md mb-3">Architectural form</h2><div class="prose-archive"><p>Features a steep 70-degree central stairway crowned by a three-room shrine and a carved wooden roof comb. Exemplifies the canonical architectural vocabulary of Classic Maya Civilization (Mesoamerica &amp; Maya), integrating axial symmetry, monumental structural proportions, carved stone or brick relief detailing, and spatial alignment with surrounding hydraulic or defensive landscapes.</p></div></section>
+      <section class="mb-9"><h2 class="display-md mb-3">Cultural significance</h2><div class="prose-archive"><p>UNESCO World Heritage Site since 1979; quintessential symbol of Maya civilization. Recognized as a premier archaeological and historical landmark of Mesoamerica &amp; Maya (Classic Maya Civilization), providing primary material evidence for the engineering, epigraphy, and statecraft of the c. 732 CE.</p></div></section>
+      <section class="mb-9"><h2 class="display-md mb-3">Preservation &amp; current status</h2><div class="prose-archive"><p>Protected in Tikal National Park, Petén, Guatemala.</p></div></section>
 
-  <article class="glass-apple p-8 sm:p-12 rounded-3xl mb-12">
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-8 border-b border-white/[0.06] pb-8">
-      <div>
-        <div class="flex items-center gap-2 mb-3">
-          <a href="/countries/mesoamerica" class="px-3 py-1 text-xs font-semibold rounded-full bg-white/[0.06] text-amber-300 border border-white/[0.08] hover:bg-white/10 transition-colors">
-            🌍 Mesoamerica &amp; Maya
-          </a>
-          <a href="/kingdoms/maya-civilization" class="px-3 py-1 text-xs font-semibold rounded-full bg-white/[0.06] text-[#f5f5f7] hover:text-white border border-white/[0.08] transition-colors">
-            🏰 Classic Maya Era
-          </a>
-          <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider text-[#86868b] bg-white/[0.04] rounded border border-white/[0.06]">
-            Stepped Pyramid Tomb
-          </span>
+      
+      <section class="mb-9">
+        <p class="kicker">Technical record</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+          <div class="fact-box"><h3>Structural dimensions</h3><p>Monumental complex surveyed at GPS 17.2220°, -89.6237° with multi-tiered structural foundations characteristic of Classic Maya Civilization.</p></div>
+          <div class="fact-box"><h3>Masonry &amp; materials</h3><p>Quarried structural stone ashlar, dressed masonry blocks, regional lime/pozzolanic mortar, and monumental sculptural reliefs native to Mesoamerica &amp; Maya.</p></div>
+          <div class="fact-box"><h3>Epigraphy &amp; inscriptions</h3><p>Documented in contemporary royal inscriptions, dynastic foundation charters, and regional archaeological corpus registers of Mesoamerica &amp; Maya.</p></div>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight apple-headline text-[#f5f5f7] mb-2">
-          Tikal Temple I (Temple of the Great Jaguar)
-        </h1>
-        <p class="text-sm font-medium text-[#86868b]">
-          Commissioned by: <span class="text-white font-semibold">Jasaw Chan K&#39;awiil I</span> • Constructed: <span class="text-[#d1d5db]">c. 732 CE</span>
-        </p>
-      </div>
-      <a href="/kingdoms/maya-civilization" class="px-4 py-2 text-xs font-semibold rounded-full bg-white/[0.06] hover:bg-white/10 text-white border border-white/[0.08] transition-all">
-        &larr; Classic Maya Era
-      </a>
-    </div>
-
-    
-    <div class="text-[#d1d5db] leading-relaxed text-base sm:text-lg mb-8 font-light">
-      <p>Towering 47-meter limestone stepped pyramid rising above the Petén jungle canopy, built as the mortuary temple for King Jasaw Chan K&#39;awiil I.</p>
-    </div>
-
-    
-    
-
-    
-    
-    <div class="mt-8 pt-6 border-t border-white/[0.06]">
-      <h2 class="text-lg font-bold apple-headline text-[#f5f5f7] mb-2">📜 History & Lore</h2>
-      <p class="text-[#86868b] leading-relaxed font-light text-sm">Tikal was the dominant superpower of the Classic Maya lowlands, controlling extensive trade routes and defeating its rival Calakmul. Commissioned during the era of Classic Maya Civilization (c. 732 CE) in Mesoamerica &amp; Maya by Jasaw Chan K&#39;awiil I, Tikal Temple I (Temple of the Great Jaguar) served as a focal monument of political, religious, and architectural authority. Recorded across primary dynastic chronicles, archaeological surveys, and regional epigraphy, the site endured centuries of geopolitical change while preserving the material culture and engineering mastery of Mesoamerica &amp; Maya.</p>
-    </div>
-    
-
-    
-    <div class="mt-8 pt-6 border-t border-white/[0.06]">
-      <h2 class="text-lg font-bold apple-headline text-[#f5f5f7] mb-2">🧱 Engineering & Construction</h2>
-      <p class="text-[#86868b] leading-relaxed font-light text-sm">Constructed from locally quarried limestone blocks with nine stepped tiers representing the nine levels of the Maya underworld (Xibalba). Engineered by specialized royal guilds and master masons of Classic Maya Civilization, the construction of Tikal Temple I (Temple of the Great Jaguar) mobilized large-scale quarrying, precision stone-dressing, high-strength lime or brick masonry, and load-bearing foundation terracing calibrated to the local topography at 17.2220°, -89.6237°.</p>
-    </div>
-    
-
-    
-    <div class="mt-8 pt-6 border-t border-white/[0.06]">
-      <h2 class="text-lg font-bold apple-headline text-[#f5f5f7] mb-2">🏛️ Architectural Form</h2>
-      <p class="text-[#86868b] leading-relaxed font-light text-sm">Features a steep 70-degree central stairway crowned by a three-room shrine and a carved wooden roof comb. Exemplifies the canonical architectural vocabulary of Classic Maya Civilization (Mesoamerica &amp; Maya), integrating axial symmetry, monumental structural proportions, carved stone or brick relief detailing, and spatial alignment with surrounding hydraulic or defensive landscapes.</p>
-    </div>
-    
-
-    
-    <div class="mt-8 pt-6 border-t border-white/[0.06]">
-      <h2 class="text-lg font-bold apple-headline text-[#f5f5f7] mb-2">✨ Cultural Significance</h2>
-      <p class="text-[#86868b] leading-relaxed font-light text-sm">UNESCO World Heritage Site since 1979; quintessential symbol of Maya civilization. Recognized as a premier archaeological and historical landmark of Mesoamerica &amp; Maya (Classic Maya Civilization), providing primary material evidence for the engineering, epigraphy, and statecraft of the c. 732 CE.</p>
-    </div>
-    
-
-    
-    <div class="mt-8 pt-6 border-t border-white/[0.06]">
-      <h2 class="text-lg font-bold apple-headline text-[#f5f5f7] mb-2">🛡️ Current Preservation & Demolition Status</h2>
-      <p class="text-amber-300/90 leading-relaxed font-medium text-sm">Protected in Tikal National Park, Petén, Guatemala.</p>
-    </div>
-    
-
-    
-    
-    <div class="mt-8 pt-6 border-t border-white/[0.06] grid grid-cols-1 md:grid-cols-3 gap-4">
+      </section>
       
-      <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">📐 Structural Dimensions</h3>
-        <p class="text-xs text-[#d1d5db] leading-relaxed font-light">Monumental complex surveyed at GPS 17.2220°, -89.6237° with multi-tiered structural foundations characteristic of Classic Maya Civilization.</p>
-      </div>
-      
-      
-      <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">🪨 Masonry & Materials</h3>
-        <p class="text-xs text-[#d1d5db] leading-relaxed font-light">Quarried structural stone ashlar, dressed masonry blocks, regional lime/pozzolanic mortar, and monumental sculptural reliefs native to Mesoamerica &amp; Maya.</p>
-      </div>
-      
-      
-      <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1.5">✒️ Epigraphy & Inscriptions</h3>
-        <p class="text-xs text-[#d1d5db] leading-relaxed font-light">Documented in contemporary royal inscriptions, dynastic foundation charters, and regional archaeological corpus registers of Mesoamerica &amp; Maya.</p>
-      </div>
-      
-    </div>
-    
 
-    
+      
 
-    
-    <div class="mt-8 p-6 rounded-2xl bg-amber-500/[0.04] border border-amber-400/20">
-      <h2 class="text-xs font-extrabold uppercase tracking-widest text-amber-300 mb-3 flex items-center gap-2">
-        📚 Primary Archaeological Reports, Chronicles & Epigraphic Citations
-      </h2>
-      <ul class="space-y-2 text-xs text-[#d1d5db] font-light list-disc pl-5">
-        
-        <li class="leading-relaxed">Maya Hieroglyphic Stone Stelae, Lintels, and Panel Inscriptions (Tikal Temple I, Palenque Temple of the Inscriptions, and Copán Altar Q &amp; Hieroglyphic Stairway)</li>
-        
-        <li class="leading-relaxed">Dresden, Madrid, Paris, and Grolier Maya Codices; Popol Vuh (K&#39;iche&#39; Maya sacred narrative); and Books of Chilam Balam</li>
-        
-        <li class="leading-relaxed">Codex Mendoza, Florentine Codex (Bernardino de Sahagún, Historia General de las Cosas de Nueva España), and Bernal Díaz del Castillo, True History of the Conquest of New Spain</li>
-        
-        <li class="leading-relaxed">Linda Schele &amp; David Freidel, A Forest of Kings: The Untold Story of the Ancient Maya</li>
-        
-        <li class="leading-relaxed">Michael D. Coe &amp; Stephen Houston, The Maya &amp; Richard F. Townsend, The Aztecs</li>
-        
-      </ul>
-    </div>
-    
+      
+      <section class="mb-10">
+        <div class="source-box"><h2>Primary archaeological reports &amp; epigraphic citations</h2><ul><li>Maya Hieroglyphic Stone Stelae, Lintels, and Panel Inscriptions (Tikal Temple I, Palenque Temple of the Inscriptions, and Copán Altar Q &amp; Hieroglyphic Stairway)</li><li>Dresden, Madrid, Paris, and Grolier Maya Codices; Popol Vuh (K&#39;iche&#39; Maya sacred narrative); and Books of Chilam Balam</li><li>Codex Mendoza, Florentine Codex (Bernardino de Sahagún, Historia General de las Cosas de Nueva España), and Bernal Díaz del Castillo, True History of the Conquest of New Spain</li><li>Linda Schele &amp; David Freidel, A Forest of Kings: The Untold Story of the Ancient Maya</li><li>Michael D. Coe &amp; Stephen Houston, The Maya &amp; Richard F. Townsend, The Aztecs</li></ul></div>
+      </section>
+      
 
-    
-    
-    <div class="mt-8 pt-8 border-t border-white/[0.08]">
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <span class="px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest rounded-full bg-red-500/20 text-red-400 border border-red-500/30 mb-1.5 inline-block">
-            🎬 Visual & Aerial Documentaries
-          </span>
-          <h2 class="text-xl font-bold apple-headline text-[#f5f5f7]">
-            Embedded Video Tours, 3D Reconstructions & Films
-          </h2>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
-        <div class="rounded-3xl bg-white/[0.03] border border-white/[0.08] overflow-hidden flex flex-col justify-between shadow-xl">
+      
+      <section class="mb-10">
+        <p class="kicker">Screen / Visual archive</p>
+        <h2 class="display-md mt-3 mb-5">Tours, reconstructions &amp; films</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           
-          <div class="relative w-full aspect-video bg-black">
-            <iframe class="w-full h-full"
-                    src="https://www.youtube-nocookie.com/embed/yZ98vIVpKrA?rel=0"
-                    title="Chichen Itza (El Castillo), Tikal &amp; Classic Maya Astronomical Cities"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                    loading="lazy"></iframe>
-          </div>
-          
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-amber-400/15 text-amber-300 border border-amber-400/25">
-                  Archaeological Documentary
-                </span>
-                
-                <span class="text-xs font-mono text-[#86868b]">2022</span>
-                
-              </div>
-              <h3 class="text-sm font-bold text-white mb-1">Chichen Itza (El Castillo), Tikal &amp; Classic Maya Astronomical Cities</h3>
-              
-              <p class="text-[11px] text-amber-200/80 font-medium mb-2">Directed / Produced by: Mesoamerican Heritage Series</p>
-              
-              <p class="text-xs text-[#86868b] leading-relaxed font-light mb-4">Explores K&#39;inich Janaab&#39; Pakal at Palenque, Tikal Temple I, and the equinox serpent shadow at Chichen Itza.</p>
+          <div class="paper-card flat overflow-hidden flex flex-col">
+            
+            <div class="relative w-full aspect-video" style="background:var(--ink);">
+              <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/yZ98vIVpKrA?rel=0" title="Chichen Itza (El Castillo), Tikal &amp; Classic Maya Astronomical Cities" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
             </div>
             
-            <a href="https://www.youtube.com/watch?v=yZ98vIVpKrA" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2997ff] hover:text-[#52aaff] pt-3 border-t border-white/[0.06]">
-              <span>▶ Watch Full Video on YouTube</span>
-              <span>&nearr;</span>
-            </a>
-            
-          </div>
-        </div>
-        
-        <div class="rounded-3xl bg-white/[0.03] border border-white/[0.08] overflow-hidden flex flex-col justify-between shadow-xl">
-          
-          <div class="relative w-full aspect-video bg-black">
-            <iframe class="w-full h-full"
-                    src="https://www.youtube-nocookie.com/embed/oOerY0UPYOk?rel=0"
-                    title="Teotihuacan &amp; The Aztec Empire of Tenochtitlan under Moctezuma"
-                    frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                    loading="lazy"></iframe>
-          </div>
-          
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-amber-400/15 text-amber-300 border border-amber-400/25">
-                  Historical Documentary
-                </span>
-                
-                <span class="text-xs font-mono text-[#86868b]">2021</span>
-                
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="tag tag-accent">Archaeological Documentary</span>
+                  <span class="mono text-[9px] muted">2022</span>
+                </div>
+                <h3 class="display-sm mt-4">Chichen Itza (El Castillo), Tikal &amp; Classic Maya Astronomical Cities</h3>
+                <p class="mt-2 mono text-[9px] muted">Directed / produced by Mesoamerican Heritage Series</p>
+                <p class="mt-3 text-xs leading-relaxed" style="color:var(--muted)">Explores K&#39;inich Janaab&#39; Pakal at Palenque, Tikal Temple I, and the equinox serpent shadow at Chichen Itza.</p>
               </div>
-              <h3 class="text-sm font-bold text-white mb-1">Teotihuacan &amp; The Aztec Empire of Tenochtitlan under Moctezuma</h3>
-              
-              <p class="text-[11px] text-amber-200/80 font-medium mb-2">Directed / Produced by: Pre-Columbian Visual Archive</p>
-              
-              <p class="text-xs text-[#86868b] leading-relaxed font-light mb-4">Reconstructs the Pyramid of the Sun at Teotihuacan and the chinampa island metropolis of Aztec Tenochtitlan.</p>
+              <a href="https://www.youtube.com/watch?v=yZ98vIVpKrA" target="_blank" rel="noopener noreferrer" class="link-arrow mt-5">Watch on YouTube <span>↗</span></a>
+            </div>
+          </div>
+          
+          <div class="paper-card flat overflow-hidden flex flex-col">
+            
+            <div class="relative w-full aspect-video" style="background:var(--ink);">
+              <iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/oOerY0UPYOk?rel=0" title="Teotihuacan &amp; The Aztec Empire of Tenochtitlan under Moctezuma" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
             </div>
             
-            <a href="https://www.youtube.com/watch?v=oOerY0UPYOk" target="_blank" rel="noopener noreferrer"
-               class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2997ff] hover:text-[#52aaff] pt-3 border-t border-white/[0.06]">
-              <span>▶ Watch Full Video on YouTube</span>
-              <span>&nearr;</span>
-            </a>
-            
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="tag tag-accent">Historical Documentary</span>
+                  <span class="mono text-[9px] muted">2021</span>
+                </div>
+                <h3 class="display-sm mt-4">Teotihuacan &amp; The Aztec Empire of Tenochtitlan under Moctezuma</h3>
+                <p class="mt-2 mono text-[9px] muted">Directed / produced by Pre-Columbian Visual Archive</p>
+                <p class="mt-3 text-xs leading-relaxed" style="color:var(--muted)">Reconstructs the Pyramid of the Sun at Teotihuacan and the chinampa island metropolis of Aztec Tenochtitlan.</p>
+              </div>
+              <a href="https://www.youtube.com/watch?v=oOerY0UPYOk" target="_blank" rel="noopener noreferrer" class="link-arrow mt-5">Watch on YouTube <span>↗</span></a>
+            </div>
           </div>
+          
         </div>
-        
-      </div>
-    </div>
-    
+      </section>
+      
+    </article>
 
-    
-    <div class="mt-10 p-6 rounded-3xl bg-white/[0.03] border border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <h3 class="text-sm font-semibold text-[#f5f5f7]">📍 Spatial Geographic Coordinates</h3>
-        <p class="text-xs text-[#86868b] mt-0.5">Latitude: 17.222 • Longitude: -89.6237</p>
+    <aside class="sticky-aside space-y-5">
+      <div class="paper-card p-5">
+        <p class="kicker no-rule">Site record</p>
+        <div class="mt-5 space-y-4">
+          <div><span class="field-label block text-[9px] muted">Type</span><span class="serif text-lg">Stepped Pyramid Tomb</span></div>
+          <div><span class="field-label block text-[9px] muted">Dynasty</span><a href="/kingdoms/maya-civilization" class="serif text-lg hover:text-[var(--accent)]">Classic Maya Era</a></div>
+          <div><span class="field-label block text-[9px] muted">Civilization</span><a href="/countries/mesoamerica" class="serif text-lg hover:text-[var(--accent)]">Mesoamerica &amp; Maya</a></div>
+          <div><span class="field-label block text-[9px] muted">Coordinates</span><span class="mono text-[10px]">17.222, -89.6237</span></div>
+        </div>
       </div>
-      <a href="/map?lat=17.222&lng=-89.6237&zoom=14" 
-         class="px-5 py-2.5 rounded-full bg-white hover:bg-[#f5f5f7] text-black text-xs font-semibold apple-pill-btn shadow-md">
-        View on 3D Atlas &rarr;
-      </a>
-    </div>
-  </article>
+      <a href="/map?lat=17.222&lng=-89.6237&zoom=14" class="btn btn-primary w-full">View on the atlas <span aria-hidden="true">↗</span></a>
+      <div class="source-box">
+        <h2>Archive note</h2>
+        <p class="text-xs leading-relaxed" style="color:var(--ink-2)">Coordinates and construction dates are approximate. Consult the cited excavation reports and epigraphic sources before using them for research.</p>
+      </div>
+    </aside>
+  </div>
 </div>
 
   </main>
 
-  
-  <div id="spotlight-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xl flex items-start justify-center pt-20 px-4 hidden transition-opacity">
-    <div class="w-full max-w-2xl bg-[#121216]/95 border border-white/[0.14] rounded-3xl shadow-2xl overflow-hidden backdrop-blur-3xl transform transition-transform">
-      <div class="flex items-center gap-3 px-5 py-4 border-b border-white/[0.08]">
-        <span class="text-lg text-[#86868b]">🔍</span>
-        <input type="text" id="spotlight-input" placeholder="Search civilizations, dynasties, monarchs, monuments..." 
-               class="w-full bg-transparent text-sm sm:text-base font-normal text-white placeholder-[#86868b] focus:outline-none"
-               autocomplete="off">
-        <kbd class="text-[10px] font-semibold bg-white/10 text-[#86868b] px-2 py-1 rounded border border-white/10">ESC</kbd>
+  <div id="spotlight-modal" class="spotlight-modal hidden">
+    <div class="spotlight-panel">
+      <div class="spotlight-search">
+        <span class="muted" aria-hidden="true">⌕</span>
+        <input type="text" id="spotlight-input" placeholder="Search civilizations, dynasties, monarchs, monuments..." autocomplete="off">
+        <kbd class="tag">ESC</kbd>
       </div>
-
-      <div class="flex items-center gap-2 px-5 py-2.5 border-b border-white/[0.04] text-[11px] text-[#86868b] overflow-x-auto">
-        <span class="font-semibold text-white/50 uppercase tracking-widest text-[9px]">Filters:</span>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full bg-white/10 text-white font-medium" data-filter="all">All</button>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium" data-filter="countries">Civilizations</button>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium" data-filter="kingdoms">Dynasties</button>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium" data-filter="kings">Monarchs</button>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium" data-filter="sites">Monuments</button>
+      <div class="spotlight-filters">
+        <button class="spotlight-filter is-active" data-filter="all">All</button>
+        <button class="spotlight-filter" data-filter="countries">Civilizations</button>
+        <button class="spotlight-filter" data-filter="kingdoms">Dynasties</button>
+        <button class="spotlight-filter" data-filter="kings">Monarchs</button>
+        <button class="spotlight-filter" data-filter="sites">Monuments</button>
       </div>
-
-      <div id="spotlight-results" class="max-h-96 overflow-y-auto p-3 divide-y divide-white/[0.04]">
-        <div class="p-6 text-center text-xs text-[#86868b]">Type to search 275 monarchs, 74 dynasties, 99 monuments, and 20 world civilizations...</div>
+      <div id="spotlight-results" class="spotlight-results">
+        <div class="p-6 text-center text-xs muted">Type to search 275 monarchs, 74 dynasties, 99 monuments, and 20 civilizations.</div>
       </div>
-
-      <div class="px-5 py-3 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#55555a]">
-        <div class="flex items-center gap-3">
-          <span>Navigate <kbd class="text-[9px] bg-white/5 px-1 py-0.5 rounded">↑</kbd><kbd class="text-[9px] bg-white/5 px-1 py-0.5 rounded">↓</kbd></span>
-          <span>Select <kbd class="text-[9px] bg-white/5 px-1 py-0.5 rounded">↵</kbd></span>
-        </div>
-        <span>Powered by Pure Go Memory Index</span>
+      <div class="spotlight-foot">
+        <span>↑ ↓ navigate · ↵ open</span>
+        <span>Indexed in memory</span>
       </div>
     </div>
   </div>
 
-  
-  <div class="fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.1] shadow-2xl text-xs text-[#86868b] hover:border-amber-400/30 transition-all cursor-pointer group"
-       onclick="document.getElementById('spotlight-btn').click()" title="Search the archive">
-    <span class="w-2 h-2 rounded-full bg-amber-400 group-hover:scale-125 transition-transform animate-pulse"></span>
-    <span class="text-[#f5f5f7] font-medium">⌘K Search</span>
-  </div>
+  <a href="#" id="floating-search" class="floating-index" onclick="document.getElementById('spotlight-btn').click(); return false;" aria-label="Open search">
+    <span aria-hidden="true">⌕</span> Index <kbd>⌘K</kbd>
+  </a>
 
-  
-  <footer class="mt-32 border-t border-white/[0.08] bg-[#000000] text-[#86868b] text-xs relative z-10">
-    <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <span class="text-xl">🏛️</span>
+  <footer class="footer">
+    <div class="shell py-14">
+      <div class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-10 items-start">
         <div>
-          <p class="font-semibold text-[#f5f5f7] text-sm tracking-tight">World History Knowledge Archive</p>
-          <p class="text-[11px] text-[#86868b]">Spatial civilizational chronicles powered by WebGL 3D and Pure Go SSG.</p>
+          <p class="kicker no-rule" style="color:#d98b6f">World History Archive</p>
+          <p class="display-md mt-4 max-w-xl" style="color:#f4ecdf">A public index of civilizations, rulers, and the places they left behind.</p>
+          <p class="mt-5 max-w-xl text-sm leading-relaxed" style="color:#b9ad9b">Built as an open, fast, and citation-minded archive. Data is cross-linked across civilizations, dynasties, monarchs, and monuments.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-6 text-sm" style="color:#cbbfab">
+          <div class="space-y-2.5">
+            <a href="/countries" class="block hover:text-white">Civilizations</a>
+            <a href="/kingdoms" class="block hover:text-white">Dynasties</a>
+            <a href="/kings" class="block hover:text-white">Monarchs</a>
+          </div>
+          <div class="space-y-2.5">
+            <a href="/sites" class="block hover:text-white">Monuments</a>
+            <a href="/map" class="block hover:text-white">3D Atlas</a>
+            <a href="/api/stats" class="block hover:text-white">REST API</a>
+          </div>
         </div>
       </div>
-
-      <div class="flex flex-wrap items-center gap-6 text-[12px] font-medium text-[#86868b]">
-        <a href="/countries" class="hover:text-white transition-colors">Civilizations</a>
-        <a href="/kingdoms" class="hover:text-white transition-colors">Dynasties</a>
-        <a href="/map" class="hover:text-white transition-colors">3D Atlas</a>
-        <a href="/api/stats" class="hover:text-white transition-colors">REST API</a>
-        <a href="https://github.com/NimuthuGanegoda/WorldHistoryArchive" class="hover:text-white transition-colors">GitHub</a>
+      <div class="mt-12 pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" style="border-top:1px solid rgba(244,236,223,.18); color:#9e9282">
+        <span class="mono text-[10px]">© 2026 World History Archive · Open historical index</span>
+        <span class="mono text-[10px]">Pure Go SSG · Three.js atlas · Built for research</span>
       </div>
-    </div>
-    <div class="max-w-6xl mx-auto px-6 pb-8 border-t border-white/[0.04] pt-4 text-[11px] text-[#55555a] flex items-center justify-between">
-      <span>Copyright &copy; 2026 World History Archive. All rights reserved.</span>
-      <span>Designed with sovereign perfection for Nimuthu Raiden.</span>
     </div>
   </footer>
 
-  
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      
-      document.querySelectorAll('.glass-apple').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-          card.style.background = `radial-gradient(circle 350px at ${x}px ${y}px, rgba(255,255,255,0.06), rgba(18,18,22,0.7) 70%)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.background = '';
-        });
-      });
-
-      
       const modal = document.getElementById('spotlight-modal');
       const btn = document.getElementById('spotlight-btn');
       const input = document.getElementById('spotlight-input');
@@ -591,67 +597,32 @@
         const base = window.WHA_BASE || '';
         const clean = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
         const url = base + (clean.endsWith('.json') ? clean : clean + '.json');
-        return fetch(url)
-          .then(res => res.ok ? res.json() : fetch(base + clean).then(r => r.json()))
-          .catch(() => fetch(base + clean).then(r => r.json()).catch(() => []));
+        return fetch(url).then(res => res.ok ? res.json() : fetch(base + clean).then(r => r.json())).catch(() => []);
       }
 
-      
       Promise.all([
-        loadSearchJSON('/api/countries'),
-        loadSearchJSON('/api/kingdoms'),
-        loadSearchJSON('/api/kings'),
-        loadSearchJSON('/api/sites')
+        loadSearchJSON('/api/countries'), loadSearchJSON('/api/kingdoms'),
+        loadSearchJSON('/api/kings'), loadSearchJSON('/api/sites')
       ]).then(([countries, kingdoms, kings, sites]) => {
-        countries.forEach(c => searchIndex.push({ type: 'countries', title: c.name, sub: 'Civilization (' + c.code + ')', desc: c.description, url: '/countries/' + c.slug, icon: '🌍' }));
-        kingdoms.forEach(k => searchIndex.push({ type: 'kingdoms', title: k.title, sub: k.country + ' • ' + k.reign, desc: k.description, url: '/kingdoms/' + k.slug, icon: '🏰' }));
-        kings.forEach(k => searchIndex.push({ type: 'kings', title: k.title, sub: k.kingdom + ' • ' + k.reign, desc: k.biography, url: '/kings/' + k.slug, icon: '👑' }));
-        sites.forEach(s => searchIndex.push({ 
-          type: 'sites', 
-          title: s.name, 
-          sub: (s.isWorldWonder ? '🏆 ' + s.wonderCategory + ' • ' : '') + (s.type || 'Monument') + ' • ' + (s.kingdom || ''), 
-          desc: (s.description || '') + ' ' + (s.wonderHistoricalContext || ''), 
-          url: '/sites/' + s.id, 
-          icon: s.isWorldWonder ? '🏆' : '📍' 
-        }));
+        countries.forEach(c => searchIndex.push({ type: 'countries', title: c.name, sub: 'Civilization · ' + c.code, desc: c.description, url: '/countries/' + c.slug }));
+        kingdoms.forEach(k => searchIndex.push({ type: 'kingdoms', title: k.title, sub: k.country + ' · ' + k.reign, desc: k.description, url: '/kingdoms/' + k.slug }));
+        kings.forEach(k => searchIndex.push({ type: 'kings', title: k.title, sub: k.kingdom + ' · ' + k.reign, desc: k.biography, url: '/kings/' + k.slug }));
+        sites.forEach(s => searchIndex.push({ type: 'sites', title: s.name, sub: (s.isWorldWonder ? 'World Wonder · ' : '') + (s.type || 'Monument') + ' · ' + (s.kingdom || ''), desc: (s.description || '') + ' ' + (s.wonderHistoricalContext || ''), url: '/sites/' + s.id }));
       });
 
-      function openSpotlight() {
-        modal.classList.remove('hidden');
-        input.value = '';
-        input.focus();
-        renderResults('');
-      }
-
-      function closeSpotlight() {
-        modal.classList.add('hidden');
-      }
-
+      function openSpotlight() { modal.classList.remove('hidden'); input.value = ''; input.focus(); renderResults(''); }
+      function closeSpotlight() { modal.classList.add('hidden'); }
       if (btn) btn.addEventListener('click', openSpotlight);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeSpotlight();
+      modal.addEventListener('click', e => { if (e.target === modal) closeSpotlight(); });
+      window.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (modal.classList.contains('hidden')) openSpotlight(); else closeSpotlight(); }
+        else if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeSpotlight();
       });
-
-      window.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-          e.preventDefault();
-          if (modal.classList.contains('hidden')) openSpotlight();
-          else closeSpotlight();
-        } else if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-          closeSpotlight();
-        }
-      });
-
-      input.addEventListener('input', () => {
-        renderResults(input.value.trim().toLowerCase());
-      });
-
+      input.addEventListener('input', () => renderResults(input.value.trim().toLowerCase()));
       document.querySelectorAll('.spotlight-filter').forEach(fBtn => {
         fBtn.addEventListener('click', () => {
-          document.querySelectorAll('.spotlight-filter').forEach(b => {
-            b.className = 'spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium';
-          });
-          fBtn.className = 'spotlight-filter px-2.5 py-1 rounded-full bg-white/10 text-white font-medium';
+          document.querySelectorAll('.spotlight-filter').forEach(b => b.classList.remove('is-active'));
+          fBtn.classList.add('is-active');
           activeFilter = fBtn.getAttribute('data-filter');
           renderResults(input.value.trim().toLowerCase());
         });
@@ -659,106 +630,23 @@
 
       function renderResults(q) {
         let filtered = searchIndex;
-        if (activeFilter !== 'all') {
-          filtered = filtered.filter(item => item.type === activeFilter);
-        }
-        if (q) {
-          filtered = filtered.filter(item => 
-            item.title.toLowerCase().includes(q) || 
-            (item.desc && item.desc.toLowerCase().includes(q)) ||
-            (item.sub && item.sub.toLowerCase().includes(q))
-          );
-        }
-
-        if (filtered.length === 0) {
-          resultsContainer.innerHTML = '<div class="p-8 text-center text-xs text-[#86868b]">No chronicles found matching "<b>' + q + '</b>".</div>';
-          return;
-        }
-
-        const list = filtered.slice(0, 10);
-        resultsContainer.innerHTML = list.map((item, idx) => `
-          <a href="${(window.WHA_BASE || '') + item.url}" class="spotlight-item flex items-center justify-between p-3.5 rounded-2xl hover:bg-white/[0.06] transition-colors group">
-            <div class="flex items-center gap-3">
-              <span class="text-base">${item.icon}</span>
-              <div>
-                <h4 class="text-sm font-semibold text-[#f5f5f7] group-hover:text-white">${item.title}</h4>
-                <p class="text-xs text-[#86868b] font-light">${item.sub}</p>
-              </div>
+        if (activeFilter !== 'all') filtered = filtered.filter(item => item.type === activeFilter);
+        if (q) filtered = filtered.filter(item => item.title.toLowerCase().includes(q) || (item.desc && item.desc.toLowerCase().includes(q)) || (item.sub && item.sub.toLowerCase().includes(q)));
+        if (filtered.length === 0) { resultsContainer.innerHTML = '<div class="p-8 text-center text-xs muted">No records found for “' + q + '”.</div>'; return; }
+        resultsContainer.innerHTML = filtered.slice(0, 10).map(item => `
+          <a href="${(window.WHA_BASE || '') + item.url}" class="spotlight-result">
+            <div>
+              <div class="spotlight-result-title">${item.title}</div>
+              <div class="spotlight-result-sub">${item.sub}</div>
             </div>
-            <span class="text-xs text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </a>
-        `).join('');
-      }
-    });
-  </script>
-
-  
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const canvas = document.getElementById('ambient-particles');
-      if (!canvas || !window.THREE) return;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
-      camera.position.z = 400;
-
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      
-      const particleCount = 700;
-      const geometry = new THREE.BufferGeometry();
-      const positions = new Float32Array(particleCount * 3);
-      const colors = new Float32Array(particleCount * 3);
-
-      for (let i = 0; i < particleCount * 3; i += 3) {
-        positions[i] = (Math.random() - 0.5) * 1100;
-        positions[i + 1] = (Math.random() - 0.5) * 1100;
-        positions[i + 2] = (Math.random() - 0.5) * 900;
-
-        const silverGold = Math.random();
-        colors[i] = 0.9 + silverGold * 0.1;
-        colors[i + 1] = 0.85 + silverGold * 0.1;
-        colors[i + 2] = 0.7 + silverGold * 0.3;
+            <span class="mono text-[10px] accent">Open →</span>
+          </a>`).join('');
       }
 
-      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-      const material = new THREE.PointsMaterial({
-        size: 1.8,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.65,
-        blending: THREE.AdditiveBlending
-      });
-
-      const particleSystem = new THREE.Points(geometry, material);
-      scene.add(particleSystem);
-
-      let mouseX = 0, mouseY = 0;
-      window.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX - window.innerWidth / 2) * 0.03;
-        mouseY = (e.clientY - window.innerHeight / 2) * 0.03;
-      });
-
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        particleSystem.rotation.y += 0.0003;
-        particleSystem.rotation.x += 0.00015;
-        camera.position.x += (mouseX - camera.position.x) * 0.02;
-        camera.position.y += (-mouseY - camera.position.y) * 0.02;
-        camera.lookAt(scene.position);
-        renderer.render(scene, camera);
-      }
-      animate();
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
   </script>
 </body>

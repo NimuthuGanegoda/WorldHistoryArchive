@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,1660 +13,1377 @@
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Fraunces:opsz,wght@9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-oled: #000000;
-      --bg-surface: #0a0a0c;
-      --card-apple: rgba(18, 18, 22, 0.65);
-      --border-apple: rgba(255, 255, 255, 0.08);
-      --border-apple-hover: rgba(255, 255, 255, 0.18);
-      --apple-blue: #2997ff;
-      --apple-gold: #e5b869;
+      --paper: #efe7da;
+      --paper-2: #f9f4ea;
+      --paper-3: #e4dac9;
+      --ink: #171410;
+      --ink-2: #3d372e;
+      --muted: #766c5d;
+      --line: rgba(23, 20, 16, 0.16);
+      --line-strong: rgba(23, 20, 16, 0.34);
+      --accent: #b3392b;
+      --accent-dark: #8d2b20;
+      --ochre: #a8752a;
+      --forest: #29463a;
     }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', sans-serif;
-      background-color: var(--bg-oled);
-      color: #f5f5f7;
+      margin: 0;
+      font-family: 'Archivo', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-    h1, h2, h3, .brand-font {
-      font-family: 'Cinzel', serif;
-      letter-spacing: -0.02em;
-    }
-    .apple-headline {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      letter-spacing: -0.035em;
-    }
-    .glass-apple {
-      background: var(--card-apple);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1px solid var(--border-apple);
-      box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.7);
-      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .glass-apple:hover {
-      border-color: var(--border-apple-hover);
-      box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(229, 184, 105, 0.08);
-      transform: translateY(-3px);
-    }
-    .apple-silver-text {
-      background: linear-gradient(180deg, #ffffff 0%, #d1d5db 50%, #86868b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .apple-gold-text {
-      background: linear-gradient(180deg, #fff2cc 0%, #e5b869 60%, #b8862d 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .apple-pill-btn {
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .apple-pill-btn:hover {
-      transform: scale(1.03);
-    }
-    .apple-pill-btn:active {
-      transform: scale(0.98);
-    }
-    #ambient-particles {
+    body::before {
+      content: "";
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+      inset: 0;
+      z-index: 100;
       pointer-events: none;
-      z-index: 0;
-      opacity: 0.5;
+      opacity: 0.24;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+    }
+    ::selection { background: var(--accent); color: var(--paper-2); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+    .display, h1, h2, h3, .serif {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.98;
+    }
+    .display-xl { font-size: clamp(3.4rem, 8.5vw, 7.6rem); }
+    .display-lg { font-size: clamp(2.6rem, 5.2vw, 4.8rem); }
+    .display-md { font-size: clamp(1.9rem, 3.2vw, 3rem); }
+    .display-sm { font-size: clamp(1.45rem, 2.1vw, 2rem); }
+    .mono, .kicker, .nav-link, .btn, .tag, .meta, .index-num, .stat-label, .field-label {
+      font-family: 'IBM Plex Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+    }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.63rem;
+      font-weight: 500;
+      color: var(--accent);
+    }
+    .kicker::before { content: ""; width: 2.2rem; height: 1px; background: currentColor; flex: none; }
+    .kicker.no-rule::before { display: none; }
+    .lede { font-size: clamp(1.02rem, 1.5vw, 1.22rem); line-height: 1.7; color: var(--ink-2); }
+    .muted { color: var(--muted); }
+    .accent { color: var(--accent); }
+    .rule { border-top: 1px solid var(--line-strong); }
+    .hairline { border-top: 1px solid var(--line); }
+    .paper-card {
+      position: relative;
+      background: var(--paper-2);
+      border: 1px solid var(--line-strong);
+      box-shadow: 5px 5px 0 rgba(23, 20, 16, 0.08);
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background 220ms ease;
+    }
+    .paper-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 9px 9px 0 rgba(23, 20, 16, 0.12);
+      border-color: var(--ink);
+    }
+    .paper-card.flat { box-shadow: none; }
+    .paper-card.flat:hover { transform: none; box-shadow: 4px 4px 0 rgba(23, 20, 16, 0.08); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--line-strong);
+      padding: 0.28rem 0.5rem;
+      font-size: 0.56rem;
+      line-height: 1;
+      color: var(--ink-2);
+      background: rgba(255, 255, 255, 0.24);
+      white-space: nowrap;
+    }
+    .tag-accent { border-color: var(--accent); color: var(--accent); background: rgba(179, 57, 43, 0.06); }
+    .tag-dark { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      border: 1px solid var(--ink);
+      padding: 0.9rem 1.15rem;
+      font-size: 0.63rem;
+      font-weight: 500;
+      line-height: 1;
+      transition: background 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--ink); color: var(--paper-2); }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff8ef; }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--ink); color: var(--paper-2); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff8ef; }
+    .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .link-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 0.25rem;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+    .link-arrow:hover { color: var(--accent); border-color: var(--accent); }
+    .link-arrow span { transition: transform 160ms ease; }
+    .link-arrow:hover span { transform: translateX(4px); }
+
+     
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(239, 231, 218, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 5rem; }
+    .brand { display: flex; align-items: center; gap: 0.85rem; flex: none; }
+    .brand-mark {
+      width: 2.55rem;
+      height: 2.55rem;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--paper-2);
+      border: 1px solid var(--ink);
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      letter-spacing: -0.06em;
+    }
+    .brand-name { display: block; font-family: 'Fraunces', serif; font-size: 1.12rem; line-height: 1; letter-spacing: -0.035em; }
+    .brand-sub { display: block; margin-top: 0.25rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; letter-spacing: 0.17em; text-transform: uppercase; color: var(--muted); }
+    .main-nav { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-link { position: relative; padding: 0.35rem 0; font-size: 0.6rem; font-weight: 500; color: var(--ink-2); transition: color 160ms ease; }
+    .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 180ms ease; }
+    .nav-link:hover { color: var(--accent); }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      padding: 0.62rem 0.72rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.57rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .search-trigger:hover { background: var(--ink); border-color: var(--ink); color: var(--paper-2); }
+    .search-trigger kbd { border: 1px solid currentColor; padding: 0.1rem 0.28rem; font-size: 0.52rem; opacity: 0.7; }
+    .mobile-nav { display: none; gap: 1.2rem; overflow-x: auto; padding-top: 0.75rem; padding-bottom: 0.75rem; border-top: 1px solid var(--line); scrollbar-width: none; }
+    .mobile-nav::-webkit-scrollbar { display: none; }
+    .mobile-nav .nav-link { white-space: nowrap; }
+    .site-main { position: relative; z-index: 1; }
+
+     
+    .spotlight-modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-start; justify-content: center; padding: 5.5rem 1rem 1rem; background: rgba(23, 20, 16, 0.62); backdrop-filter: blur(10px); }
+    .spotlight-modal.hidden { display: none; }
+    .spotlight-panel { width: 100%; max-width: 44rem; background: var(--paper-2); border: 1px solid var(--ink); box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.28); overflow: hidden; }
+    .spotlight-search { display: flex; align-items: center; gap: 0.8rem; padding: 1rem 1.1rem; border-bottom: 1px solid var(--line-strong); }
+    .spotlight-search input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; font-size: 1rem; color: var(--ink); }
+    .spotlight-search input::placeholder { color: var(--muted); }
+    .spotlight-filters { display: flex; align-items: center; gap: 0.45rem; padding: 0.65rem 1rem; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+    .spotlight-filters::-webkit-scrollbar { display: none; }
+    .spotlight-filter { border: 1px solid transparent; background: transparent; padding: 0.32rem 0.5rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.54rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+    .spotlight-filter:hover { color: var(--ink); }
+    .spotlight-filter.is-active { border-color: var(--ink); background: var(--ink); color: var(--paper-2); }
+    .spotlight-results { max-height: 25rem; overflow-y: auto; padding: 0.5rem; }
+    .spotlight-result { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0.85rem; border-bottom: 1px solid var(--line); transition: background 150ms ease, padding 150ms ease; }
+    .spotlight-result:last-child { border-bottom: 0; }
+    .spotlight-result:hover { background: rgba(179, 57, 43, 0.06); padding-left: 1.1rem; }
+    .spotlight-result-title { font-family: 'Fraunces', serif; font-size: 1.05rem; line-height: 1.1; }
+    .spotlight-result-sub { margin-top: 0.18rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .spotlight-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem 1rem; border-top: 1px solid var(--line-strong); background: var(--paper-3); font-family: 'IBM Plex Mono', monospace; font-size: 0.52rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .spotlight-foot kbd { border: 1px solid var(--line-strong); padding: 0.08rem 0.24rem; }
+
+     
+    .page-head { padding-top: 4.5rem; padding-bottom: 3rem; }
+    .page-head-grid { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: 3rem; align-items: end; }
+    .page-head p { max-width: 44rem; }
+    .index-row { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr) auto; gap: 1rem; align-items: start; padding: 1.35rem 0; border-top: 1px solid var(--line); transition: background 160ms ease, padding 160ms ease; }
+    .index-row:hover { background: rgba(179, 57, 43, 0.045); padding-left: 0.65rem; padding-right: 0.65rem; }
+    .index-num { padding-top: 0.35rem; font-size: 0.58rem; color: var(--muted); }
+    .index-title { font-family: 'Fraunces', serif; font-size: 1.45rem; line-height: 1.08; letter-spacing: -0.035em; }
+    .index-title:hover { color: var(--accent); }
+    .index-meta { margin-top: 0.32rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .index-desc { margin-top: 0.45rem; max-width: 48rem; font-size: 0.82rem; line-height: 1.65; color: var(--ink-2); }
+    .index-side { padding-top: 0.2rem; text-align: right; font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); white-space: nowrap; }
+    .index-side strong { display: block; font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; }
+    .section-block { padding-top: 4rem; padding-bottom: 4rem; border-top: 1px solid var(--line-strong); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-bottom: 2.25rem; }
+    .section-head .section-index { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; color: var(--accent); }
+    .stat-number { font-family: 'Fraunces', serif; font-size: clamp(2.1rem, 3.4vw, 3.4rem); line-height: 0.9; letter-spacing: -0.06em; }
+    .stat-label { margin-top: 0.5rem; font-size: 0.55rem; color: var(--muted); }
+    .fact-box { background: var(--paper-2); border: 1px solid var(--line-strong); padding: 1.2rem; }
+    .fact-box h3 { font-family: 'IBM Plex Mono', monospace; font-size: 0.57rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 0.5rem; font-weight: 500; }
+    .fact-box p { margin: 0; font-size: 0.82rem; line-height: 1.65; color: var(--ink-2); }
+    .source-box { border: 1px solid var(--line-strong); background: rgba(168, 117, 42, 0.055); padding: 1.35rem; }
+    .source-box h2 { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ochre); margin: 0 0 0.8rem; font-weight: 500; }
+    .source-box ul { margin: 0; padding-left: 1.1rem; }
+    .source-box li { margin-bottom: 0.5rem; font-size: 0.78rem; line-height: 1.6; color: var(--ink-2); }
+    .prose-archive p { margin: 0 0 1.15rem; font-size: 1.02rem; line-height: 1.8; color: var(--ink-2); }
+    .prose-archive p:first-of-type::first-letter { float: left; font-family: 'Fraunces', serif; font-size: 4.1rem; line-height: 0.78; padding: 0.1rem 0.55rem 0 0; color: var(--accent); }
+    .prose-archive h2 { margin: 2rem 0 0.8rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+    .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 3.5rem; align-items: start; }
+    .sticky-aside { position: sticky; top: 6rem; }
+    .detail-hero { padding-top: 3.5rem; padding-bottom: 2.5rem; }
+    .detail-hero h1 { max-width: 16ch; }
+    .detail-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); margin-top: 2rem; }
+    .detail-meta > div { padding: 1rem 1rem 1rem 0; }
+    .detail-meta > div + div { border-left: 1px solid var(--line); padding-left: 1rem; }
+    .detail-meta .field-label { display: block; font-size: 0.52rem; color: var(--muted); margin-bottom: 0.35rem; }
+    .detail-meta .field-value { font-family: 'Fraunces', serif; font-size: 1.05rem; line-height: 1.2; letter-spacing: -0.02em; }
+    .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); padding-top: 1.6rem; }
+    .breadcrumbs a:hover { color: var(--accent); }
+    .breadcrumbs .sep { color: var(--line-strong); }
+    .timeline { position: relative; margin-left: 0.5rem; border-left: 1px solid var(--line-strong); }
+    .timeline-entry { position: relative; padding: 0 0 2.25rem 2rem; }
+    .timeline-entry::before { content: ""; position: absolute; left: -0.31rem; top: 0.4rem; width: 0.62rem; height: 0.62rem; background: var(--paper); border: 1px solid var(--accent); }
+    .timeline-entry:hover::before { background: var(--accent); }
+    .timeline-year { font-family: 'IBM Plex Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+    .footer { margin-top: 5rem; background: var(--ink); color: var(--paper-3); }
+    .footer a:hover { color: #fff; }
+    .floating-index { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 40; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 0.8rem; background: var(--ink); color: var(--paper-2); border: 1px solid var(--ink); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2); font-family: 'IBM Plex Mono', monospace; font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.08em; transition: transform 160ms ease, background 160ms ease; }
+    .floating-index:hover { transform: translateY(-2px); background: var(--accent); border-color: var(--accent); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { scroll-behavior: auto !important; }
+    }
+    @media (max-width: 1023px) {
+      .main-nav { display: none; }
+      .mobile-nav { display: flex; }
+      .page-head-grid, .detail-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .sticky-aside { position: static; }
+    }
+    .index-row.index-row-date { grid-template-columns: 7.5rem minmax(0, 1fr) 7rem; }
+    .index-row-date .index-num { white-space: nowrap; font-size: 0.55rem; }
+    @media (max-width: 640px) { .index-row.index-row-date { grid-template-columns: 5.5rem minmax(0, 1fr); } }
+    @media (max-width: 640px) {
+      .header-inner { height: 4.35rem; }
+      .brand-sub { display: none; }
+      .search-trigger .search-label { display: none; }
+      .search-trigger { padding: 0.55rem; }
+      .display-xl { font-size: clamp(3rem, 15vw, 4.7rem); }
+      .index-row { grid-template-columns: 2rem minmax(0, 1fr); }
+      .index-side { display: none; }
+      .detail-meta { grid-template-columns: 1fr; }
+      .detail-meta > div + div { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+      .spotlight-modal { padding-top: 1rem; }
+      .floating-index { display: none; }
     }
   </style>
   <script>
     (function() {
-      
       const pathParts = window.location.pathname.split('/').filter(Boolean);
       const isGitHubPages = window.location.hostname.endsWith('github.io') && pathParts.length > 0;
       const basePath = isGitHubPages ? '/' + pathParts[0] : '';
       window.WHA_BASE = basePath;
 
       const countrySlugAliases = {
-        'ancient-egypt': 'egypt',
-        'greece': 'ancient-greece',
-        'great-britain': 'britain',
-        'persia-&-iran': 'persia',
-        'rome-&-italy': 'rome',
-        'france-&-gaul': 'france',
-        'inca-&-andes': 'inca',
-        'mesoamerica-&-maya': 'mesoamerica',
-        'mesopotamia-&-iraq': 'mesopotamia',
-        'mali-&-west-africa': 'mali',
-        'kingdom-of-aksum-&-ethiopia': 'ethiopia',
-        'khmer-empire-(angkor)': 'khmer',
-        'byzantine-empire': 'byzantine',
-        'mongol-empire': 'mongol',
-        'ottoman-empire': 'ottoman'
+        'ancient-egypt': 'egypt', 'greece': 'ancient-greece', 'great-britain': 'britain',
+        'persia-&-iran': 'persia', 'rome-&-italy': 'rome', 'france-&-gaul': 'france',
+        'inca-&-andes': 'inca', 'mesoamerica-&-maya': 'mesoamerica',
+        'mesopotamia-&-iraq': 'mesopotamia', 'mali-&-west-africa': 'mali',
+        'kingdom-of-aksum-&-ethiopia': 'ethiopia', 'khmer-empire-(angkor)': 'khmer',
+        'byzantine-empire': 'byzantine', 'mongol-empire': 'mongol', 'ottoman-empire': 'ottoman'
       };
       const kingdomSlugAliases = {
-        'gampola-kingdom': 'gampola',
-        'kandyan-kingdom': 'kandyan',
-        'jaffna-kingdom': 'jaffna',
-        'old-kingdom': 'old-kingdom-egypt',
-        'new-kingdom': 'new-kingdom-egypt',
-        'neo-babylonian': 'babylonian-empire',
-        'achaemenid': 'achaemenid-empire',
-        'nabataean': 'achaemenid-persia',
-        'ancient-britain': 'tudor-era'
+        'gampola-kingdom': 'gampola', 'kandyan-kingdom': 'kandyan', 'jaffna-kingdom': 'jaffna',
+        'old-kingdom': 'old-kingdom-egypt', 'new-kingdom': 'new-kingdom-egypt',
+        'neo-babylonian': 'babylonian-empire', 'achaemenid': 'achaemenid-empire',
+        'nabataean': 'achaemenid-persia', 'ancient-britain': 'tudor-era'
       };
 
       function healHref(href) {
         if (!href || !href.startsWith('/')) return href;
-        let healed = href;
-        Object.keys(countrySlugAliases).forEach(alias => {
-          if (healed.includes('/countries/' + alias)) {
-            healed = healed.replace('/countries/' + alias, '/countries/' + countrySlugAliases[alias]);
-          }
-        });
-        Object.keys(kingdomSlugAliases).forEach(alias => {
-          if (healed.includes('/kingdoms/' + alias)) {
-            healed = healed.replace('/kingdoms/' + alias, '/kingdoms/' + kingdomSlugAliases[alias]);
-          }
-        });
-        if (basePath && !healed.startsWith(basePath)) {
-          healed = basePath + healed;
-        }
+        const parts = href.split('/');
+        if (parts[1] === 'countries' && countrySlugAliases[parts[2]]) parts[2] = countrySlugAliases[parts[2]];
+        if (parts[1] === 'kingdoms' && kingdomSlugAliases[parts[2]]) parts[2] = kingdomSlugAliases[parts[2]];
+        let healed = parts.join('/');
+        if (basePath && !healed.startsWith(basePath)) healed = basePath + healed;
         return healed;
       }
 
-      
       window.WHA_HEAL_FETCH = function(endpoint) {
         const clean = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
         const cacheKey = 'wha_cache_' + clean;
         const primaryUrl = basePath + (clean.endsWith('.json') ? clean : clean + '.json');
         const secondaryUrl = basePath + clean;
-
         return fetch(primaryUrl)
-          .then(res => {
-            if (!res.ok) throw new Error('Primary API 404');
-            return res.json();
-          })
-          .catch(() => fetch(secondaryUrl).then(r => {
-            if (!r.ok) throw new Error('Secondary API 404');
-            return r.json();
-          }))
-          .then(data => {
-            try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch(e) {}
-            return data;
-          })
-          .catch(() => {
-            try {
-              const cached = sessionStorage.getItem(cacheKey);
-              if (cached) return JSON.parse(cached);
-            } catch(e) {}
-            return [];
-          });
+          .then(res => { if (!res.ok) throw new Error('Primary API 404'); return res.json(); })
+          .catch(() => fetch(secondaryUrl).then(r => { if (!r.ok) throw new Error('Secondary API 404'); return r.json(); }))
+          .then(data => { try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch(e) {} return data; })
+          .catch(() => { try { const cached = sessionStorage.getItem(cacheKey); if (cached) return JSON.parse(cached); } catch(e) {} return []; });
       };
 
       document.addEventListener('DOMContentLoaded', () => {
-        
         document.querySelectorAll('a[href^="/"]').forEach(a => {
           const currentHref = a.getAttribute('href');
           const healed = healHref(currentHref);
-          if (healed !== currentHref) {
-            a.setAttribute('href', healed);
-          }
+          if (healed !== currentHref) a.setAttribute('href', healed);
         });
-
-        
         document.querySelectorAll('img').forEach(img => {
-          img.addEventListener('error', function() {
-            if (!this.dataset.healed) {
-              this.dataset.healed = 'true';
-              this.style.display = 'none';
-            }
-          });
+          img.addEventListener('error', function() { if (!this.dataset.healed) { this.dataset.healed = 'true'; this.style.display = 'none'; } });
         });
-
-        
         const currentPath = window.location.pathname;
         Object.keys(countrySlugAliases).forEach(alias => {
-          if (currentPath.endsWith('/countries/' + alias) || currentPath.endsWith('/countries/' + alias + '/')) {
-            window.location.replace(basePath + '/countries/' + countrySlugAliases[alias]);
-          }
+          if (currentPath.endsWith('/countries/' + alias) || currentPath.endsWith('/countries/' + alias + '/')) window.location.replace(basePath + '/countries/' + countrySlugAliases[alias]);
         });
         Object.keys(kingdomSlugAliases).forEach(alias => {
-          if (currentPath.endsWith('/kingdoms/' + alias) || currentPath.endsWith('/kingdoms/' + alias + '/')) {
-            window.location.replace(basePath + '/kingdoms/' + kingdomSlugAliases[alias]);
-          }
+          if (currentPath.endsWith('/kingdoms/' + alias) || currentPath.endsWith('/kingdoms/' + alias + '/')) window.location.replace(basePath + '/kingdoms/' + kingdomSlugAliases[alias]);
         });
       });
     })();
   </script>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-black relative bg-black">
+<body>
 
-  
-  <canvas id="ambient-particles"></canvas>
-
-  
-  <div class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
-    <header class="w-full max-w-6xl rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.09] shadow-2xl px-5 py-2.5 flex items-center justify-between transition-all duration-300">
-      
-      <a href="/" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-full bg-gradient-to-b from-white/15 to-white/5 border border-white/10 flex items-center justify-center group-hover:scale-105 transition-transform shadow-inner">
-          <span class="text-base">🏛️</span>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-sm font-semibold tracking-tight text-white group-hover:text-amber-300 transition-colors">World History</span>
-          <span class="text-[9px] uppercase tracking-widest text-[#86868b] font-medium -mt-0.5">Archive</span>
-        </div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="/" class="brand" aria-label="World History Archive home">
+        <span class="brand-mark">WHA</span>
+        <span>
+          <span class="brand-name">World History Archive</span>
+          <span class="brand-sub">Open historical index · est. 2026</span>
+        </span>
       </a>
-
-      
-      <nav class="hidden md:flex items-center gap-1 bg-white/[0.04] p-1 rounded-full border border-white/[0.06]">
-        <a href="/countries" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Civilizations</a>
-        <a href="/kingdoms" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Dynasties</a>
-        <a href="/kings" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Monarchs</a>
-        <a href="/timeline" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Timeline</a>
-        <a href="/sites" class="px-3.5 py-1.5 text-[13px] font-medium text-[#f5f5f7] hover:text-white hover:bg-white/[0.08] rounded-full transition-all">Monuments</a>
-        <a href="/map" class="px-3.5 py-1.5 text-[13px] font-medium text-amber-300 hover:text-amber-200 hover:bg-white/[0.08] rounded-full transition-all flex items-center gap-1">
-          <span>🗺️</span> 3D Atlas
-        </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/countries" class="nav-link">Civilizations</a>
+        <a href="/kingdoms" class="nav-link">Dynasties</a>
+        <a href="/kings" class="nav-link">Monarchs</a>
+        <a href="/sites" class="nav-link">Monuments</a>
+        <a href="/timeline" class="nav-link">Timeline</a>
+        <a href="/map" class="nav-link">Atlas</a>
       </nav>
-
-      
-      <button id="spotlight-btn" class="flex items-center gap-2 bg-white/[0.06] hover:bg-white/[0.12] text-xs rounded-full pl-3 pr-2.5 py-1.5 border border-white/[0.08] text-[#86868b] hover:text-[#f5f5f7] transition-all">
-        <span class="text-xs">🔍</span>
-        <span class="hidden sm:inline font-medium">Search archives...</span>
-        <kbd class="hidden sm:inline text-[10px] font-semibold bg-white/10 text-white/70 px-1.5 py-0.5 rounded border border-white/10">⌘K</kbd>
+      <button id="spotlight-btn" class="search-trigger" aria-label="Search the archive">
+        <span aria-hidden="true">⌕</span>
+        <span class="search-label">Search the archive</span>
+        <kbd>⌘K</kbd>
       </button>
-    </header>
+    </div>
+    <nav class="mobile-nav shell" aria-label="Mobile">
+      <a href="/countries" class="nav-link">Civilizations</a>
+      <a href="/kingdoms" class="nav-link">Dynasties</a>
+      <a href="/kings" class="nav-link">Monarchs</a>
+      <a href="/sites" class="nav-link">Monuments</a>
+      <a href="/timeline" class="nav-link">Timeline</a>
+      <a href="/map" class="nav-link">Atlas</a>
+      <a href="/about" class="nav-link">About</a>
+    </nav>
+  </header>
+
+  <main class="site-main">
+    
+<div class="shell page-head">
+  <div class="page-head-grid">
+    <div>
+      <p class="kicker">Directory / Dynasties</p>
+      <h1 class="display-xl mt-5">Dynasties &amp; eras</h1>
+      <p class="lede mt-6 max-w-2xl">
+        Sovereign realms, imperial houses, and periodizations catalogued with their territorial context and documentary record.
+      </p>
+    </div>
+    <div class="paper-card p-5">
+      <p class="kicker no-rule">Index summary</p>
+      <div class="mt-5 grid grid-cols-2 gap-4">
+        <div><div class="stat-number">74</div><div class="stat-label">Dynasties</div></div>
+        <div><div class="stat-number">20</div><div class="stat-label">Civilizations</div></div>
+      </div>
+      <p class="mt-5 text-xs leading-relaxed" style="color:var(--muted)">Ordered by the archive's civilizational hierarchy.</p>
+    </div>
   </div>
+</div>
 
-  
-  <div class="h-24"></div>
-
-  
-  <main class="flex-1 relative z-10 pb-24">
+<div class="shell" style="padding-bottom:5rem;">
+  <div style="border-bottom:1px solid var(--line-strong);">
     
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <div class="mb-10">
-    <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">Sub-Category Directory</p>
-    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight apple-headline text-[#f5f5f7] mb-3">
-      Historical Realms & Dynasties (74)
-    </h1>
-    <p class="text-[#86868b] max-w-2xl text-sm sm:text-base font-light">
-      Ancient sovereign realms, civilizational capitals, and dynastic periods cataloged with territorial context.
-    </p>
-  </div>
-
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    
-    <a href="/kingdoms/sumer-akkad" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/sumer-akkad" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">001</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Mesopotamia &amp; Iraq</span>
-          <span class="text-[#86868b]">c. 3000–2150 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Mesopotamia &amp; Iraq</span>
+          <span class="mono text-[9px] muted">c. 3000–2150 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Sumerian &amp; Akkadian Empires
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The very cradle of urban civilization, developing cuneiform writing, mathematics, monumental stepped ziggurats, and the first recorded empire under Sargon of Akkad.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Sumerian &amp; Akkadian Empires</h2>
+        <p class="index-desc line-clamp-2">The very cradle of urban civilization, developing cuneiform writing, mathematics, monumental stepped ziggurats, and the first recorded empire under Sargon of Akkad.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/prehistoric-britain" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/prehistoric-britain" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">002</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Great Britain</span>
-          <span class="text-[#86868b]">c. 3000–800 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Great Britain</span>
+          <span class="mono text-[9px] muted">c. 3000–800 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Prehistoric Britain (Neolithic &amp; Bronze Age)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Neolithic and Bronze Age Britain, home to Stonehenge, Avebury, and the megalithic ceremonial landscapes of the British Isles.
-        </p>
+        <h2 class="index-title mt-1">Prehistoric Britain (Neolithic &amp; Bronze Age)</h2>
+        <p class="index-desc line-clamp-2">Neolithic and Bronze Age Britain, home to Stonehenge, Avebury, and the megalithic ceremonial landscapes of the British Isles.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>0 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>0</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/old-kingdom-egypt" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/old-kingdom-egypt" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">003</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ancient Egypt</span>
-          <span class="text-[#86868b]">c. 2686–2181 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ancient Egypt</span>
+          <span class="mono text-[9px] muted">c. 2686–2181 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Old Kingdom of Egypt (Age of the Pyramids)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The foundational golden age of pharaonic civilization, characterized by revolutionary monumental stone architecture, divine kingship, and the construction of the Great Pyramids.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Old Kingdom of Egypt (Age of the Pyramids)</h2>
+        <p class="index-desc line-clamp-2">The foundational golden age of pharaonic civilization, characterized by revolutionary monumental stone architecture, divine kingship, and the construction of the Great Pyramids.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/middle-kingdom-egypt" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/middle-kingdom-egypt" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">004</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ancient Egypt</span>
-          <span class="text-[#86868b]">c. 2055–1650 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ancient Egypt</span>
+          <span class="mono text-[9px] muted">c. 2055–1650 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Middle Kingdom of Egypt
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Period of political reunification, artistic renaissance, complex public works, and expanded trade with Nubia and the Levant.
-        </p>
+        <h2 class="index-title mt-1">Middle Kingdom of Egypt</h2>
+        <p class="index-desc line-clamp-2">Period of political reunification, artistic renaissance, complex public works, and expanded trade with Nubia and the Levant.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/babylonian-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/babylonian-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">005</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Mesopotamia &amp; Iraq</span>
-          <span class="text-[#86868b]">c. 1894–539 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Mesopotamia &amp; Iraq</span>
+          <span class="mono text-[9px] muted">c. 1894–539 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Old &amp; Neo-Babylonian Empires
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Renowned for the Code of Hammurabi, astronomical precision, the Ishtar Gate, and the Hanging Gardens constructed under Nebuchadnezzar II.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Old &amp; Neo-Babylonian Empires</h2>
+        <p class="index-desc line-clamp-2">Renowned for the Code of Hammurabi, astronomical precision, the Ishtar Gate, and the Hanging Gardens constructed under Nebuchadnezzar II.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/new-kingdom-egypt" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/new-kingdom-egypt" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">006</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ancient Egypt</span>
-          <span class="text-[#86868b]">c. 1550–1077 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ancient Egypt</span>
+          <span class="mono text-[9px] muted">c. 1550–1077 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          New Kingdom of Egypt (The Imperial Age)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The zenith of Egyptian imperial power and wealth, producing Egypt&#39;s most celebrated warrior pharaohs, the Valley of the Kings, Abu Simbel, and the Amarna religious revolution.
-        </p>
+        <h2 class="index-title mt-1">New Kingdom of Egypt (The Imperial Age)</h2>
+        <p class="index-desc line-clamp-2">The zenith of Egyptian imperial power and wealth, producing Egypt&#39;s most celebrated warrior pharaohs, the Valley of the Kings, Abu Simbel, and the Amarna religious revolution.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>5 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>5</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/assyrian-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/assyrian-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">007</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Mesopotamia &amp; Iraq</span>
-          <span class="text-[#86868b]">911–609 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Mesopotamia &amp; Iraq</span>
+          <span class="mono text-[9px] muted">911–609 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Neo-Assyrian Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Iron Age military titan pioneering siege engines, iron armaments, and King Ashurbanipal&#39;s immense royal cuneiform library.
-        </p>
+        <h2 class="index-title mt-1">Neo-Assyrian Empire</h2>
+        <p class="index-desc line-clamp-2">Iron Age military titan pioneering siege engines, iron armaments, and King Ashurbanipal&#39;s immense royal cuneiform library.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/spartan-hegemony" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/spartan-hegemony" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">008</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ancient Greece</span>
-          <span class="text-[#86868b]">c. 900–192 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ancient Greece</span>
+          <span class="mono text-[9px] muted">c. 900–192 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Kingdom of Sparta (Lacedaemon)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Doric Greek military powerhouse renowned for its dual kingship, Agoge martial system, and pivotal role in the Greco-Persian and Peloponnesian Wars.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Kingdom of Sparta (Lacedaemon)</h2>
+        <p class="index-desc line-clamp-2">Doric Greek military powerhouse renowned for its dual kingship, Agoge martial system, and pivotal role in the Greco-Persian and Peloponnesian Wars.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/macedonian-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/macedonian-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">009</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ancient Greece</span>
-          <span class="text-[#86868b]">c. 808–309 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ancient Greece</span>
+          <span class="mono text-[9px] muted">c. 808–309 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Argead Dynasty &amp; Macedonian Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Northern Greek kingdom transformed by Philip II and Alexander the Great, which conquered the Persian Empire and spread Hellenistic culture to the Indus River.
-        </p>
+        <h2 class="index-title mt-1">Argead Dynasty &amp; Macedonian Empire</h2>
+        <p class="index-desc line-clamp-2">Northern Greek kingdom transformed by Philip II and Alexander the Great, which conquered the Persian Empire and spread Hellenistic culture to the Indus River.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/classical-greece" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/classical-greece" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">010</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ancient Greece</span>
-          <span class="text-[#86868b]">c. 800–323 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ancient Greece</span>
+          <span class="mono text-[9px] muted">c. 800–323 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Archaic &amp; Classical Greece
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The age of independent Greek poleis, from the Archaic city-states and Ionian sanctuaries through the Persian Wars, Athenian democracy, and the Classical achievements of Socrates, Plato, and Aristotle.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 4 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Archaic &amp; Classical Greece</h2>
+        <p class="index-desc line-clamp-2">The age of independent Greek poleis, from the Archaic city-states and Ionian sanctuaries through the Persian Wars, Athenian democracy, and the Classical achievements of Socrates, Plato, and Aristotle.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>4 sites</div>
     </a>
     
-    <a href="/kingdoms/achaemenid-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/achaemenid-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">011</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Persia &amp; Iran</span>
-          <span class="text-[#86868b]">550–330 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Persia &amp; Iran</span>
+          <span class="mono text-[9px] muted">550–330 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Achaemenid (First Persian) Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          World&#39;s first global superpower founded by Cyrus the Great, spanning three continents with satrapy administration and the Cyrus Cylinder.
-        </p>
+        <h2 class="index-title mt-1">Achaemenid (First Persian) Empire</h2>
+        <p class="index-desc line-clamp-2">World&#39;s first global superpower founded by Cyrus the Great, spanning three continents with satrapy administration and the Cyrus Cylinder.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/tambapanni" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/tambapanni" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">012</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">543–504 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">543–504 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Tambapanni
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Tambapanni (543–504 BCE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Tambapanni</h2>
+        <p class="index-desc line-clamp-2">Tambapanni (543–504 BCE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/roman-republic" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/roman-republic" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">013</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Rome &amp; Italy</span>
-          <span class="text-[#86868b]">509–27 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Rome &amp; Italy</span>
+          <span class="mono text-[9px] muted">509–27 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Roman Republic
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Era of classical republican governance governed by the Senate and People of Rome (SPQR), expanding Roman hegemony across the Mediterranean.
-        </p>
+        <h2 class="index-title mt-1">Roman Republic</h2>
+        <p class="index-desc line-clamp-2">Era of classical republican governance governed by the Senate and People of Rome (SPQR), expanding Roman hegemony across the Mediterranean.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/upatissa-nuwara" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/upatissa-nuwara" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">014</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">504–437 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">504–437 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Upatissa Nuwara
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Upatissa Nuwara (504–437 BCE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>3 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Upatissa Nuwara</h2>
+        <p class="index-desc line-clamp-2">Upatissa Nuwara (504–437 BCE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
+      <div class="index-side"><strong>3</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/anuradhapura" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/anuradhapura" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">015</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">437 BCE – 1017 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">437 BCE – 1017 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Anuradhapura Kingdom
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Anuradhapura Kingdom (437 BCE – 1017 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
+        <h2 class="index-title mt-1">Anuradhapura Kingdom</h2>
+        <p class="index-desc line-clamp-2">Anuradhapura Kingdom (437 BCE – 1017 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>109 Monarchs • 15 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>109</strong> rulers<br>15 sites</div>
     </a>
     
-    <a href="/kingdoms/nabataean-kingdom" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/nabataean-kingdom" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">016</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Arabia &amp; Levant</span>
-          <span class="text-[#86868b]">c. 4th century BCE – 106 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Arabia &amp; Levant</span>
+          <span class="mono text-[9px] muted">c. 4th century BCE – 106 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Nabataean Kingdom
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Caravan kingdom of the Nabataeans, famed for the rock-cut city of Petra, sophisticated water engineering, and trade in incense and spices.
-        </p>
+        <h2 class="index-title mt-1">Nabataean Kingdom</h2>
+        <p class="index-desc line-clamp-2">Caravan kingdom of the Nabataeans, famed for the rock-cut city of Petra, sophisticated water engineering, and trade in incense and spices.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>0 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>0</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/hellenistic-greece" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/hellenistic-greece" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">017</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ancient Greece</span>
-          <span class="text-[#86868b]">323–146 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ancient Greece</span>
+          <span class="mono text-[9px] muted">323–146 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Hellenistic Greece &amp; Rhodes
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The Greek world after Alexander the Great, when successor kingdoms, independent city-states such as Rhodes, and Hellenistic art and science reshaped the Mediterranean.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>0 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Hellenistic Greece &amp; Rhodes</h2>
+        <p class="index-desc line-clamp-2">The Greek world after Alexander the Great, when successor kingdoms, independent city-states such as Rhodes, and Hellenistic art and science reshaped the Mediterranean.</p>
       </div>
+      <div class="index-side"><strong>0</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/maurya-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/maurya-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">018</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>India</span>
-          <span class="text-[#86868b]">322–185 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">India</span>
+          <span class="mono text-[9px] muted">322–185 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Maurya Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          First pan-Indian empire founded by Chandragupta Maurya and philosopher Chanakya, reaching its moral and philosophical pinnacle under Emperor Ashoka the Great.
-        </p>
+        <h2 class="index-title mt-1">Maurya Empire</h2>
+        <p class="index-desc line-clamp-2">First pan-Indian empire founded by Chandragupta Maurya and philosopher Chanakya, reaching its moral and philosophical pinnacle under Emperor Ashoka the Great.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/ptolemaic-egypt" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/ptolemaic-egypt" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">019</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ancient Egypt</span>
-          <span class="text-[#86868b]">305–30 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ancient Egypt</span>
+          <span class="mono text-[9px] muted">305–30 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Ptolemaic Dynasty
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Hellenistic Macedonian-Greek royal dynasty founded by Alexander&#39;s general Ptolemy I Soter, turning Alexandria into the global capital of scholarship, science, and trade.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Ptolemaic Dynasty</h2>
+        <p class="index-desc line-clamp-2">Hellenistic Macedonian-Greek royal dynasty founded by Alexander&#39;s general Ptolemy I Soter, turning Alexandria into the global capital of scholarship, science, and trade.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/qin-dynasty" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/qin-dynasty" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">020</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>China</span>
-          <span class="text-[#86868b]">221–206 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">China</span>
+          <span class="mono text-[9px] muted">221–206 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Qin Dynasty (First Imperial Unification)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The revolutionary dynasty that first unified China under Qin Shi Huang, standardizing currency, writing, weights, and creating the Terracotta Army and early Great Wall.
-        </p>
+        <h2 class="index-title mt-1">Qin Dynasty (First Imperial Unification)</h2>
+        <p class="index-desc line-clamp-2">The revolutionary dynasty that first unified China under Qin Shi Huang, standardizing currency, writing, weights, and creating the Terracotta Army and early Great Wall.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/han-dynasty" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/han-dynasty" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">021</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>China</span>
-          <span class="text-[#86868b]">202 BCE – 220 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">China</span>
+          <span class="mono text-[9px] muted">202 BCE – 220 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Han Dynasty (The Golden Age of China)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The imperial golden age that defined Chinese cultural identity, institutionalized Confucian statecraft, and opened the ancient Silk Road across Eurasia.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Han Dynasty (The Golden Age of China)</h2>
+        <p class="index-desc line-clamp-2">The imperial golden age that defined Chinese cultural identity, institutionalized Confucian statecraft, and opened the ancient Silk Road across Eurasia.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/kelaniya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/kelaniya" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">022</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">200–100 BCE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">200–100 BCE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Kelaniya Kingdom
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          A provincial kingdom with deep mythological and Buddhist significance. It was the capital of King Kelanitissa and the birthplace of Vihara Maha Devi.
-        </p>
+        <h2 class="index-title mt-1">Kelaniya Kingdom</h2>
+        <p class="index-desc line-clamp-2">A provincial kingdom with deep mythological and Buddhist significance. It was the capital of King Kelanitissa and the birthplace of Vihara Maha Devi.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/ruhuna" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/ruhuna" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">023</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">137 BCE – 1211 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">137 BCE – 1211 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Ruhuna
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Founded around 200 BC by Prince Mahanaga after a dispute with his brother, King Devanampiya Tissa of Anuradhapura. Located in the south of Sri Lanka, it became a crucial center for Sinhalese culture and a base of resistance against invaders. Key cities included Magama and Tissamaharama.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>6 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Ruhuna</h2>
+        <p class="index-desc line-clamp-2">Founded around 200 BC by Prince Mahanaga after a dispute with his brother, King Devanampiya Tissa of Anuradhapura. Located in the south of Sri Lanka, it became a crucial center for Sinhalese culture and a base of resistance against invaders. Key cities included Magama and Tissamaharama.</p>
       </div>
+      <div class="index-side"><strong>6</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/teotihuacan-civilization" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/teotihuacan-civilization" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">024</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Mesoamerica &amp; Maya</span>
-          <span class="text-[#86868b]">c. 100 BCE – 550 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Mesoamerica &amp; Maya</span>
+          <span class="mono text-[9px] muted">c. 100 BCE – 550 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Teotihuacan Civilization
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          A vast pre-Aztec metropolis in the Valley of Mexico, dominated by the Pyramid of the Sun, Pyramid of the Moon, and the Avenue of the Dead.
-        </p>
+        <h2 class="index-title mt-1">Teotihuacan Civilization</h2>
+        <p class="index-desc line-clamp-2">A vast pre-Aztec metropolis in the Valley of Mexico, dominated by the Pyramid of the Sun, Pyramid of the Moon, and the Avenue of the Dead.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>0 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>0</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/julio-claudian-rome" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/julio-claudian-rome" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">025</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Rome &amp; Italy</span>
-          <span class="text-[#86868b]">27 BCE – 68 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Rome &amp; Italy</span>
+          <span class="mono text-[9px] muted">27 BCE – 68 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Julio-Claudian Dynasty (Principate)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The inaugural imperial dynasty of Rome founded by Augustus Caesar, establishing the Pax Romana and laying the institutional foundations of empire.
-        </p>
+        <h2 class="index-title mt-1">Julio-Claudian Dynasty (Principate)</h2>
+        <p class="index-desc line-clamp-2">The inaugural imperial dynasty of Rome founded by Augustus Caesar, establishing the Pax Romana and laying the institutional foundations of empire.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/roman-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/roman-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">026</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Rome &amp; Italy</span>
-          <span class="text-[#86868b]">27 BCE – 476 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Rome &amp; Italy</span>
+          <span class="mono text-[9px] muted">27 BCE – 476 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Roman Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Imperial civilization inaugurated by Augustus, delivering the Pax Romana, vast paved road networks, Roman law, and monumental engineering.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Roman Empire</h2>
+        <p class="index-desc line-clamp-2">Imperial civilization inaugurated by Augustus, delivering the Pax Romana, vast paved road networks, Roman law, and monumental engineering.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/flavian-rome" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/flavian-rome" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">027</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Rome &amp; Italy</span>
-          <span class="text-[#86868b]">69–96 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Rome &amp; Italy</span>
+          <span class="mono text-[9px] muted">69–96 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Flavian Dynasty
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Imperial era marked by financial stabilization, military triumphs, and colossal public architecture including the construction of the Colosseum.
-        </p>
+        <h2 class="index-title mt-1">Flavian Dynasty</h2>
+        <p class="index-desc line-clamp-2">Imperial era marked by financial stabilization, military triumphs, and colossal public architecture including the construction of the Colosseum.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/nerva-antonine-rome" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/nerva-antonine-rome" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">028</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Rome &amp; Italy</span>
-          <span class="text-[#86868b]">96–192 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Rome &amp; Italy</span>
+          <span class="mono text-[9px] muted">96–192 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Nerva–Antonine Dynasty (Five Good Emperors)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The peak of the Roman Empire&#39;s territorial extent, prosperity, judicial refinement, and administrative stability under Trajan, Hadrian, and Marcus Aurelius.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>3 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Nerva–Antonine Dynasty (Five Good Emperors)</h2>
+        <p class="index-desc line-clamp-2">The peak of the Roman Empire&#39;s territorial extent, prosperity, judicial refinement, and administrative stability under Trajan, Hadrian, and Marcus Aurelius.</p>
       </div>
+      <div class="index-side"><strong>3</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/aksumite-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/aksumite-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">029</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Kingdom of Aksum &amp; Ethiopia</span>
-          <span class="text-[#86868b]">100–940 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Kingdom of Aksum &amp; Ethiopia</span>
+          <span class="mono text-[9px] muted">100–940 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Kingdom of Aksum
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Major maritime commercial power linking the Roman Empire and ancient India, minting its own currency and erecting giant monolithic stelae.
-        </p>
+        <h2 class="index-title mt-1">Kingdom of Aksum</h2>
+        <p class="index-desc line-clamp-2">Major maritime commercial power linking the Roman Empire and ancient India, minting its own currency and erecting giant monolithic stelae.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/sasanian-persia" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/sasanian-persia" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">030</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Persia &amp; Iran</span>
-          <span class="text-[#86868b]">224–651 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Persia &amp; Iran</span>
+          <span class="mono text-[9px] muted">224–651 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Sasanian Empire (Neo-Persian Empire)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The last pre-Islamic Persian empire, renowned for Zoroastrian statehood, sophisticated architecture (Taq Kasra), and rivaling the late Roman and Byzantine empires.
-        </p>
+        <h2 class="index-title mt-1">Sasanian Empire (Neo-Persian Empire)</h2>
+        <p class="index-desc line-clamp-2">The last pre-Islamic Persian empire, renowned for Zoroastrian statehood, sophisticated architecture (Taq Kasra), and rivaling the late Roman and Byzantine empires.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/maya-civilization" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/maya-civilization" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">031</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Mesoamerica &amp; Maya</span>
-          <span class="text-[#86868b]">250–900 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Mesoamerica &amp; Maya</span>
+          <span class="mono text-[9px] muted">250–900 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Classic Maya Era
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Zenith of Maya city-states with advanced hieroglyphic writing, mathematical zero calculations, complex calendars, and towering forest pyramids.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Classic Maya Era</h2>
+        <p class="index-desc line-clamp-2">Zenith of Maya city-states with advanced hieroglyphic writing, mathematical zero calculations, complex calendars, and towering forest pyramids.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/gupta-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/gupta-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">032</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>India</span>
-          <span class="text-[#86868b]">c. 319–550 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">India</span>
+          <span class="mono text-[9px] muted">c. 319–550 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Gupta Empire (Classical Golden Age)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The Golden Age of ancient India marked by monumental advancements in mathematics (the concept of zero and decimal system), astronomy, Sanskrit literature, and Hindu-Buddhist art.
-        </p>
+        <h2 class="index-title mt-1">Gupta Empire (Classical Golden Age)</h2>
+        <p class="index-desc line-clamp-2">The Golden Age of ancient India marked by monumental advancements in mathematics (the concept of zero and decimal system), astronomy, Sanskrit literature, and Hindu-Buddhist art.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/byzantine-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/byzantine-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">033</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Byzantine Empire</span>
-          <span class="text-[#86868b]">330–1453 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Byzantine Empire</span>
+          <span class="mono text-[9px] muted">330–1453 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Byzantine (Eastern Roman) Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Greek-speaking continuation of the Roman Empire centered on Constantinople, famed for Justinian law, Hagia Sophia, and 1,100 years of survival.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Byzantine (Eastern Roman) Empire</h2>
+        <p class="index-desc line-clamp-2">Greek-speaking continuation of the Roman Empire centered on Constantinople, famed for Justinian law, Hagia Sophia, and 1,100 years of survival.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/sigiriya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/sigiriya" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">034</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">473–495 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">473–495 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Sigiriya
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Sigiriya (473–495 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
+        <h2 class="index-title mt-1">Sigiriya</h2>
+        <p class="index-desc line-clamp-2">Sigiriya (473–495 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/justinian-era-byzantine" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/justinian-era-byzantine" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">035</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Byzantine Empire</span>
-          <span class="text-[#86868b]">518–602 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Byzantine Empire</span>
+          <span class="mono text-[9px] muted">518–602 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Justinianic Dynasty (Golden Age of Byzantium)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Era of imperial reconquest of Italy and North Africa, codification of Roman Law (Corpus Juris Civilis), and construction of the cathedral of Hagia Sophia.
-        </p>
+        <h2 class="index-title mt-1">Justinianic Dynasty (Golden Age of Byzantium)</h2>
+        <p class="index-desc line-clamp-2">Era of imperial reconquest of Italy and North Africa, codification of Roman Law (Corpus Juris Civilis), and construction of the cathedral of Hagia Sophia.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/asuka-nara" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/asuka-nara" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">036</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Japan</span>
-          <span class="text-[#86868b]">538–794 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Japan</span>
+          <span class="mono text-[9px] muted">538–794 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Asuka &amp; Nara Period
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Introduction of Buddhism, centralization of the imperial state under Prince Shotoku, and construction of colossal bronze Buddhas at Todai-ji.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Asuka &amp; Nara Period</h2>
+        <p class="index-desc line-clamp-2">Introduction of Buddhism, centralization of the imperial state under Prince Shotoku, and construction of colossal bronze Buddhas at Todai-ji.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/tang-dynasty" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/tang-dynasty" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">037</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>China</span>
-          <span class="text-[#86868b]">618–907 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">China</span>
+          <span class="mono text-[9px] muted">618–907 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Tang Dynasty (The Cosmopolitan Empire)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Regarded as the high point of Chinese civilization, characterized by unsurpassed poetry, international Silk Road trade, Buddhist arts, and global cosmopolitanism.
-        </p>
+        <h2 class="index-title mt-1">Tang Dynasty (The Cosmopolitan Empire)</h2>
+        <p class="index-desc line-clamp-2">Regarded as the high point of Chinese civilization, characterized by unsurpassed poetry, international Silk Road trade, Buddhist arts, and global cosmopolitanism.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/carolingian-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/carolingian-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">038</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>France &amp; Gaul</span>
-          <span class="text-[#86868b]">751–888 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">France &amp; Gaul</span>
+          <span class="mono text-[9px] muted">751–888 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Carolingian &amp; Frankish Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Reunification of Western Europe under Charlemagne, initiating the Carolingian Renaissance in arts, Latin script, and scholarship.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Carolingian &amp; Frankish Empire</h2>
+        <p class="index-desc line-clamp-2">Reunification of Western Europe under Charlemagne, initiating the Carolingian Renaissance in arts, Latin script, and scholarship.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/rashtrakuta-dynasty" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/rashtrakuta-dynasty" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">039</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>India</span>
-          <span class="text-[#86868b]">c. 753–982 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">India</span>
+          <span class="mono text-[9px] muted">c. 753–982 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Rashtrakuta Dynasty
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Deccan imperial dynasty that patronized the monolithic Kailasa Temple at Ellora and dominated trade between the Arabian Sea and the Gangetic plains.
-        </p>
+        <h2 class="index-title mt-1">Rashtrakuta Dynasty</h2>
+        <p class="index-desc line-clamp-2">Deccan imperial dynasty that patronized the monolithic Kailasa Temple at Ellora and dominated trade between the Arabian Sea and the Gangetic plains.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>0 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>0</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/heian-period" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/heian-period" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">040</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Japan</span>
-          <span class="text-[#86868b]">794–1185 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Japan</span>
+          <span class="mono text-[9px] muted">794–1185 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Heian Period
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Golden age of classical Japanese court culture, poetry, literature (Tale of Genji), and the rise of the warrior samurai clans.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Heian Period</h2>
+        <p class="index-desc line-clamp-2">Golden age of classical Japanese court culture, poetry, literature (Tale of Genji), and the rise of the warrior samurai clans.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/angkor-khmer-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/angkor-khmer-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">041</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Khmer Empire (Angkor)</span>
-          <span class="text-[#86868b]">802–1431 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Khmer Empire (Angkor)</span>
+          <span class="mono text-[9px] muted">802–1431 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Angkor Empire (Khmer Realm)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The pinnacle of Southeast Asian temple architecture and monumental water management, creating Angkor Wat, Angkor Thom, and the Bayon.
-        </p>
+        <h2 class="index-title mt-1">Angkor Empire (Khmer Realm)</h2>
+        <p class="index-desc line-clamp-2">The pinnacle of Southeast Asian temple architecture and monumental water management, creating Angkor Wat, Angkor Thom, and the Bayon.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/chola-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/chola-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">042</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>India</span>
-          <span class="text-[#86868b]">848–1279 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">India</span>
+          <span class="mono text-[9px] muted">848–1279 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Imperial Chola Dynasty
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Dominant maritime empire of South India renowned for bronze sculpting, grand Dravidian stone temples (Brihadisvara), and naval expeditions across Southeast Asia.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Imperial Chola Dynasty</h2>
+        <p class="index-desc line-clamp-2">Dominant maritime empire of South India renowned for bronze sculpting, grand Dravidian stone temples (Brihadisvara), and naval expeditions across Southeast Asia.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/macedonian-byzantine" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/macedonian-byzantine" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">043</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Byzantine Empire</span>
-          <span class="text-[#86868b]">867–1056 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Byzantine Empire</span>
+          <span class="mono text-[9px] muted">867–1056 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Macedonian Dynasty (Byzantine Renaissance)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The golden apex of medieval Byzantine military power, territorial resurgence, scholarship, and Christianization of the Slavic peoples under Basil II.
-        </p>
+        <h2 class="index-title mt-1">Macedonian Dynasty (Byzantine Renaissance)</h2>
+        <p class="index-desc line-clamp-2">The golden apex of medieval Byzantine military power, territorial resurgence, scholarship, and Christianization of the Slavic peoples under Basil II.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/song-dynasty" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/song-dynasty" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">044</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>China</span>
-          <span class="text-[#86868b]">960–1279 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">China</span>
+          <span class="mono text-[9px] muted">960–1279 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Song Dynasty (The Renaissance of Science &amp; Arts)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Era of extraordinary technological innovation, inventing gunpowder, the magnetic compass, paper money, and movable type printing alongside Neo-Confucian philosophy.
-        </p>
+        <h2 class="index-title mt-1">Song Dynasty (The Renaissance of Science &amp; Arts)</h2>
+        <p class="index-desc line-clamp-2">Era of extraordinary technological innovation, inventing gunpowder, the magnetic compass, paper money, and movable type printing alongside Neo-Confucian philosophy.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/chola-occupation-lanka" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/chola-occupation-lanka" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">045</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">993–1070 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">993–1070 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Chola Occupation of Rajarata (Mummudi Chola Mandalam)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Imperial South Indian Chola conquest of northern Sri Lanka (Rajarata), shifting the island&#39;s administrative capital from Anuradhapura to fortified Polonnaruwa before liberation by Vijayabahu I.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Chola Occupation of Rajarata (Mummudi Chola Mandalam)</h2>
+        <p class="index-desc line-clamp-2">Imperial South Indian Chola conquest of northern Sri Lanka (Rajarata), shifting the island&#39;s administrative capital from Anuradhapura to fortified Polonnaruwa before liberation by Vijayabahu I.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/norman-plantagenet-england" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/norman-plantagenet-england" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">046</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Great Britain</span>
-          <span class="text-[#86868b]">1066–1485 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Great Britain</span>
+          <span class="mono text-[9px] muted">1066–1485 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Norman &amp; Plantagenet Dynasty
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Era spanning the Norman Conquest of 1066, the birth of Common Law, the signing of Magna Carta in 1215, and the Crusades under Richard the Lionheart.
-        </p>
+        <h2 class="index-title mt-1">Norman &amp; Plantagenet Dynasty</h2>
+        <p class="index-desc line-clamp-2">Era spanning the Norman Conquest of 1066, the birth of Common Law, the signing of Magna Carta in 1215, and the Crusades under Richard the Lionheart.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/polonnaruwa" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/polonnaruwa" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">047</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1110–1293 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1110–1293 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Polonnaruwa
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Polonnaruwa (1110–1293 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>12 Monarchs • 6 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Polonnaruwa</h2>
+        <p class="index-desc line-clamp-2">Polonnaruwa (1110–1293 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
+      <div class="index-side"><strong>12</strong> rulers<br>6 sites</div>
     </a>
     
-    <a href="/kingdoms/zagwe-solomonic-ethiopia" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/zagwe-solomonic-ethiopia" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">048</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Kingdom of Aksum &amp; Ethiopia</span>
-          <span class="text-[#86868b]">1137–1974 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Kingdom of Aksum &amp; Ethiopia</span>
+          <span class="mono text-[9px] muted">1137–1974 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Zagwe &amp; Solomonic Dynasties
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Continuous imperial Christian civilization famous for carving the eleven monolithic rock-hewn churches of Lalibela and the royal castles of Gondar.
-        </p>
+        <h2 class="index-title mt-1">Zagwe &amp; Solomonic Dynasties</h2>
+        <p class="index-desc line-clamp-2">Continuous imperial Christian civilization famous for carving the eleven monolithic rock-hewn churches of Lalibela and the royal castles of Gondar.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/kamakura-shogunate" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/kamakura-shogunate" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">049</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Japan</span>
-          <span class="text-[#86868b]">1185–1333 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Japan</span>
+          <span class="mono text-[9px] muted">1185–1333 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Kamakura Shogunate
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The birth of Japanese samurai rule under Minamoto no Yoritomo, introducing the feudal shogunate system and repelling the Mongol invasions.
-        </p>
+        <h2 class="index-title mt-1">Kamakura Shogunate</h2>
+        <p class="index-desc line-clamp-2">The birth of Japanese samurai rule under Minamoto no Yoritomo, introducing the feudal shogunate system and repelling the Mongol invasions.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/mongol-world-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/mongol-world-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">050</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Mongol Empire</span>
-          <span class="text-[#86868b]">1206–1368 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Mongol Empire</span>
+          <span class="mono text-[9px] muted">1206–1368 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Mongol Empire &amp; Yuan Dynasty
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The nomadic steppe empire that conquered from the Sea of Japan to the Danube, establishing Yam postal routes, religious tolerance, and Eurasian trade.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Mongol Empire &amp; Yuan Dynasty</h2>
+        <p class="index-desc line-clamp-2">The nomadic steppe empire that conquered from the Sea of Japan to the Danube, establishing Yam postal routes, religious tolerance, and Eurasian trade.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/jaffna" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/jaffna" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">051</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1215–1619 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1215–1619 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Jaffna Kingdom
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Jaffna Kingdom (1215–1619 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
+        <h2 class="index-title mt-1">Jaffna Kingdom</h2>
+        <p class="index-desc line-clamp-2">Jaffna Kingdom (1215–1619 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>16 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>16</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/mali-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/mali-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">052</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Mali &amp; West Africa</span>
-          <span class="text-[#86868b]">c. 1235–1670 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Mali &amp; West Africa</span>
+          <span class="mono text-[9px] muted">c. 1235–1670 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Mali Empire (Manden Kurufaba)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The fabulously wealthy gold and salt empire founded by Sundiata Keita, reaching global fame during Mansa Musa&#39;s legendary 1324 pilgrimage to Mecca.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Mali Empire (Manden Kurufaba)</h2>
+        <p class="index-desc line-clamp-2">The fabulously wealthy gold and salt empire founded by Sundiata Keita, reaching global fame during Mansa Musa&#39;s legendary 1324 pilgrimage to Mecca.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/dambadeniya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/dambadeniya" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">053</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1236–1284 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1236–1284 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Dambadeniya
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Dambadeniya (1236–1284 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
+        <h2 class="index-title mt-1">Dambadeniya</h2>
+        <p class="index-desc line-clamp-2">Dambadeniya (1236–1284 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/yapahuwa" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/yapahuwa" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">054</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1284–1302 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1284–1302 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Yapahuwa
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Yapahuwa (1284–1302 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
+        <h2 class="index-title mt-1">Yapahuwa</h2>
+        <p class="index-desc line-clamp-2">Yapahuwa (1284–1302 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/classical-ottoman-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/classical-ottoman-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">055</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Ottoman Empire</span>
-          <span class="text-[#86868b]">1299–1683 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Ottoman Empire</span>
+          <span class="mono text-[9px] muted">1299–1683 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Classical Ottoman Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The imperial golden age of the Ottoman Sultanate, spanning the conquest of Constantinople by Mehmed II and the legal and cultural renaissance under Suleiman the Magnificent.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Classical Ottoman Empire</h2>
+        <p class="index-desc line-clamp-2">The imperial golden age of the Ottoman Sultanate, spanning the conquest of Constantinople by Mehmed II and the legal and cultural renaissance under Suleiman the Magnificent.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/kurunegala" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/kurunegala" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">056</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1302–1341 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1302–1341 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Kurunegala
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Kurunegala (1302–1341 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
+        <h2 class="index-title mt-1">Kurunegala</h2>
+        <p class="index-desc line-clamp-2">Kurunegala (1302–1341 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>3 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>3</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/muromachi-sengoku" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/muromachi-sengoku" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">057</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Japan</span>
-          <span class="text-[#86868b]">1336–1603 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Japan</span>
+          <span class="mono text-[9px] muted">1336–1603 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Muromachi &amp; Sengoku Jidai
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Era of Ashikaga shoguns followed by the Warring States period, unified through the relentless campaigns of Oda Nobunaga and Toyotomi Hideyoshi.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Muromachi &amp; Sengoku Jidai</h2>
+        <p class="index-desc line-clamp-2">Era of Ashikaga shoguns followed by the Warring States period, unified through the relentless campaigns of Oda Nobunaga and Toyotomi Hideyoshi.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/vijayanagara-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/vijayanagara-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">058</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>India</span>
-          <span class="text-[#86868b]">1336–1646 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">India</span>
+          <span class="mono text-[9px] muted">1336–1646 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Vijayanagara Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Southern Indian empire that patronized fine arts, literature, and monumental temple architecture, creating a bustling commercial metropolis at Hampi.
-        </p>
+        <h2 class="index-title mt-1">Vijayanagara Empire</h2>
+        <p class="index-desc line-clamp-2">Southern Indian empire that patronized fine arts, literature, and monumental temple architecture, creating a bustling commercial metropolis at Hampi.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/gampola" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/gampola" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">059</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1341–1411 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1341–1411 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Gampola
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Gampola (1341–1411 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>5 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Gampola</h2>
+        <p class="index-desc line-clamp-2">Gampola (1341–1411 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
+      <div class="index-side"><strong>5</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/ming-dynasty" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/ming-dynasty" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">060</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>China</span>
-          <span class="text-[#86868b]">1368–1644 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">China</span>
+          <span class="mono text-[9px] muted">1368–1644 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Ming Dynasty (The Great Ming)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Native Chinese imperial restoration renowned for constructing the Forbidden City, expanding the Great Wall in stone brick, and sponsoring Zheng He&#39;s maritime treasure fleets.
-        </p>
+        <h2 class="index-title mt-1">Ming Dynasty (The Great Ming)</h2>
+        <p class="index-desc line-clamp-2">Native Chinese imperial restoration renowned for constructing the Forbidden City, expanding the Great Wall in stone brick, and sponsoring Zheng He&#39;s maritime treasure fleets.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/kotte" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/kotte" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">061</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1412–1597 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1412–1597 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Kotte
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Kotte (1412–1597 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>8 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Kotte</h2>
+        <p class="index-desc line-clamp-2">Kotte (1412–1597 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
+      <div class="index-side"><strong>8</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/aztec-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/aztec-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">062</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Mesoamerica &amp; Maya</span>
-          <span class="text-[#86868b]">1428–1521 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Mesoamerica &amp; Maya</span>
+          <span class="mono text-[9px] muted">1428–1521 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Aztec Empire (Triple Alliance)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The dominant military empire of central Mexico, renowned for island urban planning at Tenochtitlan, chinampa floating agriculture, and monumental temples.
-        </p>
+        <h2 class="index-title mt-1">Aztec Empire (Triple Alliance)</h2>
+        <p class="index-desc line-clamp-2">The dominant military empire of central Mexico, renowned for island urban planning at Tenochtitlan, chinampa floating agriculture, and monumental temples.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/inca-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/inca-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">063</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Inca &amp; Andes</span>
-          <span class="text-[#86868b]">1438–1533 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Inca &amp; Andes</span>
+          <span class="mono text-[9px] muted">1438–1533 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Inca Empire (Tawantinsuyu)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Largest pre-Columbian empire in the Americas, weaving thousands of miles of paved mountain roads across South America.
-        </p>
+        <h2 class="index-title mt-1">Inca Empire (Tawantinsuyu)</h2>
+        <p class="index-desc line-clamp-2">Largest pre-Columbian empire in the Americas, weaving thousands of miles of paved mountain roads across South America.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>3 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>3</strong> rulers<br>2 sites</div>
     </a>
     
-    <a href="/kingdoms/kandyan" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/kandyan" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">064</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1469–1815 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1469–1815 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Kandyan Kingdom
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Kandyan Kingdom (1469–1815 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>12 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Kandyan Kingdom</h2>
+        <p class="index-desc line-clamp-2">Kandyan Kingdom (1469–1815 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
+      <div class="index-side"><strong>12</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/tudor-era" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/tudor-era" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">065</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Great Britain</span>
-          <span class="text-[#86868b]">1485–1603 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Great Britain</span>
+          <span class="mono text-[9px] muted">1485–1603 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Tudor &amp; Elizabethan England
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Transformation of England through the Renaissance, maritime naval power under Elizabeth I, and Shakespearean literature.
-        </p>
+        <h2 class="index-title mt-1">Tudor &amp; Elizabethan England</h2>
+        <p class="index-desc line-clamp-2">Transformation of England through the Renaissance, maritime naval power under Elizabeth I, and Shakespearean literature.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/safavid-persia" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/safavid-persia" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">066</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Persia &amp; Iran</span>
-          <span class="text-[#86868b]">1501–1736 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Persia &amp; Iran</span>
+          <span class="mono text-[9px] muted">1501–1736 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Safavid Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The golden age of early modern Persian art, establishing Twelver Shia identity and transforming Isfahan into &#39;Half the World&#39; under Shah Abbas the Great.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Safavid Empire</h2>
+        <p class="index-desc line-clamp-2">The golden age of early modern Persian art, establishing Twelver Shia identity and transforming Isfahan into &#39;Half the World&#39; under Shah Abbas the Great.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/portuguese-ceylon" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/portuguese-ceylon" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">067</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1505–1658 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1505–1658 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Portuguese Ceylon (Ceilão)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          First European colonial regime in Sri Lanka, beginning with Dom Lourenço de Almeida&#39;s arrival in 1505, controlling maritime cinnamon ports and coastal fortresses while fighting relentless wars against Sitawaka and Kandy.
-        </p>
+        <h2 class="index-title mt-1">Portuguese Ceylon (Ceilão)</h2>
+        <p class="index-desc line-clamp-2">First European colonial regime in Sri Lanka, beginning with Dom Lourenço de Almeida&#39;s arrival in 1505, controlling maritime cinnamon ports and coastal fortresses while fighting relentless wars against Sitawaka and Kandy.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 4 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>4 sites</div>
     </a>
     
-    <a href="/kingdoms/raigama" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/raigama" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">068</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1521–1538 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1521–1538 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Raigama Kingdom
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Emerged after the &#39;Vijayabā Kollaya&#39; in 1521 and was later annexed by the Sitawaka Kingdom.
-        </p>
+        <h2 class="index-title mt-1">Raigama Kingdom</h2>
+        <p class="index-desc line-clamp-2">Emerged after the &#39;Vijayabā Kollaya&#39; in 1521 and was later annexed by the Sitawaka Kingdom.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 0 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>1</strong> rulers<br>0 sites</div>
     </a>
     
-    <a href="/kingdoms/sitawaka" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/sitawaka" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">069</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1521–1593 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1521–1593 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Sitawaka
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Sitawaka (1521–1593 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Sitawaka</h2>
+        <p class="index-desc line-clamp-2">Sitawaka (1521–1593 CE), centered at Anuradhapura / Polonnaruwa / Kandy / Colombo, represents a pivotal sovereign epoch in the historical evolution of Sri Lanka.</p>
       </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/mughal-empire" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/mughal-empire" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">070</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>India</span>
-          <span class="text-[#86868b]">1526–1857 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">India</span>
+          <span class="mono text-[9px] muted">1526–1857 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Mughal Empire
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Cosmopolitan Indo-Persian Islamic empire renowned for administrative unification, religious synthesis under Akbar, and peerless architectural masterworks like the Taj Mahal.
-        </p>
+        <h2 class="index-title mt-1">Mughal Empire</h2>
+        <p class="index-desc line-clamp-2">Cosmopolitan Indo-Persian Islamic empire renowned for administrative unification, religious synthesis under Akbar, and peerless architectural masterworks like the Taj Mahal.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>2 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>2</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/bourbon-france" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/bourbon-france" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">071</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>France &amp; Gaul</span>
-          <span class="text-[#86868b]">1589–1792 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">France &amp; Gaul</span>
+          <span class="mono text-[9px] muted">1589–1792 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Bourbon Dynasty (The Grand Siècle)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          The golden age of French absolute monarchy, arts, and military prestige, epitomized by Louis XIV (&#39;The Sun King&#39;) and the Palace of Versailles.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>1 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">Bourbon Dynasty (The Grand Siècle)</h2>
+        <p class="index-desc line-clamp-2">The golden age of French absolute monarchy, arts, and military prestige, epitomized by Louis XIV (&#39;The Sun King&#39;) and the Palace of Versailles.</p>
       </div>
+      <div class="index-side"><strong>1</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/edo-shogunate" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/edo-shogunate" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">072</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Japan</span>
-          <span class="text-[#86868b]">1603–1868 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Japan</span>
+          <span class="mono text-[9px] muted">1603–1868 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Edo (Tokugawa) Shogunate
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Over 250 years of uninterrupted peace, strict isolationism (Sakoku), urban economic boom, and samurai bureaucratic governance.
-        </p>
+        <h2 class="index-title mt-1">Edo (Tokugawa) Shogunate</h2>
+        <p class="index-desc line-clamp-2">Over 250 years of uninterrupted peace, strict isolationism (Sakoku), urban economic boom, and samurai bureaucratic governance.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>3 Monarchs • 1 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>3</strong> rulers<br>1 sites</div>
     </a>
     
-    <a href="/kingdoms/dutch-voc-ceylon" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/dutch-voc-ceylon" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">073</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1640–1796 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1640–1796 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Dutch Ceylon — VOC Governorate (Nederlands-Ceylon)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          Corporate colonial rule by the Dutch East India Company (Vereenigde Oostindische Compagnie / VOC), renowned for star-bastion coral fortresses, canal networks, Roman-Dutch Law, and the global cinnamon monopoly.
-        </p>
+        <h2 class="index-title mt-1">Dutch Ceylon — VOC Governorate (Nederlands-Ceylon)</h2>
+        <p class="index-desc line-clamp-2">Corporate colonial rule by the Dutch East India Company (Vereenigde Oostindische Compagnie / VOC), renowned for star-bastion coral fortresses, canal networks, Roman-Dutch Law, and the global cinnamon monopoly.</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>4 Monarchs • 7 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>4</strong> rulers<br>7 sites</div>
     </a>
     
-    <a href="/kingdoms/british-ceylon" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+    <a href="/kingdoms/british-ceylon" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">074</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>Sri Lanka</span>
-          <span class="text-[#86868b]">1796–1948 CE</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">Sri Lanka</span>
+          <span class="mono text-[9px] muted">1796–1948 CE</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          British Ceylon (Crown Colony of Ceylon)
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          British imperial rule from the 1796 seizure of VOC ports and the 1815 Kandyan Convention to the 1818 Uva-Wellassa and 1848 Matale Rebellions, plantation transformation, and independence in 1948.
-        </p>
-      </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>5 Monarchs • 2 Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+        <h2 class="index-title mt-1">British Ceylon (Crown Colony of Ceylon)</h2>
+        <p class="index-desc line-clamp-2">British imperial rule from the 1796 seizure of VOC ports and the 1815 Kandyan Convention to the 1818 Uva-Wellassa and 1848 Matale Rebellions, plantation transformation, and independence in 1948.</p>
       </div>
+      <div class="index-side"><strong>5</strong> rulers<br>2 sites</div>
     </a>
     
   </div>
@@ -1674,91 +1391,64 @@
 
   </main>
 
-  
-  <div id="spotlight-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-xl flex items-start justify-center pt-20 px-4 hidden transition-opacity">
-    <div class="w-full max-w-2xl bg-[#121216]/95 border border-white/[0.14] rounded-3xl shadow-2xl overflow-hidden backdrop-blur-3xl transform transition-transform">
-      <div class="flex items-center gap-3 px-5 py-4 border-b border-white/[0.08]">
-        <span class="text-lg text-[#86868b]">🔍</span>
-        <input type="text" id="spotlight-input" placeholder="Search civilizations, dynasties, monarchs, monuments..." 
-               class="w-full bg-transparent text-sm sm:text-base font-normal text-white placeholder-[#86868b] focus:outline-none"
-               autocomplete="off">
-        <kbd class="text-[10px] font-semibold bg-white/10 text-[#86868b] px-2 py-1 rounded border border-white/10">ESC</kbd>
+  <div id="spotlight-modal" class="spotlight-modal hidden">
+    <div class="spotlight-panel">
+      <div class="spotlight-search">
+        <span class="muted" aria-hidden="true">⌕</span>
+        <input type="text" id="spotlight-input" placeholder="Search civilizations, dynasties, monarchs, monuments..." autocomplete="off">
+        <kbd class="tag">ESC</kbd>
       </div>
-
-      <div class="flex items-center gap-2 px-5 py-2.5 border-b border-white/[0.04] text-[11px] text-[#86868b] overflow-x-auto">
-        <span class="font-semibold text-white/50 uppercase tracking-widest text-[9px]">Filters:</span>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full bg-white/10 text-white font-medium" data-filter="all">All</button>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium" data-filter="countries">Civilizations</button>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium" data-filter="kingdoms">Dynasties</button>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium" data-filter="kings">Monarchs</button>
-        <button class="spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium" data-filter="sites">Monuments</button>
+      <div class="spotlight-filters">
+        <button class="spotlight-filter is-active" data-filter="all">All</button>
+        <button class="spotlight-filter" data-filter="countries">Civilizations</button>
+        <button class="spotlight-filter" data-filter="kingdoms">Dynasties</button>
+        <button class="spotlight-filter" data-filter="kings">Monarchs</button>
+        <button class="spotlight-filter" data-filter="sites">Monuments</button>
       </div>
-
-      <div id="spotlight-results" class="max-h-96 overflow-y-auto p-3 divide-y divide-white/[0.04]">
-        <div class="p-6 text-center text-xs text-[#86868b]">Type to search 275 monarchs, 74 dynasties, 99 monuments, and 20 world civilizations...</div>
+      <div id="spotlight-results" class="spotlight-results">
+        <div class="p-6 text-center text-xs muted">Type to search 275 monarchs, 74 dynasties, 99 monuments, and 20 civilizations.</div>
       </div>
-
-      <div class="px-5 py-3 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#55555a]">
-        <div class="flex items-center gap-3">
-          <span>Navigate <kbd class="text-[9px] bg-white/5 px-1 py-0.5 rounded">↑</kbd><kbd class="text-[9px] bg-white/5 px-1 py-0.5 rounded">↓</kbd></span>
-          <span>Select <kbd class="text-[9px] bg-white/5 px-1 py-0.5 rounded">↵</kbd></span>
-        </div>
-        <span>Powered by Pure Go Memory Index</span>
+      <div class="spotlight-foot">
+        <span>↑ ↓ navigate · ↵ open</span>
+        <span>Indexed in memory</span>
       </div>
     </div>
   </div>
 
-  
-  <div class="fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.1] shadow-2xl text-xs text-[#86868b] hover:border-amber-400/30 transition-all cursor-pointer group"
-       onclick="document.getElementById('spotlight-btn').click()" title="Search the archive">
-    <span class="w-2 h-2 rounded-full bg-amber-400 group-hover:scale-125 transition-transform animate-pulse"></span>
-    <span class="text-[#f5f5f7] font-medium">⌘K Search</span>
-  </div>
+  <a href="#" id="floating-search" class="floating-index" onclick="document.getElementById('spotlight-btn').click(); return false;" aria-label="Open search">
+    <span aria-hidden="true">⌕</span> Index <kbd>⌘K</kbd>
+  </a>
 
-  
-  <footer class="mt-32 border-t border-white/[0.08] bg-[#000000] text-[#86868b] text-xs relative z-10">
-    <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <span class="text-xl">🏛️</span>
+  <footer class="footer">
+    <div class="shell py-14">
+      <div class="grid grid-cols-1 md:grid-cols-[1.4fr_1fr] gap-10 items-start">
         <div>
-          <p class="font-semibold text-[#f5f5f7] text-sm tracking-tight">World History Knowledge Archive</p>
-          <p class="text-[11px] text-[#86868b]">Spatial civilizational chronicles powered by WebGL 3D and Pure Go SSG.</p>
+          <p class="kicker no-rule" style="color:#d98b6f">World History Archive</p>
+          <p class="display-md mt-4 max-w-xl" style="color:#f4ecdf">A public index of civilizations, rulers, and the places they left behind.</p>
+          <p class="mt-5 max-w-xl text-sm leading-relaxed" style="color:#b9ad9b">Built as an open, fast, and citation-minded archive. Data is cross-linked across civilizations, dynasties, monarchs, and monuments.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-6 text-sm" style="color:#cbbfab">
+          <div class="space-y-2.5">
+            <a href="/countries" class="block hover:text-white">Civilizations</a>
+            <a href="/kingdoms" class="block hover:text-white">Dynasties</a>
+            <a href="/kings" class="block hover:text-white">Monarchs</a>
+          </div>
+          <div class="space-y-2.5">
+            <a href="/sites" class="block hover:text-white">Monuments</a>
+            <a href="/map" class="block hover:text-white">3D Atlas</a>
+            <a href="/api/stats" class="block hover:text-white">REST API</a>
+          </div>
         </div>
       </div>
-
-      <div class="flex flex-wrap items-center gap-6 text-[12px] font-medium text-[#86868b]">
-        <a href="/countries" class="hover:text-white transition-colors">Civilizations</a>
-        <a href="/kingdoms" class="hover:text-white transition-colors">Dynasties</a>
-        <a href="/map" class="hover:text-white transition-colors">3D Atlas</a>
-        <a href="/api/stats" class="hover:text-white transition-colors">REST API</a>
-        <a href="https://github.com/NimuthuGanegoda/WorldHistoryArchive" class="hover:text-white transition-colors">GitHub</a>
+      <div class="mt-12 pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" style="border-top:1px solid rgba(244,236,223,.18); color:#9e9282">
+        <span class="mono text-[10px]">© 2026 World History Archive · Open historical index</span>
+        <span class="mono text-[10px]">Pure Go SSG · Three.js atlas · Built for research</span>
       </div>
-    </div>
-    <div class="max-w-6xl mx-auto px-6 pb-8 border-t border-white/[0.04] pt-4 text-[11px] text-[#55555a] flex items-center justify-between">
-      <span>Copyright &copy; 2026 World History Archive. All rights reserved.</span>
-      <span>Designed with sovereign perfection for Nimuthu Raiden.</span>
     </div>
   </footer>
 
-  
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      
-      document.querySelectorAll('.glass-apple').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-          const rect = card.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          card.style.setProperty('--mouse-x', `${x}px`);
-          card.style.setProperty('--mouse-y', `${y}px`);
-          card.style.background = `radial-gradient(circle 350px at ${x}px ${y}px, rgba(255,255,255,0.06), rgba(18,18,22,0.7) 70%)`;
-        });
-        card.addEventListener('mouseleave', () => {
-          card.style.background = '';
-        });
-      });
-
-      
       const modal = document.getElementById('spotlight-modal');
       const btn = document.getElementById('spotlight-btn');
       const input = document.getElementById('spotlight-input');
@@ -1771,67 +1461,32 @@
         const base = window.WHA_BASE || '';
         const clean = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
         const url = base + (clean.endsWith('.json') ? clean : clean + '.json');
-        return fetch(url)
-          .then(res => res.ok ? res.json() : fetch(base + clean).then(r => r.json()))
-          .catch(() => fetch(base + clean).then(r => r.json()).catch(() => []));
+        return fetch(url).then(res => res.ok ? res.json() : fetch(base + clean).then(r => r.json())).catch(() => []);
       }
 
-      
       Promise.all([
-        loadSearchJSON('/api/countries'),
-        loadSearchJSON('/api/kingdoms'),
-        loadSearchJSON('/api/kings'),
-        loadSearchJSON('/api/sites')
+        loadSearchJSON('/api/countries'), loadSearchJSON('/api/kingdoms'),
+        loadSearchJSON('/api/kings'), loadSearchJSON('/api/sites')
       ]).then(([countries, kingdoms, kings, sites]) => {
-        countries.forEach(c => searchIndex.push({ type: 'countries', title: c.name, sub: 'Civilization (' + c.code + ')', desc: c.description, url: '/countries/' + c.slug, icon: '🌍' }));
-        kingdoms.forEach(k => searchIndex.push({ type: 'kingdoms', title: k.title, sub: k.country + ' • ' + k.reign, desc: k.description, url: '/kingdoms/' + k.slug, icon: '🏰' }));
-        kings.forEach(k => searchIndex.push({ type: 'kings', title: k.title, sub: k.kingdom + ' • ' + k.reign, desc: k.biography, url: '/kings/' + k.slug, icon: '👑' }));
-        sites.forEach(s => searchIndex.push({ 
-          type: 'sites', 
-          title: s.name, 
-          sub: (s.isWorldWonder ? '🏆 ' + s.wonderCategory + ' • ' : '') + (s.type || 'Monument') + ' • ' + (s.kingdom || ''), 
-          desc: (s.description || '') + ' ' + (s.wonderHistoricalContext || ''), 
-          url: '/sites/' + s.id, 
-          icon: s.isWorldWonder ? '🏆' : '📍' 
-        }));
+        countries.forEach(c => searchIndex.push({ type: 'countries', title: c.name, sub: 'Civilization · ' + c.code, desc: c.description, url: '/countries/' + c.slug }));
+        kingdoms.forEach(k => searchIndex.push({ type: 'kingdoms', title: k.title, sub: k.country + ' · ' + k.reign, desc: k.description, url: '/kingdoms/' + k.slug }));
+        kings.forEach(k => searchIndex.push({ type: 'kings', title: k.title, sub: k.kingdom + ' · ' + k.reign, desc: k.biography, url: '/kings/' + k.slug }));
+        sites.forEach(s => searchIndex.push({ type: 'sites', title: s.name, sub: (s.isWorldWonder ? 'World Wonder · ' : '') + (s.type || 'Monument') + ' · ' + (s.kingdom || ''), desc: (s.description || '') + ' ' + (s.wonderHistoricalContext || ''), url: '/sites/' + s.id }));
       });
 
-      function openSpotlight() {
-        modal.classList.remove('hidden');
-        input.value = '';
-        input.focus();
-        renderResults('');
-      }
-
-      function closeSpotlight() {
-        modal.classList.add('hidden');
-      }
-
+      function openSpotlight() { modal.classList.remove('hidden'); input.value = ''; input.focus(); renderResults(''); }
+      function closeSpotlight() { modal.classList.add('hidden'); }
       if (btn) btn.addEventListener('click', openSpotlight);
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeSpotlight();
+      modal.addEventListener('click', e => { if (e.target === modal) closeSpotlight(); });
+      window.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (modal.classList.contains('hidden')) openSpotlight(); else closeSpotlight(); }
+        else if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeSpotlight();
       });
-
-      window.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-          e.preventDefault();
-          if (modal.classList.contains('hidden')) openSpotlight();
-          else closeSpotlight();
-        } else if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-          closeSpotlight();
-        }
-      });
-
-      input.addEventListener('input', () => {
-        renderResults(input.value.trim().toLowerCase());
-      });
-
+      input.addEventListener('input', () => renderResults(input.value.trim().toLowerCase()));
       document.querySelectorAll('.spotlight-filter').forEach(fBtn => {
         fBtn.addEventListener('click', () => {
-          document.querySelectorAll('.spotlight-filter').forEach(b => {
-            b.className = 'spotlight-filter px-2.5 py-1 rounded-full text-[#86868b] hover:text-white font-medium';
-          });
-          fBtn.className = 'spotlight-filter px-2.5 py-1 rounded-full bg-white/10 text-white font-medium';
+          document.querySelectorAll('.spotlight-filter').forEach(b => b.classList.remove('is-active'));
+          fBtn.classList.add('is-active');
           activeFilter = fBtn.getAttribute('data-filter');
           renderResults(input.value.trim().toLowerCase());
         });
@@ -1839,106 +1494,23 @@
 
       function renderResults(q) {
         let filtered = searchIndex;
-        if (activeFilter !== 'all') {
-          filtered = filtered.filter(item => item.type === activeFilter);
-        }
-        if (q) {
-          filtered = filtered.filter(item => 
-            item.title.toLowerCase().includes(q) || 
-            (item.desc && item.desc.toLowerCase().includes(q)) ||
-            (item.sub && item.sub.toLowerCase().includes(q))
-          );
-        }
-
-        if (filtered.length === 0) {
-          resultsContainer.innerHTML = '<div class="p-8 text-center text-xs text-[#86868b]">No chronicles found matching "<b>' + q + '</b>".</div>';
-          return;
-        }
-
-        const list = filtered.slice(0, 10);
-        resultsContainer.innerHTML = list.map((item, idx) => `
-          <a href="${(window.WHA_BASE || '') + item.url}" class="spotlight-item flex items-center justify-between p-3.5 rounded-2xl hover:bg-white/[0.06] transition-colors group">
-            <div class="flex items-center gap-3">
-              <span class="text-base">${item.icon}</span>
-              <div>
-                <h4 class="text-sm font-semibold text-[#f5f5f7] group-hover:text-white">${item.title}</h4>
-                <p class="text-xs text-[#86868b] font-light">${item.sub}</p>
-              </div>
+        if (activeFilter !== 'all') filtered = filtered.filter(item => item.type === activeFilter);
+        if (q) filtered = filtered.filter(item => item.title.toLowerCase().includes(q) || (item.desc && item.desc.toLowerCase().includes(q)) || (item.sub && item.sub.toLowerCase().includes(q)));
+        if (filtered.length === 0) { resultsContainer.innerHTML = '<div class="p-8 text-center text-xs muted">No records found for “' + q + '”.</div>'; return; }
+        resultsContainer.innerHTML = filtered.slice(0, 10).map(item => `
+          <a href="${(window.WHA_BASE || '') + item.url}" class="spotlight-result">
+            <div>
+              <div class="spotlight-result-title">${item.title}</div>
+              <div class="spotlight-result-sub">${item.sub}</div>
             </div>
-            <span class="text-xs text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </a>
-        `).join('');
-      }
-    });
-  </script>
-
-  
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const canvas = document.getElementById('ambient-particles');
-      if (!canvas || !window.THREE) return;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 1, 1000);
-      camera.position.z = 400;
-
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      
-      const particleCount = 700;
-      const geometry = new THREE.BufferGeometry();
-      const positions = new Float32Array(particleCount * 3);
-      const colors = new Float32Array(particleCount * 3);
-
-      for (let i = 0; i < particleCount * 3; i += 3) {
-        positions[i] = (Math.random() - 0.5) * 1100;
-        positions[i + 1] = (Math.random() - 0.5) * 1100;
-        positions[i + 2] = (Math.random() - 0.5) * 900;
-
-        const silverGold = Math.random();
-        colors[i] = 0.9 + silverGold * 0.1;
-        colors[i + 1] = 0.85 + silverGold * 0.1;
-        colors[i + 2] = 0.7 + silverGold * 0.3;
+            <span class="mono text-[10px] accent">Open →</span>
+          </a>`).join('');
       }
 
-      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-
-      const material = new THREE.PointsMaterial({
-        size: 1.8,
-        vertexColors: true,
-        transparent: true,
-        opacity: 0.65,
-        blending: THREE.AdditiveBlending
-      });
-
-      const particleSystem = new THREE.Points(geometry, material);
-      scene.add(particleSystem);
-
-      let mouseX = 0, mouseY = 0;
-      window.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX - window.innerWidth / 2) * 0.03;
-        mouseY = (e.clientY - window.innerHeight / 2) * 0.03;
-      });
-
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      });
-
-      function animate() {
-        requestAnimationFrame(animate);
-        particleSystem.rotation.y += 0.0003;
-        particleSystem.rotation.x += 0.00015;
-        camera.position.x += (mouseX - camera.position.x) * 0.02;
-        camera.position.y += (-mouseY - camera.position.y) * 0.02;
-        camera.lookAt(scene.position);
-        renderer.render(scene, camera);
-      }
-      animate();
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
     });
   </script>
 </body>
