@@ -1,38 +1,32 @@
 {{define "content"}}
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <div class="mb-10">
-    <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">Chronological Progression</p>
-    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight apple-headline text-[#f5f5f7] mb-3">
-      Historical Chronological Timeline
-    </h1>
-    <p class="text-[#86868b] max-w-2xl text-sm sm:text-base font-light">
-      Follow the succession of rulers, dynastic shifts, and monument construction through calibrated ancient and medieval eras.
-    </p>
+<div class="shell page-head">
+  <div class="page-head-grid">
+    <div>
+      <p class="kicker">Chronology / Timeline</p>
+      <h1 class="display-xl mt-5">A line through time</h1>
+      <p class="lede mt-6 max-w-2xl">
+        Follow the succession of rulers, dynastic shifts, and monument construction across the archive's calibrated eras.
+      </p>
+    </div>
+    <div class="paper-card p-5">
+      <p class="kicker no-rule">Reading the timeline</p>
+      <p class="mt-4 text-xs leading-relaxed" style="color:var(--muted)">Dates are approximate where the historical record is contested. Each entry links back to its dynasty or ruler record.</p>
+    </div>
   </div>
+</div>
 
-  <!-- Timeline Flow -->
-  <div class="relative border-l-2 border-amber-500/30 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-8">
+<div class="shell" style="padding-bottom:5rem;">
+  <div class="timeline">
     {{range .Entries}}
-    <div class="relative group">
-      <!-- Marker dot -->
-      <div class="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-black border-2 border-amber-400 group-hover:bg-amber-400 group-hover:scale-125 transition-all"></div>
-
-      <div class="glass-apple p-5 sm:p-6 rounded-2xl">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="px-2.5 py-0.5 text-xs font-bold rounded-md bg-amber-500/15 text-amber-300 font-mono">
-            {{.Formatted}}
-          </span>
-          <span class="text-xs uppercase tracking-wider text-[#86868b] font-semibold">
-            {{.Country}} • {{.Kingdom}}
-          </span>
-        </div>
-        <h3 class="text-lg font-bold text-[#f5f5f7] mb-1">
-          <a href="{{if eq .Type "king"}}/kings/{{.Slug}}{{else}}/kingdoms/{{.Slug}}{{end}}" class="hover:text-amber-300 transition-colors">
-            {{.Title}}
-          </a>
-        </h3>
-        <p class="text-xs text-[#86868b]">{{.Description}}</p>
+    <div class="timeline-entry reveal">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="timeline-year">{{.Formatted}}</span>
+        <span class="mono text-[9px] muted">{{.Country}} · {{.Kingdom}}</span>
       </div>
+      <h2 class="display-sm mt-2">
+        <a href="{{if eq .Type "king"}}/kings/{{.Slug}}{{else}}/kingdoms/{{.Slug}}{{end}}">{{.Title}}</a>
+      </h2>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed" style="color:var(--muted)">{{.Description}}</p>
     </div>
     {{end}}
   </div>
