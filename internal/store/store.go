@@ -306,10 +306,12 @@ func (s *Store) populate(kings []models.King, kingdoms []models.Kingdom, sites [
 		siteList := s.sitesByKingdom[kingdoms[i].Slug]
 		kingdoms[i].SiteCount = len(siteList)
 
-		if len(kingdoms[i].Sections) > 0 && len(kingdoms[i].Sections[0].Content) > 0 {
-			kingdoms[i].Description = kingdoms[i].Sections[0].Content[0]
-		} else if kingdoms[i].Biography != "" {
-			kingdoms[i].Description = kingdoms[i].Biography
+		if kingdoms[i].Description == "" {
+			if len(kingdoms[i].Sections) > 0 && len(kingdoms[i].Sections[0].Content) > 0 {
+				kingdoms[i].Description = kingdoms[i].Sections[0].Content[0]
+			} else if kingdoms[i].Biography != "" {
+				kingdoms[i].Description = kingdoms[i].Biography
+			}
 		}
 		s.kingdomBySlug[kingdoms[i].Slug] = kingdoms[i]
 		s.kingdomsByCountry[kingdoms[i].CountrySlug] = append(s.kingdomsByCountry[kingdoms[i].CountrySlug], kingdoms[i])

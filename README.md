@@ -3,10 +3,10 @@
 [![Deploy Go SSG to GitHub Pages](https://github.com/NimuthuGanegoda/WorldHistoryArchive/actions/workflows/deploy.yml/badge.svg)](https://github.com/NimuthuGanegoda/WorldHistoryArchive/actions/workflows/deploy.yml)
 ![Status](https://img.shields.io/badge/Status-Operational-success?style=flat-square)
 ![Stack](https://img.shields.io/badge/Stack-Go_1.22_%7C_Three.js_3D_%7C_Leaflet_4K-00ADD8?style=flat-square&logo=go)
-![Archive](https://img.shields.io/badge/Records-20_Civilizations_%7C_73_Eras_%7C_275_Rulers_%7C_99_Sites-FFD700?style=flat-square)
+![Archive](https://img.shields.io/badge/Records-20_Civilizations_%7C_74_Eras_%7C_275_Rulers_%7C_99_Sites-FFD700?style=flat-square)
 ![License](https://img.shields.io/badge/License-Open_Historical_Archive-amber?style=flat-square)
 
-**World History Archive** is a monograph-grade historical knowledge platform, spatial cartography engine, and command-line research suite engineered in **100% pure Go (Golang)**. Designed with an Apple VisionOS / Pro Keynote interface, an in-memory relational index, sub-millisecond REST APIs, a Three.js 3D planetary globe, 4K satellite cartography, embedded historical cinema/documentary players, and deterministic Static Site Generation (SSG), it preserves and visualizes human civilization across **476 pre-rendered static pages**.
+**World History Archive** is a monograph-grade historical knowledge platform, spatial cartography engine, and command-line research suite engineered in **100% pure Go (Golang)**. Designed with an Apple VisionOS / Pro Keynote interface, an in-memory relational index, sub-millisecond REST APIs, a Three.js 3D planetary globe, 4K satellite cartography, embedded historical cinema/documentary players, and deterministic Static Site Generation (SSG), it preserves and visualizes human civilization across **477 pre-rendered static pages**.
 
 🌐 **Live Production Deployment:** [**`https://nimuthuganegoda.github.io/WorldHistoryArchive/`**](https://nimuthuganegoda.github.io/WorldHistoryArchive/)
 
@@ -19,7 +19,7 @@ Every record in the archive is cross-indexed across a strict four-tier ontologic
 | Tier | Entity Category | Total Records | Scope & Scholarly Depth |
 | :--- | :--- | :---: | :--- |
 | **Tier 1** | 🌍 **World Civilizations** (`countries.json`) | **20** | Primary civilizational spheres with bounding boxes, orbital coordinates, and dynastic matrices. |
-| **Tier 2** | 🏰 **Dynasties & Colonial Eras** (`kingdoms.json`) | **73** | Ancient kingdoms, imperial dynasties, and foreign/colonial administrations (avg. ~4,050 chars/entry + primary sources). |
+| **Tier 2** | 🏰 **Dynasties & Colonial Eras** (`kingdoms.json`) | **74** | Ancient kingdoms, imperial dynasties, and foreign/colonial administrations (avg. ~4,050 chars/entry + primary sources). |
 | **Tier 3** | 👑 **Monarchs, Governors & Heroes** (`kings.json`) | **275** | Emperors, pharaohs, shoguns, colonial governors, and liberation leaders (avg. ~3,630 chars/entry + multi-section dossiers). |
 | **Tier 4** | 📍 **Monuments, Forts & Demolished Sites** (`sites.json`) | **99** | Stupas, temples, palaces, Vauban star fortresses, demolished heritage sites, and **18 World Wonders** with technical dimensions, petrography, and epigraphy. |
 
@@ -27,7 +27,7 @@ Every record in the archive is cross-indexed across a strict four-tier ontologic
 
 ## 🌟 Signature Capabilities
 
-*   **⚡ Zero-Dependency Pure Go Engine (`wha`)**: Built entirely on the Go 1.22 standard library (`net/http`, `html/template`, `embed`, `encoding/json`). Compiles the entire 476-page static distribution and JSON API suite in **~350 milliseconds**.
+*   **⚡ Zero-Dependency Pure Go Engine (`wha`)**: Built entirely on the Go 1.22 standard library (`net/http`, `html/template`, `embed`, `encoding/json`). Compiles the entire 477-page static distribution and JSON API suite in **~350 milliseconds**.
 *   **🌍 Dual-Mode 3D Google Earth Orbit & 2D 4K Satellite Atlas**:
     *   **3D Planetary Globe**: Three.js WebGL sphere with NASA Blue Marble textures, anisotropic filtering, rotating atmospheric cloud layer, ancient trade route arcs, and cinematic *Fly-To* horizon controls.
     *   **2D Spatial Cartography**: High-resolution Esri World Imagery 4K Satellite, Street, and Dark layers with zero watermarks, sliding place drawers, and instant filtering by civilization or World Wonder status.
@@ -36,7 +36,7 @@ Every record in the archive is cross-indexed across a strict four-tier ontologic
 *   **🇱🇰 Complete Sri Lankan Sovereign, Colonial & Demolished Heritage Chronicle**:
     *   Covers all **16 indigenous kingdoms** (*Tambapanni* to *Kandy*) plus the **4 foreign/colonial epochs**: *Chola Occupation of Rajarata (993–1070 CE)*, *Portuguese Ceilão (1505–1658 CE)*, *Dutch VOC Governorate (1640–1796 CE)*, and *British Ceylon (1796–1948 CE)*.
     *   Documents coastal star-bastion forts (*Galle, Jaffna, Fort Fredrick, Matara Star Fort, Batticaloa, Mannar, Kalpitiya, Colombo*) as well as **10 major demolished monuments & fortresses** (*Ancient Koneswaram Temple of a Thousand Pillars, Tenavaram Kovil at Dondra, Munneswaram, Nallur Palace, Sitawaka Palace & Berendi Kovil, Kotte Ramparts, Colombo VOC Kasteel Walls, Negombo Fort, Kalutara Gangatilaka/Fort, and Hanwella Star Fort*).
-*   **🔍 Instant Command Palette (`⌘K` / `Ctrl+K`)**: Client-side in-memory Spotlight search indexing all 20 civilizations, 73 eras, 275 rulers, and 99 sites with category pills.
+*   **🔍 Instant Command Palette (`⌘K` / `Ctrl+K`)**: Client-side in-memory Spotlight search indexing all 20 civilizations, 74 eras, 275 rulers, and 99 sites with category pills.
 *   **🛡️ Autonomous 3-Layer Auto-Healer (`./wha heal` + Client Runtime + CI/CD)**:
     *   **Layer 1 (Backend Dataset & SSG Auto-Healer)**: `./wha heal` automatically diagnoses and repairs missing/broken `countrySlug` and `kingdomSlug` foreign keys, synthesizes missing slugs/IDs/descriptions, heals `(0,0)` spatial coordinates, removes duplicate entries, and synchronizes `data/` with `cmd/wha/data/`.
     *   **Layer 2 (Browser Client Self-Healing Guardian)**: Embedded runtime supervisor in `layout.html`, `home.html`, and `map.html` that auto-heals legacy URL aliases, rewrites GitHub Pages subpath links, fails over from static `.json` endpoints to live `/api/*` or `sessionStorage` cache (`window.WHA_HEAL_FETCH`), generates a procedural 3D Earth canvas texture if external satellite textures are unreachable, and switches 2D map tiles on tile error.
@@ -80,7 +80,7 @@ WorldHistoryArchive/
 │   └── data/                   # Embedded JSON dataset copy for standalone single-binary compilation
 ├── data/
 │   ├── countries.json          # 20 Primary Civilizations with spatial bounds & centers
-│   ├── kingdoms.json           # 73 Dynasties, Sovereign Realms & Colonial Administrations
+│   ├── kingdoms.json           # 74 Dynasties, Sovereign Realms & Colonial Administrations
 │   ├── kings.json              # 275 Monarchs, Emperors, Governors & Liberation Heroes
 │   ├── sites.json              # 99 Archaeological Monuments, Forts, Demolished Sites & 18 World Wonders
 │   └── enriched-biographies.json
@@ -120,7 +120,7 @@ make validate   # Verify 100% referential integrity across all 4 tiers
 Output:
 ```text
 ✅ Validation PASSED!
-   All 275 kings, 73 kingdoms, and 99 sites have valid schema constraints.
+   All 275 kings, 74 kingdoms, and 99 sites have valid schema constraints.
 ```
 
 ### 3. Generate Static Site Distribution (SSG)

@@ -184,7 +184,7 @@ func TestStoreResolvesLegacyAliases(t *testing.T) {
 		{Name: "Ancient Egypt", Code: "EG", Slug: "egypt"},
 	}
 	kingdoms := []models.Kingdom{
-		{Slug: "old-kingdom-egypt", Title: "Old Kingdom of Egypt (Age of the Pyramids)", Reign: "c. 2686–2181 BCE", Country: "Ancient Egypt", CountrySlug: "ancient-egypt"},
+		{Slug: "old-kingdom-egypt", Title: "Old Kingdom of Egypt (Age of the Pyramids)", Reign: "c. 2686–2181 BCE", Country: "Ancient Egypt", CountrySlug: "ancient-egypt", Description: "The age of the pyramid builders.", Sections: []models.Section{{Heading: "Statecraft", Content: []string{"Generic section copy."}}}},
 	}
 	kings := []models.King{
 		{Slug: "khufu", Title: "Pharaoh Khufu", Kingdom: "Old Kingdom of Egypt (Age of the Pyramids)", Country: "Ancient Egypt", CountrySlug: "ancient-egypt", Reign: "c. 2589–2566 BCE"},
@@ -201,6 +201,9 @@ func TestStoreResolvesLegacyAliases(t *testing.T) {
 	}
 	if kingdom.CountrySlug != "egypt" || kingdom.Country != "Ancient Egypt" {
 		t.Errorf("expected legacy country alias to resolve to Egypt, got %q (%q)", kingdom.Country, kingdom.CountrySlug)
+	}
+	if kingdom.Description != "The age of the pyramid builders." {
+		t.Errorf("expected curated description to be preserved, got %q", kingdom.Description)
 	}
 
 	king, ok := s.GetKingBySlug("khufu")
