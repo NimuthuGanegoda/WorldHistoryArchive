@@ -50,6 +50,7 @@ func NewServer(s *store.Store) (*Server, error) {
 	for _, page := range pages {
 		tmpl, err := template.New(page).Funcs(template.FuncMap{
 			"archiveStats": s.GetStats,
+			"add":          func(a, b int) int { return a + b },
 		}).ParseFS(templateFS, "templates/layout.html", "templates/"+page)
 		if err != nil {
 			return nil, fmt.Errorf("parsing template %s: %w", page, err)

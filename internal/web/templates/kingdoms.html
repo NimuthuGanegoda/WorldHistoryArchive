@@ -1,34 +1,38 @@
 {{define "content"}}
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-  <div class="mb-10">
-    <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">Sub-Category Directory</p>
-    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight apple-headline text-[#f5f5f7] mb-3">
-      Historical Realms & Dynasties ({{len .Kingdoms}})
-    </h1>
-    <p class="text-[#86868b] max-w-2xl text-sm sm:text-base font-light">
-      Ancient sovereign realms, civilizational capitals, and dynastic periods cataloged with territorial context.
-    </p>
+<div class="shell page-head">
+  <div class="page-head-grid">
+    <div>
+      <p class="kicker">Directory / Dynasties</p>
+      <h1 class="display-xl mt-5">Dynasties &amp; eras</h1>
+      <p class="lede mt-6 max-w-2xl">
+        Sovereign realms, imperial houses, and periodizations catalogued with their territorial context and documentary record.
+      </p>
+    </div>
+    <div class="paper-card p-5">
+      <p class="kicker no-rule">Index summary</p>
+      <div class="mt-5 grid grid-cols-2 gap-4">
+        <div><div class="stat-number">{{len .Kingdoms}}</div><div class="stat-label">Dynasties</div></div>
+        <div><div class="stat-number">{{len .Countries}}</div><div class="stat-label">Civilizations</div></div>
+      </div>
+      <p class="mt-5 text-xs leading-relaxed" style="color:var(--muted)">Ordered by the archive's civilizational hierarchy.</p>
+    </div>
   </div>
+</div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {{range .Kingdoms}}
-    <a href="/kingdoms/{{.Slug}}" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+<div class="shell" style="padding-bottom:5rem;">
+  <div style="border-bottom:1px solid var(--line-strong);">
+    {{range $i, $k := .Kingdoms}}
+    <a href="/kingdoms/{{$k.Slug}}" class="index-row reveal" style="grid-template-columns:2.7rem minmax(0,1fr) 8rem;">
+      <span class="index-num">{{printf "%03d" (add $i 1)}}</span>
       <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span>{{.Country}}</span>
-          <span class="text-[#86868b]">{{.Reign}}</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="mono text-[9px] accent">{{$k.Country}}</span>
+          <span class="mono text-[9px] muted">{{$k.Reign}}</span>
         </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          {{.Title}}
-        </h2>
-        <p class="text-xs text-[#86868b] line-clamp-4 leading-relaxed mb-4 font-light">
-          {{.Description}}
-        </p>
+        <h2 class="index-title mt-1">{{$k.Title}}</h2>
+        <p class="index-desc line-clamp-2">{{$k.Description}}</p>
       </div>
-      <div class="flex items-center justify-between text-xs text-[#86868b] pt-3 border-t border-white/[0.06]">
-        <span>{{.RulerCount}} Monarchs • {{.SiteCount}} Sites</span>
-        <span class="text-[#2997ff] font-semibold group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
+      <div class="index-side"><strong>{{$k.RulerCount}}</strong> rulers<br>{{$k.SiteCount}} sites</div>
     </a>
     {{end}}
   </div>
