@@ -31,6 +31,45 @@ func TestParseStartYear(t *testing.T) {
 	}
 }
 
+func TestFormatYear(t *testing.T) {
+	tests := []struct {
+		year     int
+		expected string
+	}{
+		{-543, "543 BCE"},
+		{-1, "1 BCE"},
+		{0, "1 CE"},
+		{1017, "1017 CE"},
+		{9999, "Unknown Date"},
+	}
+
+	for _, tt := range tests {
+		if got := FormatYear(tt.year); got != tt.expected {
+			t.Errorf("FormatYear(%d) = %q, expected %q", tt.year, got, tt.expected)
+		}
+	}
+}
+
+func TestSlugify(t *testing.T) {
+	tests := []struct {
+		input    string
+		expected string
+	}{
+		{"Sri Lanka", "sri-lanka"},
+		{"  Ancient Egypt  ", "ancient-egypt"},
+		{"King's Kingdom", "kings-kingdom"},
+		{"Rome & Italy", "rome-&-italy"},
+		{"Mesoamerica/Maya", "mesoamerica-maya"},
+		{"", ""},
+	}
+
+	for _, tt := range tests {
+		if got := Slugify(tt.input); got != tt.expected {
+			t.Errorf("Slugify(%q) = %q, expected %q", tt.input, got, tt.expected)
+		}
+	}
+}
+
 func TestStoreDailyKingsDeterministic(t *testing.T) {
 	s := New()
 	kings := []models.King{
@@ -213,4 +252,3 @@ func TestAutoHealerRepairsCorruptedDatasets(t *testing.T) {
 		t.Fatalf("expected 0 validation errors after HealDatasets, got: %v", errs)
 	}
 }
-
