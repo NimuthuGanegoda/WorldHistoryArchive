@@ -20,6 +20,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     if: >-
       (github.event_name == 'workflow_dispatch' ||
        github.actor == 'google-labs-jules[bot]' ||
@@ -69,3 +70,8 @@ jobs:
             echo "Failed to auto-merge PR." >&2
             exit 1
           fi
+
+      - name: Trigger Pages deployment
+        env:
+          GH_TOKEN: ${{ secrets.JULES_AUTO_MERGE_TOKEN != '' && secrets.JULES_AUTO_MERGE_TOKEN || secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main
