@@ -5,12 +5,6 @@ on:
     branches:
       - main
   workflow_dispatch:
-  # The repository's Pages source is the legacy main branch, so GitHub also
-  # rebuilds the site with Jekyll on every push. Redeploy the Go SSG after that
-  # build finishes so the public site is not replaced by the README page.
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
   schedule:
     # Runs at 19:00 UTC (00:30 Sri Lanka Standard Time) for daily spotlight rotation
     - cron: '0 19 * * *'
