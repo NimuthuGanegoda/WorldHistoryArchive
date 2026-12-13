@@ -205,6 +205,7 @@
   </script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-black relative bg-black">
+
   
   <canvas id="ambient-particles"></canvas>
 
@@ -247,14 +248,14 @@
   <div class="h-24"></div>
 
   
-  <main class="flex-1 relative z-10">
+  <main class="flex-1 relative z-10 pb-24">
     
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
   <div class="mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
     <div>
       <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold mb-2">Spatial Monuments</p>
       <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight apple-headline text-[#f5f5f7] mb-3">
-        Archaeological & Cultural Sites (102)
+        Archaeological & Cultural Sites (99)
       </h1>
       <p class="text-[#86868b] max-w-2xl text-sm sm:text-base font-light">
         Ancient stupas, rock fortresses, cave temples, and royal engineering feats cataloged with geographic coordinates.
@@ -267,17 +268,83 @@
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     
+    <a href="/sites/djenne-mosque" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
+          <span class="uppercase tracking-wider">Adobe / Sudano-Sahelian Mosque</span>
+          <span class="text-[#86868b]">Mali &amp; West Africa</span>
+        </div>
+        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
+          Great Mosque of Djenné
+        </h2>
+        <p class="text-xs text-[#86868b] mb-3">
+          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Mali Empire (Manden Kurufaba)</span> • Dynasty: Mali Empire (Manden Kurufaba)
+        </p>
+        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
+          The largest sun-baked earth (adobe) building in the world, considered by many architects to be the crowning achievement of the Sudano-Sahelian style.
+        </p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
+        <span>Lat: 13.9054, Lng: -4.5552</span>
+        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+      </div>
+    </a>
+    
+    <a href="/sites/pompeii" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
+          <span class="uppercase tracking-wider">Preserved Ancient City</span>
+          <span class="text-[#86868b]">Rome &amp; Italy</span>
+        </div>
+        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
+          Pompeii Archaeological Park
+        </h2>
+        <p class="text-xs text-[#86868b] mb-3">
+          Built by: <span class="text-[#d1d5db] font-semibold">Roman and Samnite Citizens</span> • Dynasty: Julio-Claudian Dynasty (Principate)
+        </p>
+        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
+          Vibrant ancient Roman city frozen in time under meters of volcanic ash during the catastrophic eruption of Mount Vesuvius in 79 CE.
+        </p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
+        <span>Lat: 40.7508, Lng: 14.4869</span>
+        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+      </div>
+    </a>
+    
+    <a href="/sites/teotihuacan" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
+      <div>
+        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
+          <span class="uppercase tracking-wider">Pyramid Metropolis</span>
+          <span class="text-[#86868b]">Mesoamerica &amp; Maya</span>
+        </div>
+        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
+          Pyramids of Teotihuacan (City of the Gods)
+        </h2>
+        <p class="text-xs text-[#86868b] mb-3">
+          Built by: <span class="text-[#d1d5db] font-semibold">Teotihuacan Civilization / Revered by Aztecs</span> • Dynasty: Teotihuacan Civilization
+        </p>
+        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
+          Monumental ancient Mesoamerican metropolis centered around the Avenue of the Dead, the Pyramid of the Sun, and the Pyramid of the Moon.
+        </p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
+        <span>Lat: 19.6925, Lng: -98.8437</span>
+        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
+      </div>
+    </a>
+    
     <a href="/sites/abhayagiri-dagoba" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stupa</span>
+          <span class="uppercase tracking-wider">Stupa</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Abhayagiri Dagoba
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Valagamba</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Valagamba</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Major Buddhist monastery complex and one of the most important monasteries in ancient Sri Lanka.
@@ -292,7 +359,7 @@
     <a href="/sites/abu-simbel" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">rock_hewn_temple</span>
+          <span class="uppercase tracking-wider">Rock-Hewn Temple</span>
           <span class="text-[#86868b]">Ancient Egypt</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -314,7 +381,7 @@
     <a href="/sites/angkor-wat" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">hindu_buddhist_temple_city</span>
+          <span class="uppercase tracking-wider">Hindu-Buddhist Temple City</span>
           <span class="text-[#86868b]">Khmer Empire (Angkor)</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -336,14 +403,14 @@
     <a href="/sites/avukana-buddha" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Colossal Buddha Statue</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Avukana Buddha Statue
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Dhatusena</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Dhatusena</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Standing Buddha statue carved from a single granite rock, 40 feet tall.
@@ -358,7 +425,7 @@
     <a href="/sites/basilica-cistern" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">subterranean_reservoir</span>
+          <span class="uppercase tracking-wider">Subterranean Reservoir</span>
           <span class="text-[#86868b]">Byzantine Empire</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -380,7 +447,7 @@
     <a href="/sites/brihadisvara-temple" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">dravidian_temple</span>
+          <span class="uppercase tracking-wider">Dravidian Temple</span>
           <span class="text-[#86868b]">India</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -402,7 +469,7 @@
     <a href="/sites/buduruwagala" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -431,7 +498,7 @@
           Chichen Itza (El Castillo)
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Maya-Toltec Architects</span> • Dynasty: Maya Civilization
+          Built by: <span class="text-[#d1d5db] font-semibold">Maya-Toltec Architects</span> • Dynasty: Classic Maya Era
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Astronomically aligned stepped pyramid of Kukulcan in Yucatán, an official New 7 Wonder of the World.
@@ -453,7 +520,7 @@
           Colossus of Rhodes
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Chares of Lindos</span> • Dynasty: Hellenistic Rhodes
+          Built by: <span class="text-[#d1d5db] font-semibold">Chares of Lindos</span> • Dynasty: Hellenistic Greece &amp; Rhodes
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Gigantic 33-meter bronze titan dedicated to the sun god Helios, an Ancient World Wonder.
@@ -468,14 +535,14 @@
     <a href="/sites/dambulla-cave-temple" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Dambulla Cave Temple
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Valagamba</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Valagamba</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Largest and best-preserved cave temple complex in Sri Lanka with over 150 Buddha statues.
@@ -490,14 +557,14 @@
     <a href="/sites/ellora-caves" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">monolithic_rock_cut_temple</span>
+          <span class="uppercase tracking-wider">Monolithic Rock-Cut Temple</span>
           <span class="text-[#86868b]">India</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Ellora Caves &amp; Kailasa Rock Temple
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Rashtrakuta and Yadava Kings</span> • Dynasty: Gupta Empire (Classical Golden Age)
+          Built by: <span class="text-[#d1d5db] font-semibold">Rashtrakuta and Yadava Kings</span> • Dynasty: Rashtrakuta Dynasty
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Cave 16 (Kailasa Temple) is the largest single monolithic rock excavation in the world, carved vertically downward from a solid basalt cliff.
@@ -512,14 +579,14 @@
     <a href="/sites/embekka-devalaya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Embekka Devalaya
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Vikramabahu III</span> • Dynasty: Gampola Kingdom
+          Built by: <span class="text-[#d1d5db] font-semibold">Vikramabahu III</span> • Dynasty: Gampola
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Hindu temple famous for intricate wood carvings depicting dancers, musicians, and mythical creatures.
@@ -534,7 +601,7 @@
     <a href="/sites/erdene-zuu" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">steppe_monastery_citadel</span>
+          <span class="uppercase tracking-wider">Steppe Monastery Citadel</span>
           <span class="text-[#86868b]">Mongol Empire</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -556,14 +623,14 @@
     <a href="/sites/gadaladeniya-temple" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Gadaladeniya Temple
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Bhuvanekabahu IV</span> • Dynasty: Gampola Kingdom
+          Built by: <span class="text-[#d1d5db] font-semibold">Bhuvanekabahu IV</span> • Dynasty: Gampola
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Buddhist temple with South Indian architectural influences built on a rocky outcrop.
@@ -578,7 +645,7 @@
     <a href="/sites/gal-vihara" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -593,50 +660,6 @@
       </div>
       <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
         <span>Lat: 7.9658, Lng: 81.0069</span>
-        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
-    </a>
-    
-    <a href="/sites/djenne-mosque" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
-      <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">Adobe / Sudano-Sahelian Mosque</span>
-          <span class="text-[#86868b]">Mali &amp; West Africa</span>
-        </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Great Mosque of Djenné
-        </h2>
-        <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Mali Empire (Manden Kurufaba)</span> • Dynasty: mali-empire
-        </p>
-        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
-          The largest sun-baked earth (adobe) building in the world, considered by many architects to be the crowning achievement of the Sudano-Sahelian style.
-        </p>
-      </div>
-      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
-        <span>Lat: 13.9054, Lng: -4.5552</span>
-        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
-    </a>
-    
-    <a href="/sites/great-mosque-djenne" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
-      <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">sudano_sahelian_mud_mosque</span>
-          <span class="text-[#86868b]">Mali &amp; West Africa</span>
-        </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Great Mosque of Djenné
-        </h2>
-        <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">King Koi Kunboro of Djenné</span> • Dynasty: Mali Empire (Manden Kurufaba)
-        </p>
-        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
-          The largest sun-dried mud brick (adobe) building in the world, the crowning masterwork of Sudano-Sahelian architecture on the Bani River.
-        </p>
-      </div>
-      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
-        <span>Lat: 13.905, Lng: -4.5554</span>
         <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
       </div>
     </a>
@@ -673,7 +696,7 @@
           Great Stupa at Sanchi
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Maurya Empire</span> • Dynasty: maurya-empire
+          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Maurya Empire</span> • Dynasty: Maurya Empire
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           One of the oldest stone structures in India commissioned by Emperor Ashoka, featuring intricate torana gateways illustrating Buddhist jatakas.
@@ -695,7 +718,7 @@
           Great Ziggurat of Ur
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Old &amp; Neo-Babylonian Empires</span> • Dynasty: babylonian-empire
+          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Old &amp; Neo-Babylonian Empires</span> • Dynasty: Sumerian &amp; Akkadian Empires
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Massive stepped mud-brick pyramid temple dedicated to the moon god Nanna, built during the Neo-Sumerian revival.
@@ -710,7 +733,7 @@
     <a href="/sites/hagia-sophia" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">cathedral_dome</span>
+          <span class="uppercase tracking-wider">Cathedral Dome</span>
           <span class="text-[#86868b]">Byzantine Empire</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -732,7 +755,7 @@
     <a href="/sites/hampi-monuments" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple_metropolis</span>
+          <span class="uppercase tracking-wider">Temple Metropolis</span>
           <span class="text-[#86868b]">India</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -776,14 +799,14 @@
     <a href="/sites/himeji-castle" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">samurai_fortress</span>
+          <span class="uppercase tracking-wider">Samurai Fortress</span>
           <span class="text-[#86868b]">Japan</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Himeji Castle (White Heron Castle)
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Ikeda Terumasa and Toyotomi Hideyoshi</span> • Dynasty: Tokugawa Shogunate (Edo Period)
+          Built by: <span class="text-[#d1d5db] font-semibold">Ikeda Terumasa and Toyotomi Hideyoshi</span> • Dynasty: Edo (Tokugawa) Shogunate
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Japan&#39;s most spectacular and best-preserved feudal samurai castle, renowned for its brilliant white plastered wooden walls.
@@ -805,7 +828,7 @@
           Ishtar Gate &amp; Ruins of Babylon
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Old &amp; Neo-Babylonian Empires</span> • Dynasty: babylonian-empire
+          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Old &amp; Neo-Babylonian Empires</span> • Dynasty: Old &amp; Neo-Babylonian Empires
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           The eighth inner gate of Babylon adorned with vibrant blue glazed bricks and bas-relief dragons (Mušḫuššu) and young bulls.
@@ -820,14 +843,14 @@
     <a href="/sites/isurumuniya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Isurumuniya Temple
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Devanampiya Tissa</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Devanampiya Tissa</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Rock temple famous for the Isurumuniya Lovers sculpture and ancient carvings.
@@ -842,14 +865,14 @@
     <a href="/sites/jetavanaramaya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stupa</span>
+          <span class="uppercase tracking-wider">Stupa</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Jetavanaramaya
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Mahasena</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Mahasena</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Once the tallest stupa in the ancient world, standing at 122 meters.
@@ -864,7 +887,7 @@
     <a href="/sites/karnak-temple" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple_complex</span>
+          <span class="uppercase tracking-wider">Temple Complex</span>
           <span class="text-[#86868b]">Ancient Egypt</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -886,14 +909,14 @@
     <a href="/sites/kelaniya-temple" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Kelaniya Raja Maha Vihara
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">King Yatala Tissa</span> • Dynasty: Kelaniya
+          Built by: <span class="text-[#d1d5db] font-semibold">King Yatala Tissa</span> • Dynasty: Kelaniya Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           An ancient Buddhist temple believed to have been hallowed during the third and final visit of the Lord Buddha to Sri Lanka. It was the capital of the regional King Kelanitissa. The temple is famous for its image house paintings and the annual Duruthu Perahera.
@@ -915,7 +938,7 @@
           Kinkaku-ji (Golden Pavilion)
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Muromachi &amp; Sengoku Jidai</span> • Dynasty: muromachi-sengoku
+          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Muromachi &amp; Sengoku Jidai</span> • Dynasty: Muromachi &amp; Sengoku Jidai
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Iconic Zen Buddhist temple in Kyoto covered in pure gold leaf, reflecting seamlessly across the Kyoko-chi mirror pond.
@@ -930,7 +953,7 @@
     <a href="/sites/kiri-vehera" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stupa</span>
+          <span class="uppercase tracking-wider">Stupa</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -952,14 +975,14 @@
     <a href="/sites/lankarama" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stupa</span>
+          <span class="uppercase tracking-wider">Stupa</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Lankarama
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Valagamba</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Valagamba</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           A stupa built by King Valagamba in an ancient place named Galhebakada. It is one of the eight sacred places (Atamasthana) in Anuradhapura. The stupa was originally surrounded by a vatadage (stupa house), of which only stone pillars remain.
@@ -974,7 +997,7 @@
     <a href="/sites/lankatilaka-temple" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1018,14 +1041,14 @@
     <a href="/sites/lovamahapaya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">monastery</span>
+          <span class="uppercase tracking-wider">Monastery</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Lovamahapaya (Brazen Palace)
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Dutugemunu</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Dutugemunu</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Nine-storey monastic building said to have had a bronze roof with 1,600 granite columns.
@@ -1047,7 +1070,7 @@
           Machu Picchu (Lost City of the Incas)
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Inca Emperor Pachacuti</span> • Dynasty: Inca Empire
+          Built by: <span class="text-[#d1d5db] font-semibold">Inca Emperor Pachacuti</span> • Dynasty: Inca Empire (Tawantinsuyu)
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Spectacular 15th-century royal mountain citadel in the Peruvian Andes, an official New 7 Wonder of the World.
@@ -1084,14 +1107,14 @@
     <a href="/sites/medirigiriya-vatadage" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Medirigiriya Vatadage
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Aggabodhi IV</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Aggabodhi IV</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Ancient circular relic house with concentric stone columns and Buddha statues.
@@ -1106,14 +1129,14 @@
     <a href="/sites/mihintale" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">monastery</span>
+          <span class="uppercase tracking-wider">Monastery</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Mihintale
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Devanampiya Tissa</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Devanampiya Tissa</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Sacred mountain where Buddhism was introduced to Sri Lanka by Mahinda.
@@ -1128,14 +1151,14 @@
     <a href="/sites/mirisawetiya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stupa</span>
+          <span class="uppercase tracking-wider">Stupa</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Mirisawetiya Vihara
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Dutugemunu</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Dutugemunu</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           The first stupa built by King Dutugemunu after his victory over King Elara. Legend says the king went to bathe in the Tissa Wewa leaving his sceptre (kunta) with a Buddha relic planted in the ground. When he returned, it could not be moved, so he built the stupa over it.
@@ -1150,7 +1173,7 @@
     <a href="/sites/mogao-caves" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">rock_hewn_grottoes</span>
+          <span class="uppercase tracking-wider">Rock-Hewn Grottoes</span>
           <span class="text-[#86868b]">China</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1172,14 +1195,14 @@
     <a href="/sites/mont-saint-michel" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">island_abbey_fortress</span>
+          <span class="uppercase tracking-wider">Island Abbey Fortress</span>
           <span class="text-[#86868b]">France &amp; Gaul</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Mont-Saint-Michel Island Abbey
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Bishop Aubert of Avranches and Capetian Kings</span> • Dynasty: Carolingian Empire
+          Built by: <span class="text-[#d1d5db] font-semibold">Bishop Aubert of Avranches and Capetian Kings</span> • Dynasty: Carolingian &amp; Frankish Empire
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Gravity-defying Gothic Benedictine abbey perched atop a tidal granite island in Normandy, cut off from the mainland at high tide.
@@ -1194,14 +1217,14 @@
     <a href="/sites/nallur-kovil" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Nallur Kandaswamy Kovil
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Sapumal Kumaraya (Bhuvanaikabahu VI)</span> • Dynasty: Jaffna
+          Built by: <span class="text-[#d1d5db] font-semibold">Sapumal Kumaraya (Bhuvanaikabahu VI)</span> • Dynasty: Jaffna Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           One of the most significant Hindu temples in Sri Lanka, dedicated to Lord Murugan. The original temple was founded in the 10th century but the current structure dates back to the 15th century, built by Sapumal Kumaraya (who later became King Bhuvanaikabahu VI of Kotte) during his administration of the Jaffna Kingdom.
@@ -1216,7 +1239,7 @@
     <a href="/sites/obelisk-of-aksum" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">monolithic_granite_stele</span>
+          <span class="uppercase tracking-wider">Monolithic Granite Stele</span>
           <span class="text-[#86868b]">Kingdom of Aksum &amp; Ethiopia</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1238,7 +1261,7 @@
     <a href="/sites/palace-of-versailles" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">royal_palace_gardens</span>
+          <span class="uppercase tracking-wider">Royal Palace Gardens</span>
           <span class="text-[#86868b]">France &amp; Gaul</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1260,7 +1283,7 @@
     <a href="/sites/parakrama-samudra" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">palace</span>
+          <span class="uppercase tracking-wider">Reservoir</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1289,7 +1312,7 @@
           Parthenon on the Acropolis
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Pericles, Ictinus, Callicrates, and Phidias</span> • Dynasty: Classical Greece
+          Built by: <span class="text-[#d1d5db] font-semibold">Pericles, Ictinus, Callicrates, and Phidias</span> • Dynasty: Archaic &amp; Classical Greece
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           The quintessential Doric marble temple of Athena, an official New 7 Wonders Top Global Finalist.
@@ -1327,13 +1350,13 @@
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
           <span class="uppercase tracking-wider">🏆 New 7 Wonders of the World</span>
-          <span class="text-[#86868b]">Persia &amp; Iran</span>
+          <span class="text-[#86868b]">Arabia &amp; Levant</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Petra (The Rose City)
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">King Aretas IV and Nabataean Architects</span> • Dynasty: Achaemenid Persian Empire
+          Built by: <span class="text-[#d1d5db] font-semibold">King Aretas IV and Nabataean Architects</span> • Dynasty: Nabataean Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Colossal rock-cut desert metropolis and trade capital, an official New 7 Wonder of the World.
@@ -1348,7 +1371,7 @@
     <a href="/sites/polonnaruwa-vatadage" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1367,76 +1390,10 @@
       </div>
     </a>
     
-    <a href="/sites/pompeii" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
-      <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">preserved_ancient_city</span>
-          <span class="text-[#86868b]">Rome &amp; Italy</span>
-        </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Pompeii Archaeological Park
-        </h2>
-        <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Roman and Samnite Citizens</span> • Dynasty: Julio-Claudian Dynasty (Principate)
-        </p>
-        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
-          Vibrant ancient Roman city frozen in time under meters of volcanic ash during the catastrophic eruption of Mount Vesuvius in 79 CE.
-        </p>
-      </div>
-      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
-        <span>Lat: 40.7508, Lng: 14.4869</span>
-        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
-    </a>
-    
-    <a href="/sites/teotihuacan-pyramids" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
-      <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">Ancient City &amp; Pyramids</span>
-          <span class="text-[#86868b]">Mesoamerica &amp; Maya</span>
-        </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Pyramids of Teotihuacan
-        </h2>
-        <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Classic Maya Era</span> • Dynasty: maya-civilization
-        </p>
-        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
-          Ancient holy city featuring the monumental Pyramid of the Sun, Pyramid of the Moon, and the Avenue of the Dead.
-        </p>
-      </div>
-      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
-        <span>Lat: 19.6925, Lng: -98.8437</span>
-        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
-    </a>
-    
-    <a href="/sites/teotihuacan" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
-      <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">pyramid_metropolis</span>
-          <span class="text-[#86868b]">Mesoamerica &amp; Maya</span>
-        </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Pyramids of Teotihuacan (City of the Gods)
-        </h2>
-        <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Teotihuacan Civilization / Revered by Aztecs</span> • Dynasty: Aztec Empire (Triple Alliance)
-        </p>
-        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
-          Monumental ancient Mesoamerican metropolis centered around the Avenue of the Dead, the Pyramid of the Sun, and the Pyramid of the Moon.
-        </p>
-      </div>
-      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
-        <span>Lat: 19.6925, Lng: -98.8437</span>
-        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
-    </a>
-    
     <a href="/sites/rankot-vehera" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stupa</span>
+          <span class="uppercase tracking-wider">Stupa</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1458,14 +1415,14 @@
     <a href="/sites/ritigala-monastery" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">monastery</span>
+          <span class="uppercase tracking-wider">Monastery</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Ritigala Monastery
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Various Kings</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Various Kings</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Ancient forest monastery complex with unique architectural features.
@@ -1480,7 +1437,7 @@
     <a href="/sites/lalibela-churches" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">monolithic_rock_hewn_church</span>
+          <span class="uppercase tracking-wider">Monolithic Rock-Hewn Church</span>
           <span class="text-[#86868b]">Kingdom of Aksum &amp; Ethiopia</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1502,7 +1459,7 @@
     <a href="/sites/royal-palace-polonnaruwa" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">palace</span>
+          <span class="uppercase tracking-wider">Palace</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1521,39 +1478,17 @@
       </div>
     </a>
     
-    <a href="/sites/pompeii-ruins" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
-      <div>
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">Ancient City</span>
-          <span class="text-[#86868b]">Rome &amp; Italy</span>
-        </div>
-        <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
-          Ruins of Pompeii
-        </h2>
-        <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Royal Architects &amp; Sovereign Patrons of Roman Empire</span> • Dynasty: roman-empire
-        </p>
-        <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
-          Remarkably preserved Roman city buried under volcanic ash from Mount Vesuvius in 79 CE, providing vivid insight into daily imperial life.
-        </p>
-      </div>
-      <div class="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-[#2997ff] font-semibold">
-        <span>Lat: 40.7509, Lng: 14.487</span>
-        <span class="group-hover:translate-x-1 transition-transform">Explore &rarr;</span>
-      </div>
-    </a>
-    
     <a href="/sites/ruwanwelisaya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stupa</span>
+          <span class="uppercase tracking-wider">Stupa</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Ruwanwelisaya
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Dutugemunu</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Dutugemunu</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           One of the world&#39;s tallest ancient monuments and a masterpiece of Sinhalese engineering.
@@ -1568,7 +1503,7 @@
     <a href="/sites/sacsayhuaman" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">megalithic_fortress</span>
+          <span class="uppercase tracking-wider">Megalithic Fortress</span>
           <span class="text-[#86868b]">Inca &amp; Andes</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1590,14 +1525,14 @@
     <a href="/sites/delphi-sanctuary" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">oracle_sanctuary</span>
+          <span class="uppercase tracking-wider">Oracle Sanctuary</span>
           <span class="text-[#86868b]">Ancient Greece</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Sanctuary of Apollo at Delphi
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Amphictyonic League of Greece</span> • Dynasty: Classical Athens &amp; Delian League
+          Built by: <span class="text-[#d1d5db] font-semibold">Amphictyonic League of Greece</span> • Dynasty: Archaic &amp; Classical Greece
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           The sacred center (&#39;omphalos&#39; or navel) of the ancient Greek world, home to the revered Pythian Oracle of Apollo.
@@ -1612,7 +1547,7 @@
     <a href="/sites/timbuktu-sankore" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">islamic_university_mosque</span>
+          <span class="uppercase tracking-wider">Islamic University Mosque</span>
           <span class="text-[#86868b]">Mali &amp; West Africa</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1656,14 +1591,14 @@
     <a href="/sites/sri-maha-bodhi" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Sri Maha Bodhi
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Devanampiya Tissa</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Devanampiya Tissa</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Sacred fig tree grown from a cutting of the original Bodhi tree under which Buddha attained enlightenment.
@@ -1685,7 +1620,7 @@
           Statue of Zeus at Olympia
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Phidias</span> • Dynasty: Classical Greece
+          Built by: <span class="text-[#d1d5db] font-semibold">Phidias</span> • Dynasty: Archaic &amp; Classical Greece
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Colossal 12.4-meter chryselephantine statue of the king of Greek gods, an Ancient World Wonder.
@@ -1707,7 +1642,7 @@
           Stonehenge Megalithic Monument
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Neolithic and Bronze Age Britons</span> • Dynasty: Tudor &amp; Elizabethan England
+          Built by: <span class="text-[#d1d5db] font-semibold">Neolithic and Bronze Age Britons</span> • Dynasty: Prehistoric Britain (Neolithic &amp; Bronze Age)
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Iconic prehistoric megalithic stone circle aligned to the solstices, historic Wonder of the Medieval World.
@@ -1722,7 +1657,7 @@
     <a href="/sites/blue-mosque" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">imperial_mosque</span>
+          <span class="uppercase tracking-wider">Imperial Mosque</span>
           <span class="text-[#86868b]">Ottoman Empire</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1773,7 +1708,7 @@
           Temple of Artemis at Ephesus
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Croesus of Lydia / Chersiphron / Alexander the Great</span> • Dynasty: Ionian Greece
+          Built by: <span class="text-[#d1d5db] font-semibold">Croesus of Lydia / Chersiphron / Alexander the Great</span> • Dynasty: Archaic &amp; Classical Greece
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Colossal marble sanctuary with 127 ionic columns, one of the Seven Wonders of the Ancient World.
@@ -1788,7 +1723,7 @@
     <a href="/sites/temple-of-tooth" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple</span>
+          <span class="uppercase tracking-wider">Temple</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1817,7 +1752,7 @@
           Terracotta Army of Qin Shi Huang
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Emperor Qin Shi Huang</span> • Dynasty: Qin Dynasty
+          Built by: <span class="text-[#d1d5db] font-semibold">Emperor Qin Shi Huang</span> • Dynasty: Qin Dynasty (First Imperial Unification)
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Subterranean army of 8,000 unique life-sized soldiers, acclaimed as the &#39;Eighth Wonder of the World&#39;.
@@ -1832,7 +1767,7 @@
     <a href="/sites/bayon-temple" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">buddhist_temple_mountain</span>
+          <span class="uppercase tracking-wider">Buddhist Temple Mountain</span>
           <span class="text-[#86868b]">Khmer Empire (Angkor)</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1876,7 +1811,7 @@
     <a href="/sites/forbidden-city" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">imperial_palace_complex</span>
+          <span class="uppercase tracking-wider">Imperial Palace Complex</span>
           <span class="text-[#86868b]">China</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1905,7 +1840,7 @@
           The Great Wall of China
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Qin Shi Huang, Ming Emperors</span> • Dynasty: Ming Dynasty &amp; Qin Dynasty
+          Built by: <span class="text-[#d1d5db] font-semibold">Qin Shi Huang, Ming Emperors</span> • Dynasty: Ming Dynasty (The Great Ming)
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Massive 21,196 km military defensive fortification network, an official New 7 Wonder of the World.
@@ -1920,7 +1855,7 @@
     <a href="/sites/pantheon-rome" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">temple_dome</span>
+          <span class="uppercase tracking-wider">Temple Dome</span>
           <span class="text-[#86868b]">Rome &amp; Italy</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1942,7 +1877,7 @@
     <a href="/sites/tower-of-london" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">norman_stone_fortress</span>
+          <span class="uppercase tracking-wider">Norman Stone Fortress</span>
           <span class="text-[#86868b]">Great Britain</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -1964,14 +1899,14 @@
     <a href="/sites/thuparamaya" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stupa</span>
+          <span class="uppercase tracking-wider">Stupa</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Thuparamaya
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Devanampiya Tissa</span> • Dynasty: Anuradhapura
+          Built by: <span class="text-[#d1d5db] font-semibold">Devanampiya Tissa</span> • Dynasty: Anuradhapura Kingdom
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           First Buddhist stupa built in Sri Lanka, enshrining the right collarbone of Buddha.
@@ -1986,14 +1921,14 @@
     <a href="/sites/tikal-pyramids" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">stepped_pyramid_tomb</span>
+          <span class="uppercase tracking-wider">Stepped Pyramid Tomb</span>
           <span class="text-[#86868b]">Mesoamerica &amp; Maya</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Tikal Temple I (Temple of the Great Jaguar)
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Jasaw Chan K&#39;awiil I</span> • Dynasty: Classic Maya Civilization
+          Built by: <span class="text-[#d1d5db] font-semibold">Jasaw Chan K&#39;awiil I</span> • Dynasty: Classic Maya Era
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Towering 47-meter limestone stepped pyramid rising above the Petén jungle canopy, built as the mortuary temple for King Jasaw Chan K&#39;awiil I.
@@ -2008,14 +1943,14 @@
     <a href="/sites/todai-ji" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">wooden_temple</span>
+          <span class="uppercase tracking-wider">Wooden Temple</span>
           <span class="text-[#86868b]">Japan</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
           Todai-ji Temple (Eastern Great Temple)
         </h2>
         <p class="text-xs text-[#86868b] mb-3">
-          Built by: <span class="text-[#d1d5db] font-semibold">Emperor Shomu</span> • Dynasty: Asuka &amp; Nara Periods
+          Built by: <span class="text-[#d1d5db] font-semibold">Emperor Shomu</span> • Dynasty: Asuka &amp; Nara Period
         </p>
         <p class="text-xs text-[#86868b] line-clamp-3 leading-relaxed font-light">
           Monumental Buddhist temple housing the Daibutsu (15-meter bronze Great Buddha), one of the world&#39;s largest wooden buildings.
@@ -2030,7 +1965,7 @@
     <a href="/sites/topkapi-palace" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">imperial_palace_complex</span>
+          <span class="uppercase tracking-wider">Imperial Palace Complex</span>
           <span class="text-[#86868b]">Ottoman Empire</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -2052,7 +1987,7 @@
     <a href="/sites/yapahuwa-rock-fortress" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
       <div>
         <div class="flex items-center justify-between text-xs font-semibold text-amber-300 mb-2">
-          <span class="uppercase tracking-wider">fortress</span>
+          <span class="uppercase tracking-wider">Fortress</span>
           <span class="text-[#86868b]">Sri Lanka</span>
         </div>
         <h2 class="text-xl font-bold text-[#f5f5f7] group-hover:text-amber-300 transition-colors mb-2">
@@ -2537,7 +2472,7 @@
       </div>
 
       <div id="spotlight-results" class="max-h-96 overflow-y-auto p-3 divide-y divide-white/[0.04]">
-        <div class="p-6 text-center text-xs text-[#86868b]">Type to search 286 monarchs, 82 dynasties, 102 monuments, and 19 world civilizations...</div>
+        <div class="p-6 text-center text-xs text-[#86868b]">Type to search 275 monarchs, 74 dynasties, 99 monuments, and 20 world civilizations...</div>
       </div>
 
       <div class="px-5 py-3 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#55555a]">
@@ -2551,16 +2486,10 @@
   </div>
 
   
-  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden sm:flex items-center gap-4 px-5 py-2.5 rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.1] shadow-2xl text-xs text-[#86868b] hover:border-amber-400/30 transition-all cursor-pointer group"
-       onclick="document.getElementById('spotlight-btn').click()">
+  <div class="fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.1] shadow-2xl text-xs text-[#86868b] hover:border-amber-400/30 transition-all cursor-pointer group"
+       onclick="document.getElementById('spotlight-btn').click()" title="Search the archive">
     <span class="w-2 h-2 rounded-full bg-amber-400 group-hover:scale-125 transition-transform animate-pulse"></span>
-    <span class="text-[#f5f5f7] font-medium">World History Archive</span>
-    <span class="text-white/20">&bull;</span>
-    <span>19 Civilizations</span>
-    <span class="text-white/20">&bull;</span>
-    <span>286 Monarchs</span>
-    <span class="text-white/20">&bull;</span>
-    <kbd class="text-[10px] font-semibold bg-white/10 text-white px-2 py-0.5 rounded border border-white/10">⌘K Search</kbd>
+    <span class="text-[#f5f5f7] font-medium">⌘K Search</span>
   </div>
 
   

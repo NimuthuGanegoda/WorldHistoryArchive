@@ -205,6 +205,7 @@
   </script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-black relative bg-black">
+
   
   <canvas id="ambient-particles"></canvas>
 
@@ -247,7 +248,7 @@
   <div class="h-24"></div>
 
   
-  <main class="flex-1 relative z-10">
+  <main class="flex-1 relative z-10 pb-24">
     
 <div class="max-w-5xl mx-auto px-6 py-12">
   <nav class="flex items-center gap-2 text-xs font-medium text-[#86868b] mb-8">
@@ -292,8 +293,6 @@
     <div class="mt-8 pt-6 border-t border-white/[0.06]">
       
       
-      <p class="text-[#86868b] mb-4 leading-relaxed font-light">Fortress/palace period under Kashyapa I</p>
-      
       
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
         
@@ -326,8 +325,6 @@
       <h2 class="text-xl font-bold apple-headline text-[#f5f5f7] mb-3">Statecraft, Governance &amp; Military Institutions</h2>
       
       
-      <p class="text-[#86868b] mb-4 leading-relaxed font-light">During the era of Sigiriya (473–495 CE), executive and judicial authority radiated from the court at Anuradhapura / Polonnaruwa / Kandy / Colombo. Governed under the classical Sinhalese rajadhamma doctrine uniting royal sovereignty with the custody of the Sacred Tooth Relic (Dalada) and the Bowl Relic (Patra Dhatu), supported by a hierarchical bureaucracy consisting of the Yuvaraja (Sub-King/Heir Apparent), Maha Adigar / Senevirat (Commander-in-Chief and Prime Minister), Disawes (Provincial Governors), and Gamika/Gamladdo (village council heads), alongside the Rajakariya service-tenure land revenue system.</p>
-      
       <p class="text-[#86868b] mb-4 leading-relaxed font-light">Military organization relied upon royal standing regiments, fortified garrison citadels, strategic frontier passes, and diplomatic alliances that projected sovereign authority across Sri Lanka.</p>
       
       
@@ -351,8 +348,6 @@
       
       <h2 class="text-xl font-bold apple-headline text-[#f5f5f7] mb-3">Economic Infrastructure, Architecture &amp; Cultural Legacy</h2>
       
-      
-      <p class="text-[#86868b] mb-4 leading-relaxed font-light">Sustained by one of antiquity&#39;s most sophisticated cascading hydraulic irrigation systems (Wewa reservoirs, Bisokotuwa valve pits, and Yodha Ela contour canals), yielding multiple annual paddy harvests and financing Indian Ocean maritime commerce in gemstones, pearls, cinnamon, ivory, and war elephants through ports such as Mahatittha (Mantota), Gokanna (Trincomalee), Godavaya, and Galle.</p>
       
       <p class="text-[#86868b] mb-4 leading-relaxed font-light">Architecturally and culturally, Sigiriya patronized enduring civic, religious, and military monuments, epigraphic stone and copper-plate charters, and canonical literary scholarship that remain foundational to the historiography of Sri Lanka.</p>
       
@@ -531,7 +526,7 @@
       <a href="/sites/sigiriya-rock-fortress" class="glass-apple p-7 rounded-3xl flex flex-col justify-between group">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/[0.06] text-amber-300 block w-fit mb-2">
-            fortress_palace
+            Fortress Palace
           </span>
           <h3 class="text-lg font-bold text-[#f5f5f7] group-hover:text-white transition-colors mb-2">
             Sigiriya Rock Fortress (Lion Rock)
@@ -574,7 +569,7 @@
       </div>
 
       <div id="spotlight-results" class="max-h-96 overflow-y-auto p-3 divide-y divide-white/[0.04]">
-        <div class="p-6 text-center text-xs text-[#86868b]">Type to search 286 monarchs, 82 dynasties, 102 monuments, and 19 world civilizations...</div>
+        <div class="p-6 text-center text-xs text-[#86868b]">Type to search 275 monarchs, 74 dynasties, 99 monuments, and 20 world civilizations...</div>
       </div>
 
       <div class="px-5 py-3 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#55555a]">
@@ -588,16 +583,10 @@
   </div>
 
   
-  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden sm:flex items-center gap-4 px-5 py-2.5 rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.1] shadow-2xl text-xs text-[#86868b] hover:border-amber-400/30 transition-all cursor-pointer group"
-       onclick="document.getElementById('spotlight-btn').click()">
+  <div class="fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.1] shadow-2xl text-xs text-[#86868b] hover:border-amber-400/30 transition-all cursor-pointer group"
+       onclick="document.getElementById('spotlight-btn').click()" title="Search the archive">
     <span class="w-2 h-2 rounded-full bg-amber-400 group-hover:scale-125 transition-transform animate-pulse"></span>
-    <span class="text-[#f5f5f7] font-medium">World History Archive</span>
-    <span class="text-white/20">&bull;</span>
-    <span>19 Civilizations</span>
-    <span class="text-white/20">&bull;</span>
-    <span>286 Monarchs</span>
-    <span class="text-white/20">&bull;</span>
-    <kbd class="text-[10px] font-semibold bg-white/10 text-white px-2 py-0.5 rounded border border-white/10">⌘K Search</kbd>
+    <span class="text-[#f5f5f7] font-medium">⌘K Search</span>
   </div>
 
   

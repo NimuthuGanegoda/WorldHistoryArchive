@@ -205,6 +205,7 @@
   </script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-amber-400 selection:text-black relative bg-black">
+
   
   <canvas id="ambient-particles"></canvas>
 
@@ -247,7 +248,7 @@
   <div class="h-24"></div>
 
   
-  <main class="flex-1 relative z-10">
+  <main class="flex-1 relative z-10 pb-24">
     
 <div class="max-w-4xl mx-auto px-6 py-12">
   <nav class="flex items-center gap-2 text-xs font-medium text-[#86868b] mb-8">
@@ -273,7 +274,7 @@
             🏰 Zagwe &amp; Solomonic Dynasties
           </a>
           <span class="px-2 py-0.5 text-[10px] uppercase font-bold tracking-wider text-[#86868b] bg-white/[0.04] rounded border border-white/[0.06]">
-            monolithic_rock_hewn_church
+            Monolithic Rock-Hewn Church
           </span>
         </div>
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight apple-headline text-[#f5f5f7] mb-2">
@@ -514,7 +515,7 @@
       </div>
 
       <div id="spotlight-results" class="max-h-96 overflow-y-auto p-3 divide-y divide-white/[0.04]">
-        <div class="p-6 text-center text-xs text-[#86868b]">Type to search 286 monarchs, 82 dynasties, 102 monuments, and 19 world civilizations...</div>
+        <div class="p-6 text-center text-xs text-[#86868b]">Type to search 275 monarchs, 74 dynasties, 99 monuments, and 20 world civilizations...</div>
       </div>
 
       <div class="px-5 py-3 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between text-[11px] text-[#55555a]">
@@ -528,16 +529,10 @@
   </div>
 
   
-  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden sm:flex items-center gap-4 px-5 py-2.5 rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.1] shadow-2xl text-xs text-[#86868b] hover:border-amber-400/30 transition-all cursor-pointer group"
-       onclick="document.getElementById('spotlight-btn').click()">
+  <div class="fixed bottom-5 right-5 z-40 hidden sm:flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#121216]/80 backdrop-blur-2xl border border-white/[0.1] shadow-2xl text-xs text-[#86868b] hover:border-amber-400/30 transition-all cursor-pointer group"
+       onclick="document.getElementById('spotlight-btn').click()" title="Search the archive">
     <span class="w-2 h-2 rounded-full bg-amber-400 group-hover:scale-125 transition-transform animate-pulse"></span>
-    <span class="text-[#f5f5f7] font-medium">World History Archive</span>
-    <span class="text-white/20">&bull;</span>
-    <span>19 Civilizations</span>
-    <span class="text-white/20">&bull;</span>
-    <span>286 Monarchs</span>
-    <span class="text-white/20">&bull;</span>
-    <kbd class="text-[10px] font-semibold bg-white/10 text-white px-2 py-0.5 rounded border border-white/10">⌘K Search</kbd>
+    <span class="text-[#f5f5f7] font-medium">⌘K Search</span>
   </div>
 
   
