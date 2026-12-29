@@ -1,3 +1,4 @@
+
 "use strict";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -45,7 +46,7 @@ function videosHTML(vids){
     <a class="vid" href="${esc(v.watchUrl||("https://www.youtube.com/results?search_query="+encodeURIComponent(v.title)))}" target="_blank" rel="noopener">
       <span class="thumb">${v.youtubeId?`<img src="https://img.youtube.com/vi/${esc(v.youtubeId)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:"▶ Documentary"}</span>
       <span class="vb"><b>${esc(v.title)}</b><span>${esc([v.category,v.year,v.director].filter(Boolean).join(" · "))}</span>
-      ${v.description?`<span style="display:block;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--muted);margin-top:7px;text-transform:none;letter-spacing:0">${esc(v.description)}</span>`:""}</span>
+      ${v.description?`<span style="display:block;font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--muted);margin-top:7px;text-transform:none;letter-spacing:0">${esc(v.description)}</span>` :""}</span>
     </a>`).join("")}</div>`;
 }
 function sourcesHTML(list){
@@ -85,19 +86,3 @@ function route(){
   document.title = document.title; // pages set below via data attr not needed
 }
 /* ---------- HOME ---------- */
-function Home(){
-  const featured=dailyKings(6);
-  const wonders=DB.sites.filter(s=>s.isWorldWonder).slice(0,4);
-  app.innerHTML=`
-  <div class="wrap hero">
-    <div>
-      <p class="kicker" style="margin:0">Open historical archive · ${DB.countries.length} civilizations</p>
-      <h1 class="display" style="margin-top:18px">Three thousand years, <span style="color:var(--gold2);font-style:italic">one index.</span></h1>
-      <p class="lede">Civilizations, dynasties, rulers and the monuments they left behind — cross-linked, so following any thread leads somewhere worth going. Spin the globe, open the atlas, or search the whole record.</p>
-      <div class="hero-cta">
-        <a class="btn gold" href="#/map">Open the atlas</a>
-        <a class="btn" href="#/countries">Browse civilizations</a>
-        <button class="btn" type="button" onclick="openPalette()">Search the index <kbd>Ctrl K</kbd></button>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>${DB.countries.length}</b><span>Civilizations</span></div>
