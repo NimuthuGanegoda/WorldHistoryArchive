@@ -52,7 +52,7 @@ function runPal(){
   // relevance: title matches first
   if(q) hits.sort((a,b)=>{
     const sa=a.title.toLowerCase().startsWith(q)?0:a.title.toLowerCase().includes(q)?1:2;
-    const sb=b.title.toLowerCase().includes(q)?1:2;
+    const sb=b.title.toLowerCase().startsWith(q)?0:b.title.toLowerCase().includes(q)?1:2;
     return sa-sb;
   });
   palHits=hits.slice(0,30); palSel=0;
