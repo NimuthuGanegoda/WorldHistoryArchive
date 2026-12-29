@@ -1,3 +1,19 @@
+function Home(){
+  const featured=dailyKings(6);
+  const wonders=DB.sites.filter(s=>s.isWorldWonder).slice(0,4);
+  app.innerHTML=`
+  <div class="wrap hero">
+    <div>
+      <p class="kicker" style="margin:0">Open historical archive · ${DB.countries.length} civilizations</p>
+      <h1 class="display" style="margin-top:18px">Three thousand years, <span style="color:var(--gold2);font-style:italic">one index.</span></h1>
+      <p class="lede">Civilizations, dynasties, rulers and the monuments they left behind — cross-linked, so following any thread leads somewhere worth going. Spin the globe, open the atlas, or search the whole record.</p>
+      <div class="hero-cta">
+        <a class="btn gold" href="#/map">Open the atlas</a>
+        <a class="btn" href="#/countries">Browse civilizations</a>
+        <button class="btn" type="button" onclick="openPalette()">Search the index <kbd>Ctrl K</kbd></button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${DB.countries.length}</b><span>Civilizations</span></div>
         <div class="stat"><b>${DB.kingdoms.length}</b><span>Dynasties</span></div>
         <div class="stat"><b>${DB.kings.length}</b><span>Rulers</span></div>
         <div class="stat"><b>${DB.sites.length}</b><span>Monuments</span></div>
@@ -53,52 +69,3 @@
   initGlobe();
 }
 /* ---------- GLOBE ---------- */
-function initGlobe(){
-  const cv=$("#globe"); if(!cv) return;
-  const ctx=cv.getContext("2d");
-  const tip=$("#globeTip");
-  let W,H,DPR,rot=0.6,rotX=0.32,drag=false,lx=0,ly=0,raf=null,hover=null;
-  const pts=[];
-  DB.sites.forEach(s=>{ if(s.coordinates) pts.push({lat:s.coordinates.lat,lng:s.coordinates.lng,label:s.name,sub:s.type||s.period||"",href:"#/sites/"+s.id,big:false}); });
-  DB.countries.forEach(c=>{ if(c.center&&c.center.length===2) pts.push({lat:c.center[0],lng:c.center[1],label:c.name,sub:"Civilization",href:"#/countries/"+c.slug,big:true}); });
-  function size(){
-    DPR=Math.min(devicePixelRatio||1,2);
-    const r=cv.getBoundingClientRect(); W=r.width; H=r.height;
-    cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
-  }
-  size(); addEventListener("resize",size);
-  const toXYZ=(lat,lng)=>{const la=lat*Math.PI/180,lo=lng*Math.PI/180;return [Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]};
-  function project(p){
-    let [x,y,z]=p;
-    // rotate around Y then X
-    let x1=x*Math.cos(rot)-z*Math.sin(rot), z1=x*Math.sin(rot)+z*Math.cos(rot);
-    let y1=y*Math.cos(rotX)-z1*Math.sin(rotX), z2=y*Math.sin(rotX)+z1*Math.cos(rotX);
-    const R=Math.min(W,H)*0.42, cx=W/2, cy=H/2;
-    return {sx:cx+x1*R, sy:cy-y1*R, z:z2, x:x1,y:y1};
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    const R=Math.min(W,H)*0.42, cx=W/2, cy=H/2;
-    // sphere
-    const g=ctx.createRadialGradient(cx-R*0.35,cy-R*0.4,R*0.1,cx,cy,R*1.15);
-    g.addColorStop(0,"#2b3d4d"); g.addColorStop(.55,"#16222d"); g.addColorStop(1,"#0a1118");
-    ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.fillStyle=g; ctx.fill();
-    ctx.strokeStyle="rgba(201,163,92,.35)"; ctx.lineWidth=1; ctx.stroke();
-    // graticule
-    ctx.lineWidth=.6;
-    for(let lat=-60;lat<=60;lat+=30){
-      ctx.beginPath(); let started=false;
-      for(let lng=-180;lng<=180;lng+=4){ const p=project(toXYZ(lat,lng)); if(p.z>0.02){ if(!started){ctx.moveTo(p.sx,p.sy);started=true}else ctx.lineTo(p.sx,p.sy);} else started=false; }
-      ctx.strokeStyle="rgba(150,180,200,.14)"; ctx.stroke();
-    }
-    for(let lng=-180;lng<180;lng+=30){
-      ctx.beginPath(); let started=false;
-      for(let lat=-85;lat<=85;lat+=4){ const p=project(toXYZ(lat,lng)); if(p.z>0.02){ if(!started){ctx.moveTo(p.sx,p.sy);started=true}else ctx.lineTo(p.sx,p.sy);} else started=false; }
-      ctx.strokeStyle="rgba(150,180,200,.11)"; ctx.stroke();
-    }
-    // points back-to-front
-    const proj=pts.map(p=>({...p,...project(toXYZ(p.lat,p.lng))})).filter(p=>p.z>0.03).sort((a,b)=>a.z-b.z);
-    window.__globeProj=proj;
-    for(const p of proj){
-      const r=p.big?5:2.6+p.z*1.6;
-      ctx.beginPath();
