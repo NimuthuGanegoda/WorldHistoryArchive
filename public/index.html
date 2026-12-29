@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World History Archive — Civilizations, Dynasties & Rulers</title>
+<meta name="description" content="Explore 20 civilizations, 74 dynasties, 275 rulers and 99 monuments. Interactive globe, map, timeline and full-text search.">
+<link rel="stylesheet" href="style1.css">
+<link rel="stylesheet" href="style2.css">
+<link rel="stylesheet" href="style3.css">
+</head>
+<body>
+<header>
+  <div class="wrap hbar">
+    <a class="brand" href="#/">
+      <span class="mark">W</span>
+      <span><b>World History Archive</b><small>Est. MMXXVI · Open archive</small></span>
+    </a>
+    <nav class="main" id="mainNav">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/countries" data-nav="countries">Civilizations</a>
+      <a href="#/kingdoms" data-nav="kingdoms">Dynasties</a>
+      <a href="#/kings" data-nav="kings">Rulers</a>
+      <a href="#/sites" data-nav="sites">Monuments</a>
+      <a href="#/timeline" data-nav="timeline">Timeline</a>
+      <a href="#/map" data-nav="map">Atlas</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+    <button class="hsearch" id="openSearch" aria-label="Search the archive">Search <kbd>Ctrl K</kbd></button>
+  </div>
+  <div class="navrow wrap" id="mobileNav"></div>
+</header>
+
+<main id="app"><div class="wrap loading"><div class="spin"></div>Opening the archive…</div></main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div style="max-width:420px">
+        <div class="serif" style="font-size:24px">World History Archive</div>
+        <p class="muted small" style="line-height:1.7;margin-top:10px">A cross-referenced record of civilizations, dynasties, rulers and monuments — cross-linked so any record leads to the next. Built as a rebuild of the original Go archive, using its full dataset.</p>
+      </div>
+      <div style="display:flex;gap:56px;flex-wrap:wrap">
+        <div>
+          <p class="kicker" style="margin:0 0 12px">Browse</p>
+          <p style="display:grid;gap:8px;font-size:14px;margin:0">
+            <a href="#/countries">Civilizations</a><a href="#/kingdoms">Dynasties</a><a href="#/kings">Rulers</a><a href="#/sites">Monuments</a>
+          </p>
+        </div>
+        <div>
+          <p class="kicker" style="margin:0 0 12px">Explore</p>
+          <p style="display:grid;gap:8px;font-size:14px;margin:0">
+            <a href="#/map">Interactive atlas</a><a href="#/timeline">Timeline</a><a href="#/about">About the archive</a>
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="muted" style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;margin-top:36px">WORLD HISTORY ARCHIVE · <span id="footStats"></span> · DATA FROM THE ORIGINAL ARCHIVE</p>
+  </div>
+</footer>
+
+<div id="palette" role="dialog" aria-label="Search the archive">
+  <div class="pal">
+    <input id="palInput" type="search" placeholder="Search rulers, dynasties, monuments…" autocomplete="off">
+    <div class="pills" id="palPills"></div>
+    <div id="palResults"></div>
+    <div class="palfoot"><span><kbd>↑↓</kbd> navigate · <kbd>↵</kbd> open · <kbd>esc</kbd> close</span><span id="palCount"></span></div>
+  </div>
+</div>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+<script src="app4.js"></script>
+<script src="app5.js"></script>
+<script src="app6.js"></script>
+<script src="app7.js"></script>
+<script src="app8.js"></script>
+<script src="app9.js"></script>
+</body>
+</html>
