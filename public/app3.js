@@ -1,3 +1,52 @@
+function initGlobe(){
+  const cv=$("#globe"); if(!cv) return;
+  const ctx=cv.getContext("2d");
+  const tip=$("#globeTip");
+  let W,H,DPR,rot=0.6,rotX=0.32,drag=false,lx=0,ly=0,raf=null,hover=null;
+  const pts=[];
+  DB.sites.forEach(s=>{ if(s.coordinates) pts.push({lat:s.coordinates.lat,lng:s.coordinates.lng,label:s.name,sub:s.type||s.period||"",href:"#/sites/"+s.id,big:false}); });
+  DB.countries.forEach(c=>{ if(c.center&&c.center.length===2) pts.push({lat:c.center[0],lng:c.center[1],label:c.name,sub:"Civilization",href:"#/countries/"+c.slug,big:true}); });
+  function size(){
+    DPR=Math.min(devicePixelRatio||1,2);
+    const r=cv.getBoundingClientRect(); W=r.width; H=r.height;
+    cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  size(); addEventListener("resize",size);
+  const toXYZ=(lat,lng)=>{const la=lat*Math.PI/180,lo=lng*Math.PI/180;return [Math.cos(la)*Math.sin(lo),Math.sin(la),Math.cos(la)*Math.cos(lo)]};
+  function project(p){
+    let [x,y,z]=p;
+    // rotate around Y then X
+    let x1=x*Math.cos(rot)-z*Math.sin(rot), z1=x*Math.sin(rot)+z*Math.cos(rot);
+    let y1=y*Math.cos(rotX)-z1*Math.sin(rotX), z2=y*Math.sin(rotX)+z1*Math.cos(rotX);
+    const R=Math.min(W,H)*0.42, cx=W/2, cy=H/2;
+    return {sx:cx+x1*R, sy:cy-y1*R, z:z2, x:x1,y:y1};
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const R=Math.min(W,H)*0.42, cx=W/2, cy=H/2;
+    // sphere
+    const g=ctx.createRadialGradient(cx-R*0.35,cy-R*0.4,R*0.1,cx,cy,R*1.15);
+    g.addColorStop(0,"#2b3d4d"); g.addColorStop(.55,"#16222d"); g.addColorStop(1,"#0a1118");
+    ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.fillStyle=g; ctx.fill();
+    ctx.strokeStyle="rgba(201,163,92,.35)"; ctx.lineWidth=1; ctx.stroke();
+    // graticule
+    ctx.lineWidth=.6;
+    for(let lat=-60;lat<=60;lat+=30){
+      ctx.beginPath(); let started=false;
+      for(let lng=-180;lng<=180;lng+=4){ const p=project(toXYZ(lat,lng)); if(p.z>0.02){ if(!started){ctx.moveTo(p.sx,p.sy);started=true}else ctx.lineTo(p.sx,p.sy);} else started=false; }
+      ctx.strokeStyle="rgba(150,180,200,.14)"; ctx.stroke();
+    }
+    for(let lng=-180;lng<180;lng+=30){
+      ctx.beginPath(); let started=false;
+      for(let lat=-85;lat<=85;lat+=4){ const p=project(toXYZ(lat,lng)); if(p.z>0.02){ if(!started){ctx.moveTo(p.sx,p.sy);started=true}else ctx.lineTo(p.sx,p.sy);} else started=false; }
+      ctx.strokeStyle="rgba(150,180,200,.11)"; ctx.stroke();
+    }
+    // points back-to-front
+    const proj=pts.map(p=>({...p,...project(toXYZ(p.lat,p.lng))})).filter(p=>p.z>0.03).sort((a,b)=>a.z-b.z);
+    window.__globeProj=proj;
+    for(const p of proj){
+      const r=p.big?5:2.6+p.z*1.6;
+      ctx.beginPath();
       if(p.big){ ctx.fillStyle="rgba(201,163,92,.95)"; ctx.arc(p.sx,p.sy,r,0,7); ctx.fill(); ctx.beginPath(); ctx.arc(p.sx,p.sy,r+3.4,0,7); ctx.strokeStyle="rgba(201,163,92,.5)"; ctx.stroke(); }
       else{ ctx.fillStyle=hover===p?"#ffe1a0":"rgba(227,192,126,.85)"; ctx.arc(p.sx,p.sy,hover===p?4.4:r,0,7); ctx.fill(); }
     }
@@ -38,62 +87,5 @@ function listHead(kicker,title,sub){
   return `<div class="wrap" style="padding-top:44px">
     <p class="kicker" style="margin:0">${kicker}</p>
     <h1 class="serif" style="font-size:clamp(38px,5vw,62px);font-weight:500;margin:12px 0 0;letter-spacing:-.03em">${title}</h1>
-    ${sub?`<p class="lede" style="max-width:680px;margin-top:14px">${sub}</p>`:""}</div>`;
+    ${sub?`<p class="lede" style="max-width:680px;margin-top:14px">${sub}</p>` :""}</div>`;
 }
-function Countries(){
-  app.innerHTML=listHead("20 civilizations","World civilizations","The primary spheres of the archive. Open one to see its dynasties, rulers and surviving monuments.")+`
-  <div class="wrap" style="padding-top:26px;padding-bottom:20px">
-    <div class="filters"><input type="search" id="q" placeholder="Search civilizations…" aria-label="Search civilizations"><span class="count" id="cnt"></span></div>
-    <div class="grid4" id="grid"></div>
-  </div>`;
-  const input=$("#q"), grid=$("#grid"), cnt=$("#cnt");
-  function render(){
-    const q=input.value.trim().toLowerCase();
-    const list=DB.countries.filter(c=>!q||(c.name+" "+(c.description||"")+" "+(c.code||"")).toLowerCase().includes(q));
-    cnt.textContent=list.length+" SHOWN";
-    grid.innerHTML=list.length?list.map(c=>`
-      <a class="card ccard" href="#/countries/${c.slug}">
-        <div style="display:flex;justify-content:space-between"><span class="chip gold">${esc(c.code||"")}</span><span class="muted small">${kingdomsOfCountry(c.slug).length} eras</span></div>
-        <h3>${esc(c.name)}</h3><p>${esc(c.description||"")}</p>
-        <div class="foot"><span>${kingsOfCountry(c.slug).length} RULERS · ${sitesOfCountry(c.slug).length} SITES</span><span style="color:var(--gold2)">↗</span></div></a>`).join("")
-      :`<div class="empty" style="grid-column:1/-1">No civilizations match “${esc(input.value)}”. <button class="btn" style="margin-left:10px" onclick="document.getElementById('q').value='';document.getElementById('q').dispatchEvent(new Event('input'))">Clear search</button></div>`;
-  }
-  input.addEventListener("input",render); render();
-}
-function countryOptions(sel){ return `<option value="">All civilizations</option>`+DB.countries.map(c=>`<option value="${esc(c.slug)}" ${c.slug===sel?"selected":""}>${esc(c.name)}</option>`).join(""); }
-function kingdomOptions(sel){ return `<option value="">All dynasties</option>`+DB.kingdoms.map(k=>`<option value="${esc(k.slug)}" ${k.slug===sel?"selected":""}>${esc(k.title)}</option>`).join(""); }
-
-function Kings(){
-  const params=new URLSearchParams(location.hash.split("?")[1]||"");
-  app.innerHTML=listHead(DB.kings.length+" rulers","Monarchs & rulers","Emperors, pharaohs, shoguns, governors and liberation leaders. Filter by civilization or dynasty, or search names and biographies.")+`
-  <div class="wrap" style="padding-top:24px;padding-bottom:20px">
-    <div class="filters">
-      <input type="search" id="q" placeholder="Search rulers…" value="${esc(params.get("q")||"")}" aria-label="Search rulers">
-      <select id="fc" aria-label="Filter by civilization">${countryOptions(params.get("country")||"")}</select>
-      <select id="fk" aria-label="Filter by dynasty">${kingdomOptions(params.get("kingdom")||"")}</select>
-      <select id="sort" aria-label="Sort rulers">
-        <option value="alpha">Name A–Z</option><option value="chrono">Earliest first</option><option value="chronoDesc">Latest first</option>
-      </select>
-      <span class="count" id="cnt"></span>
-    </div>
-    <div id="list"></div>
-    <div style="text-align:center;margin-top:22px"><button class="btn" id="moreBtn">Show more rulers</button></div>
-  </div>`;
-  let shown=40;
-  const q=$("#q"),fc=$("#fc"),fk=$("#fk"),sort=$("#sort"),list=$("#list"),cnt=$("#cnt"),more=$("#moreBtn");
-  function filtered(){
-    const query=q.value.trim().toLowerCase();
-    let arr=DB.kings.filter(k=>{
-      if(fc.value && k.countrySlug!==fc.value) return false;
-      if(fk.value && k.kingdomSlug!==fk.value) return false;
-      if(query && !((k.title+" "+(k.biography||"")+" "+k.kingdom+" "+(k.reign||"")).toLowerCase().includes(query))) return false;
-      return true;
-    });
-    if(sort.value==="alpha") arr.sort((a,b)=>a.title.localeCompare(b.title));
-    else if(sort.value==="chrono") arr.sort((a,b)=>(a.startYear||0)-(b.startYear||0));
-    else arr.sort((a,b)=>(b.startYear||0)-(a.startYear||0));
-    return arr;
-  }
-  function render(){
-    const arr=filtered();
-    cnt.textContent=arr.length+" RULERS"+(fc.value||fk.value||q.value?" · FILTERED":"");
