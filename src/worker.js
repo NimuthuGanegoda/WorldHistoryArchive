@@ -1,13 +1,12 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // SPA: unknown paths fall back to index.html
-    let res = await env.ASSETS.fetch(new Request(url.origin + "/index.html", request));
-    if (url.pathname !== "/" && !url.pathname.startsWith("/data/") && !url.pathname.endsWith(".css") && !url.pathname.endsWith(".js")) {
-      // try the asset first; if missing, serve the app shell
-      const direct = await env.ASSETS.fetch(request);
-      return direct.status === 404 ? res : direct;
-    }
-    return res;
+    // Serve real assets (app*.js, style*.css, data/*.json, images) as-is.
+    // Only extensionless page routes fall back to the SPA shell, so deep
+    // links and hash routes work without breaking script/style loading.
+    const direct = await env.ASSETS.fetch(request);
+    if (direct.status !== 404) return direct;
+    if (/\.[a-z0-9]+$/i.test(url.pathname)) return direct; // missing file: honest 404
+    return env.ASSETS.fetch(new Request(url.origin + "/index.html", request));
   }
 };
